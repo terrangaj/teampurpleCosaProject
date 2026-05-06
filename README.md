@@ -5,6 +5,7 @@ This project is a web application built using Vite. It features a modular struct
 ## Team Memebers
 
 Terran Gajadhar
+Ernesto Basoalto - supervisor
 
 ## Folder Structure
 
