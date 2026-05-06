@@ -2,6 +2,7 @@
 This project is a web application built using Vite. It features a modular structure with dedicated sections for components, library logic, and example implementations
 
 ## Team Memebers
+Ernesto Basoalto
 Roseanne Atchivara
 
 ## Folder Structure
