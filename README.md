@@ -41,25 +41,21 @@ dice-games/
 ```
 
 ## Install Dependencies (create node_modules folder)
-<<<<<<< HEAD
 
 Open terminal ensure you are in **dice-games** directory and run the following:
 
 =======
 Open terminal in **teampurple2026** directory and run the following: 
->>>>>>> main
 ```termimal
 npm install
 ```
 
 ## Run the application
-<<<<<<< HEAD
 
 Open terminal ensure you are in **dice-games** directory and run the following:
 
 =======
 Open terminal in **teampurple2026** directory and run the following: 
->>>>>>> main
 ```termimal
 npm run seed-db     ## OPTIONAL unless to RESET the db
 npm start
@@ -75,13 +71,11 @@ npm run test
 # GIT Reference
 
 ## Hourly Commit
-<<<<<<< HEAD
 
 Open GitBASH ensure you are in **dice-games** directory and run the following:
 
 =======
 Open GitBASH in **teampurple2026** directory and run the following: 
->>>>>>> main
 ```termimal
 git status
 git add -A
@@ -102,25 +96,21 @@ git config --global user.name "Your Name"
 ```
 
 ## Clone a Repository from BitBucket
-<<<<<<< HEAD
 
 Open GitBASH ensure you are in **dice-games** directory and run the following:
 
 =======
 Open GitBASH ensure you are in **teampurple2026** directory and run the following: 
->>>>>>> main
 ```termimal
 git clone https://bitbucket.org/cstprojects/teampurple2026.git
 ```
 
 ## Switch betwen branches Branch
-<<<<<<< HEAD
 
 Open GitBASH ensure you are in **dice-games** directory and run the following:
 
 =======
 Open GitBASH in **teampurple2026** directory and run the following: 
->>>>>>> main
 ```termimal
 git reset --hard
 git checkout <branchname>
@@ -128,26 +118,22 @@ git pull
 ```
 
 ## Get latest changes Branch
-<<<<<<< HEAD
 
 Open GitBASH ensure you are in **dice-games** directory and run the following:
 
 =======
 Open GitBASH in **teampurple2026** directory and run the following: 
->>>>>>> main
 ```termimal
 git reset --hard
 git pull
 ```
 
 ## Merge from main
-<<<<<<< HEAD
 
 Open GitBASH ensure you are in **dice-games** directory and run the following:
 
 =======
 Open GitBASH in **teampurple2026** directory and run the following: 
->>>>>>> main
 ```termimal
 git reset --hard
 git checkout main
@@ -161,8 +147,6 @@ git merge main
 git add -A
 git commit -m "A descriptive commit message"
 git push
-<<<<<<< HEAD
 ```
 =======
 ```
->>>>>>> main
