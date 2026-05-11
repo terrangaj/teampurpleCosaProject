@@ -10,21 +10,24 @@ classDiagram
 
 %% ------------------ MODELS -----------------
 
-    class User{
-        <<model>>
-        id: string
-        email: string
-        password: string
-        gamerTag: string
-        profilePictureId: int 
-    }
+class user{
+    id: string
+}
 
-%% ------------------ VIEWS ------------------
-    class CrapsPage{
-        <<view>>
+class dice-roller{
+    +roll()
+}
 
+class craps-service{
+    +submit(id:string,score:int):int
+}
 
-    }
+class craps-page{
+    +renderCrapsPage(element:HTMLElement, userId:string, title:string)
+}
 
+class previous-roll{
+    rolls: dice[]
+}
 
     ```
