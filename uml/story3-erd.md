@@ -8,10 +8,11 @@
 erDiagram
     user {
         int id PK
+        int isAdmin
+        int avatarId 
         string gamerTag
         string email
         string password
-        int avatarId 
     }
 
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%    
