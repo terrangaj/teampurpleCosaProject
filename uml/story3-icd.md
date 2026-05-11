@@ -8,57 +8,28 @@
 classDiagram
 %%  direction LR
 
-    class ProductPage {
-        +renderProductPage(element:HTMLElement,title:string,pageNum:int):HTMLElement
+    class LoginRegisterPage {
+        +renderLoginRegisterPage(element:HTMLElement,title:string,pageNum:int):HTMLElement
     }
 
-    class CounterPage {
-        +renderCounterPage(element:HTMLElement,title:string):HTMLElement
-        +handleIncrement()
+    %% Following components design, WIP
+    class LoginBox {
+        +renderLoginBox():
     }
 
-    class MemoryPage {
-        +renderMemoryPage(element:HTMLElement,title:string):HTMLElement
+    class RegisterBox {
+        +renderRegisterBox():
     }
 
-    class NavBar {
-        +renderNavBar(element:HTMLElement,params:Object):HTMLElement
-    }
-
-    class CardGroup {
-        +renderCardGroup(element:HTMLElement,cards:int[],faceUp:bool):HTMLElement
-    }
-
-    class Counter {
-        +renderCounter(element:ButtonElement,count:int,incr:Function):ButtonElement
-    }
-
-    class ProductList {
-        +renderProductList(element:HTMLElement,products:Product[])
-    }
-
-    class ProductService {
-        +getProducts(textSearch:string,sortOrder:string,paging:Object)
-    }
-
-    class Formatter {
-        +formatCurrency(price:decimal)
-        +formatDate(date:Date)
-    }
 
     %% Relationships
-    NavBar <-- ProductPage : layout
-    NavBar <-- CounterPage : layout
-    NavBar <-- MemoryPage : layout
+    %% NavBar <-- ProductPage : layout
+    %% NavBar <-- CounterPage : layout
+    %% NavBar <-- MemoryPage : layout
     
-    ProductPage --> ProductService : fetches data
-    ProductPage --> ProductList : uses
-    CounterPage --> Counter : uses
-    MemoryPage --> CardGroup : contains
-    ProductList --> Formatter : formats prices
+    LoginRegisterPage --> LoginBox : uses
+    LoginRegisterPage --> RegisterBox : uses
     
-
-
 
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%    
 ```
