@@ -9,12 +9,21 @@ classDiagram
 %%  direction LR
 
     class YahtzeeCountPage {
-
+        +score: int
+        +renderYahtzeeCountPage(element:HTMLElement, title:String)
+        :HTMLElement
     }
 
     class YahtzeeScoreChart {
-
+        +scoreChart: String[] 
+        +renderYahtzeeScoreChart(element:HTMLElement):HTMLElement
+        +updateYahtzeeScoreChart(
+        +createScoreCategory(String)
+        -updateScore(diceRoll:int[], scoreSelection:int):int
+        -displayDiceRoll(diceRoll:int[]):HTMLElement
     }
 
+    %% Relationships
+    YahtzeeCountPage --> YahtzeeScoreCount : uses
 
-```
+``` 
