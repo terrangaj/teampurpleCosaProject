@@ -25,14 +25,14 @@ classDiagram
         email: string
         password: string
         gamerTag: string
-        profilePictureId: int
+        profilePicture: String
         isAdmin: int (0-false, 1-true)
     
     }
 
     class UserService {
         <<service>>
-        +getUser(id: string): User
+        +getUser(): Array[]
     }
 
     %% Relationships

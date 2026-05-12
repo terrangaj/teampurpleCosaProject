@@ -104,5 +104,15 @@
 				{"id":9, "orderId":3, "productId":11, "quantity":5}
 			]
 		}
+	],
+	"users": [
+		{
+			"id": "AC001",
+            "email": "example@gmail.com",
+            "password": "****",
+            "gamerTag": "John Doe",
+            "profilePicture": "deer",
+            "isAdmin" : 1
+		}
 	]	
 }
