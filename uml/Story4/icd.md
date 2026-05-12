@@ -16,6 +16,7 @@ class user{
 
 class dice-roller{
     +roll()
+    +updateScore(roll:dice[], score:int)
 }
 
 class craps-service{
@@ -28,6 +29,7 @@ class craps-page{
 
 class previous-roll{
     rolls: dice[]
+    +storeRoll(roll:dice[])
 }
 
     ```
