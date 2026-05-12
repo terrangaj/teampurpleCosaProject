@@ -11,17 +11,25 @@ title: User logs into the website
     actor u as Gamer
     participant p as LoginPage<br><<component>>
     participant s as UserService<br><<service>>
+    participant l as UserList<br><<component>>
 
     u->>p: navigates to page
     activate p
 
     p->>p: renderLoginPage(element, title)
+    p->>s: login(email, password)
     activate s
-    s->>l: 
+    s->>l: checkUser(email, password)
+    activate l
+    l->>s: User[]
+    deactivate l
+    s->>p: User[]
     alt User object is empty
-        s->>p: false
-        p-->>u: Error: email or password is incorrect 
+        p-->>u: Error: email or password is incorrect
     else User object exists
-        p->>u: Gamer is logged in
-        deactivate p
-    
+        p-->>u: Gamer is logged in
+    end
+    deactivate s
+    deactivate p
+
+```

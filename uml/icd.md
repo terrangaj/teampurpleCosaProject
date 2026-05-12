@@ -8,14 +8,15 @@
 classDiagram
     direction LR
 
-    class LoginRegisterPage {
-        +renderLoginRegisterPage(element:HTMLElement,title:string,pageNum:int):HTMLElement
-    }
-
     class UserService {
         +login(email:string, password:string)
         +register(user:User[])
-        +email(email:string)
+        +checkEmail(email:string)
+    }
+
+    class UserList {
+        +registerUser(User[]:user)
+        +checkUser(email:string, password:string)
     }
 
     class LoginPage {
@@ -29,6 +30,7 @@ classDiagram
     
     LoginPage --> UserService : uses
     RegisterPage --> UserService : uses
+    UserService --> UserList : uses
 
     
 
