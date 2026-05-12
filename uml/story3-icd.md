@@ -6,29 +6,30 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 classDiagram
-%%  direction LR
+    direction LR
 
     class LoginRegisterPage {
         +renderLoginRegisterPage(element:HTMLElement,title:string,pageNum:int):HTMLElement
     }
 
-    %% Following components design, WIP
-    class LoginBox {
-        +renderLoginBox():
+    class UserService {
+        +login(email:string, password:string)
+        +register(user:User[])
+        +email(email:string)
     }
 
-    class RegisterBox {
-        +renderRegisterBox():
+    class LoginPage {
+        +renderLoginPage(element:HTMLElement, title:String, pageNum:int)
+        :HTMLElement
     }
 
-
-    %% Relationships
-    %% NavBar <-- ProductPage : layout
-    %% NavBar <-- CounterPage : layout
-    %% NavBar <-- MemoryPage : layout
+    class RegisterPage {
+         +renderRegisterPage(element:HTMLElement,title:string,pageNum:int):HTMLElement
+    }
     
-    LoginRegisterPage --> LoginBox : uses
-    LoginRegisterPage --> RegisterBox : uses
+    LoginPage --> UserService : uses
+    RegisterPage --> UserService : uses
+
     
 
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%    
