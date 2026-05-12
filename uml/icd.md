@@ -35,14 +35,8 @@ classDiagram
         +getUser(id: string): User
     }
 
-    class UserCard {
-        <<component>>
-        +renderUserCard(element:HTMLElement, paramsObject:Object):HTMLElement
-    }
-
     %% Relationships
     NavBar <-- ProfilePage: layout
-    UserCard <-- ProfilePage: layout
 
     ProfilePage --> UserService: fetches data
-    ProfilePage --> User: uses
+    UserService --> User: uses
