@@ -17,7 +17,7 @@
  * @param params   paging:{page:1,limit:999}, sortOrder:{fields:'id'}, textSearch:''
  * @returns {Score[]}
  */
-export async function getGlobalThree(params=""){
+export async function getGlobalThree(game, params={}){
     //transform the params.textSearch in a URL query string so that API server does a text search on title and size of product
     const searchQuery =  params.textSearch?.length ? `game:contains=${params.textSearch}` : '';
 
@@ -28,7 +28,7 @@ export async function getGlobalThree(params=""){
     const pagingQuery =  params.paging ? `_page=${params.paging.page ?? '1'}&_per_page=${params.paging.limit ??'3'}` : '';
 
     //join the various query strings into a full URL and fetch - wait for result
-    const result = await fetch(`/api/YahtzeeCountGlobalScores?${searchQuery}&${sortQuery}&${pagingQuery}`);
+    const result = await fetch(`/api/${game}?${searchQuery}&${sortQuery}&${pagingQuery}`);
 
     //if result does not have an OK status then return an empty array
     if (!result.ok) { return [] }
