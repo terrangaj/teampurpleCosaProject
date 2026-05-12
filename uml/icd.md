@@ -15,12 +15,17 @@ classDiagram
 
     class YahtzeeScoreChart {
         +scoreChart: String[]
-        +renderYahtzeeScoreChart(element:HTMLElement):HTMLElement
-        -createScoreCategory(String):HTMLElement
-        -addScore(scoreSelection:int):int
+        +renderYahtzeeScoreChart(element:HTMLElement, score:int, gameActive: boolean, addScore:Function, submitScore:Function):HTMLElement
+        -createScoreCategory(category:String, score:int):HTMLElement
+        -updateScore(scoreSelection:int):int
+    }
+
+    class ScoreService {
+        +uploadYahtzeeCountScore(scoreID:int, userID:int, game:String, score:int, dateAchieved:Date)
     }
 
     %% Relationships
     YahtzeeCountPage --> YahtzeeScoreChart : uses
+    YahtzeeCountPage --> ScoreService : uses
 
 ```

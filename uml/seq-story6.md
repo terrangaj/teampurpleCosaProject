@@ -11,15 +11,16 @@ sequenceDiagram
     autonumber
 
     actor u as User
-    participant ycp as YahtzeeCountPage
-    participant ysc as YahtzeeScoreChart
+    participant ycp as YahtzeeCountPage<br><<component>>
+    participant ysc as YahtzeeScoreChart<br><<component>>
+    participant sservice as ScoreService<br><<service>>
 
     u->>ycp: navigates to page
     activate ycp
 
     ycp->>ycp: renderYahtzeeCountPage(element, title)
 
-    ycp->>ysc: renderYahtzeeScoreChart(element)
+    ycp->>ysc: renderYahtzeeScoreChart(element, score, addScore)
     activate ysc
 
     loop for each score category in score chart
@@ -29,16 +30,28 @@ sequenceDiagram
 
     ysc-->>ycp: HTMLElement
 
-
     ycp-->>u: Displays Yahtzee Count Page
-    deactivate ycp
+
 
     u->>ysc: User enters score in textbox
     u->>ysc: User clicks on category
 
     ysc->>ysc: addScore(scoreSelection)
 
+    ysc->>ysc: updateScore()
+
     ysc-->>u: Display updated score
+
+    %% Submit score function from the pass by reference. YahtzeeCountPage
+    %% is the only one that talks to ScoreService
+    alt All categories filled
+        ysc->>ycp: uploadYahtzeeCountScore()
+        ycp->>sservice: uploadYahtzeeCountScore()
+        activate sservice
+        sservice-->>ycp: score:int
+        deactivate sservice
+        deactivate ycp
+    end
 
     deactivate ysc
 
