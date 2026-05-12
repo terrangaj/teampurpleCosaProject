@@ -10,20 +10,17 @@ classDiagram
 
     class YahtzeeCountPage {
         +score: int
-        +renderYahtzeeCountPage(element:HTMLElement, title:String)
-        :HTMLElement
+        +renderYahtzeeCountPage(element:HTMLElement, title:String):HTMLElement
     }
 
     class YahtzeeScoreChart {
-        +scoreChart: String[] 
+        +scoreChart: String[]
         +renderYahtzeeScoreChart(element:HTMLElement):HTMLElement
-        +updateYahtzeeScoreChart(
-        +createScoreCategory(String)
-        -updateScore(diceRoll:int[], scoreSelection:int):int
-        -displayDiceRoll(diceRoll:int[]):HTMLElement
+        -createScoreCategory(String):HTMLElement
+        -addScore(scoreSelection:int):int
     }
 
     %% Relationships
-    YahtzeeCountPage --> YahtzeeScoreCount : uses
+    YahtzeeCountPage --> YahtzeeScoreChart : uses
 
-``` 
+```

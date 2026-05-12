@@ -1,4 +1,4 @@
-# Sequence Diagram for Story 6 : User can score categories in yahtzee count  
+# Sequence Diagram for Story 6 : User can score categories in yahtzee count
 
 ```mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
@@ -24,13 +24,22 @@ sequenceDiagram
 
     loop for each score category in score chart
         ysc->>ysc: createScoreCategory(String)
-        ysc->>ysc: HTMLElement
+        ysc-->>ysc: HTMLElement
     end
 
-    
+    ysc-->>ycp: HTMLElement
 
-    ysc->>ycp: HTMLElement
+
+    ycp-->>u: Displays Yahtzee Count Page
+    deactivate ycp
+
+    u->>ysc: User enters score in textbox
+    u->>ysc: User clicks on category
+
+    ysc->>ysc: addScore(scoreSelection)
+
+    ysc-->>u: Display updated score
+
     deactivate ysc
 
-    ycp->>u: HTMLElement
-    deactivate ycp
+```
