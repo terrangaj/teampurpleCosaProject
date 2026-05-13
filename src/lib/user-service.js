@@ -41,6 +41,7 @@ export async function login(params={}){
     //return 0th index
     console.log(dataFromAPI);
 
+
     // when using pagingQuery the products are in the "data" attribute, otherwise dataFromAPI is the product array
     return dataFromAPI.length ? dataFromAPI[0] : {};
 }

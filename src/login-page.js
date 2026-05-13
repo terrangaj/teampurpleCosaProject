@@ -18,7 +18,7 @@ params = { title: 'Login' } /*default - object with title property*/
             ${params.title}</h1>
         </div>
 
-        <form id=login-form>
+        <form onsubmit="return false;" id=login-form>
             <div class="mb-3">
                 <label for="email" class="form-label">Email</label>
                 <input type="email" class="form-control" id="email" placeholder="Enter your email">
@@ -38,17 +38,16 @@ params = { title: 'Login' } /*default - object with title property*/
         const passInput = document.getElementById("password");
 
         const form = document.getElementById("login-form");
-        // form.addEventListener("submit", () => {
-        //     const login = login(
-        //         {
-        //             email: loginInput.value,
-        //             password: passInput.value
-        //         }
-        //     )
-
-        //     console.log(login);
-        // })
-        form.addEventListener("submit", login);
+        form.addEventListener("submit", () => {
+            login(
+                {
+                    email: loginInput.value,
+                    password: passInput.value
+                });
+            console.log("function works");
+            event.preventDefault();
+        });
+        
 
         
     //return the element in case it is needed for further logic
