@@ -27,14 +27,16 @@ export async function getLogin(params={}){
     // const pagingQuery =  params.paging ? `_page=${params.paging.page ?? '1'}&_per_page=${params.paging.limit ??'999'}` : '';
 
 
-    //join the various query strings into a full URL and fetch - wait for result
-    const result = await fetch(`/api/products?${searchQuery}&${sortQuery}&${pagingQuery}`);
+    
+    const result = await fetch(`/api/users`);
 
     //if result does not have an OK status then return an empty array
     if (!result.ok) { return [] }
 
     //parse the JSON from the result into a JS array of Product objects - wait for parsing to complete then return
     const dataFromAPI= await result.json();
+
+    
 
     // when using pagingQuery the products are in the "data" attribute, otherwise dataFromAPI is the product array
     return dataFromAPI.data || dataFromAPI
