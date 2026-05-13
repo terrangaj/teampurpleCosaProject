@@ -1,4 +1,6 @@
-import { getGlobalThree } from "./lib/scores-service";
+import {getGlobalThree} from "./lib/scores-service";
+import renderLeaderboardList from "./components/leaderboard-list";
+
 
 /**
  * Leaderboard Page Component - Acts like a "Page" and can be used in the router in main.js
@@ -20,10 +22,14 @@ export default async function renderLeaderboardPage(
     <div class="container">
         <div class="row">
             <div class="col">
-                <h1>hello sigma test</h1>
+                <h1>Yahtzee Count Scores</h1>
+                <ol class = "list-group">
+                <li></li>
+
+                </ol>
             </div>
             <div class="col">
-                <h1>hello sigma test</h1>
+                <h1>Craps Scores</h1>
             </div>
         </div>
     </div>
@@ -32,7 +38,7 @@ export default async function renderLeaderboardPage(
     //declare products from async fetch sort by title then price both ascending
     const yahtzeeScores = await getGlobalThree("YahtzeeCountGlobalScores",
         {
-            sortOrder: '-score',
+            sortOrder: 'score',
             paging: {page: params.pageNum, limit:3}
         }
     );
@@ -45,6 +51,10 @@ export default async function renderLeaderboardPage(
 
     console.log(yahtzeeScores);
     console.log(crapsScores);
+
+    renderLeaderboardList(document.querySelector('.list-group'), { scores: yahtzeeScores});
+    
+    
 
   //return the element in case it is needed for further logic
   return element;
