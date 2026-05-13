@@ -1,24 +1,47 @@
 "use strict";
 
-// let points = 0;
-
-function rollDie(currentDice) {
-  for (let i = 1; i < currentDice; i++) {
-    let currentRoll = Math.floor(Math.random() * 6) + 1;
-    const img = document.getElementById(`dice${i}`);
-    img.src = `/images/dice${currentRoll}.png`;
-  }
-}
-
+/**
+ * This method will render the dice for the amount specified. Adds a button that will roll the dice.
+ * @param {*} element
+ * @param {*} params pass in "numdice: #" where # is the amount of dice you would like. 
+ * Create an empty array when calling this method. Add an event listener to one of the dice and add the array change inside.
+ * ex. const imgElement2 = document.getElementById("2");
+      imgElement2.addEventListener("load", () => {
+        console.log("New image has finished loading:", imgElement2.src);
+        console.log(diceArray);
+      });
+ * @returns
+ */
 export default function createDiceRender(
   element = document.createElement("div"),
-  params = { numdice: 5 },
+  params = { numdice: 5}, diceArray
 ) {
+  let diceNum = 1;
   for (let i = 1; i <= params.numdice; i++) {
     element.innerHTML += `
 
-            <img src="/images/dice${i}.png" alt="dice#${i}">
+            <img src="/images/dice${i}.png" alt="dice#${i}" id="${diceNum++}">
       `;
+  }
+
+  const btn = document.createElement("button");
+  btn.id = "btnRoll";
+  btn.textContent = "Roll Die";
+  element.appendChild(btn);
+  for (let i =0; i<params.numdice;i++){
+    diceArray.push(0);
+  }
+
+  document.getElementById("btnRoll").addEventListener("click", rollDie);
+  function rollDie() {
+    const count = element.childElementCount;
+    for (let i = 1; i < count; i++) {
+      let currentRoll = Math.floor(Math.random() * 6) + 1;
+      document.getElementById(`${i}`).src = `/images/dice${currentRoll}.png`;
+      diceArray[i-1] = currentRoll;
+    }
+    
+    
   }
 
   return element;
