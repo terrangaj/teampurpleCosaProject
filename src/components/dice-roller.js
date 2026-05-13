@@ -10,25 +10,16 @@ function rollDie(currentDice) {
   }
 }
 
+export default function createDiceRender(
+  element = document.createElement("div"),
+  params = { numdice: 5 },
+) {
+  for (let i = 1; i <= params.numdice; i++) {
+    element.innerHTML += `
 
-/**
- * 
- * @param {number} nDice 
- * @returns newDiv
- */
-export default function renderDiceBox(nDice) {
-  const newDiv = document.createElement("div");
-
-  const spanElem = document.createElement("span");
-  spanElem.id = "dice";
-  newDiv.appendChild(spanElem);
-
-  for (let i = 1; i < nDiceAmount; i++) {
-    let diceImg = document.createElement("img");
-    diceImg.id = `dice${i}`;
-    diceImg.src = `/images/dice${0}`;
-    document.getElementById("dice").appendChild(diceImg);
+            <img src="/images/dice${i}.png" alt="dice#${i}">
+      `;
   }
 
-  return newDiv;
+  return element;
 }
