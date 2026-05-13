@@ -23,13 +23,16 @@ export default async function renderLeaderboardPage(
         <div class="row">
             <div class="col">
                 <h1>Yahtzee Count Scores</h1>
-                <ol class = "list-group">
-                <li></li>
+                <ol id= "YahtzeeCountList" class = "list-group list-group-numbered">
+                
 
                 </ol>
             </div>
             <div class="col">
                 <h1>Craps Scores</h1>
+                <ol id = "CrapsList" class = "list-group list-group-numbered">
+                
+                </ol>
             </div>
         </div>
     </div>
@@ -52,7 +55,8 @@ export default async function renderLeaderboardPage(
     console.log(yahtzeeScores);
     console.log(crapsScores);
 
-    renderLeaderboardList(document.querySelector('.list-group'), { scores: yahtzeeScores});
+    renderLeaderboardList(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
+    renderLeaderboardList(document.querySelector('#CrapsList'), { scores: crapsScores});
     
     
 

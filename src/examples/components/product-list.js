@@ -26,7 +26,7 @@ export default function renderProductList(
         <div class="fw-bold">${p.title}</div>
         ${p.size}
         </div>
-        <span class="badge bg-primary rounded-pill">${formatCurrency(p.price)}</span>
+        <span class="badge rounded-pill ">${formatCurrency(p.price)}</span>
     </li>
     `, '');
 

@@ -31,6 +31,6 @@ router
   .on('/product/page/:pageNum', (url) => { console.log(url); renderProductPage(appElement,{title:'Product List',pageNum:url.data.pageNum})})
   .on('/counter', (url) => renderContactPage(appElement,{title:'Shared Counter'}))
   .on('/memory', (url) => renderMemoryPage(appElement,{title:'Memory Game'}))
-  .on('/leaderboard', (url) => renderLeaderboardPage(appElement, {title:'Leaderboard'}))
+  .on('/leaderboard', (url) => renderLeaderboardPage(appElement, {title:'Global Leaderboard'}))
   .on(() => renderHomePage(appElement,{title:'Dice Games'}))
   .resolve();// execute the JS module to render the page
