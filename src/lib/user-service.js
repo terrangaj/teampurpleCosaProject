@@ -1,8 +1,15 @@
+/*
+Filename: user-service.js
+Student: Carter & Alex (teampurple2026)
+Date:     2026-05-12
+Purpose:  Contains functions to get data concerning user
+*/
+
 
 export async function getUser() {
 
     //This will change to have code the gets an ID from a storage when they log in
-    const userID = "AC001";
+    const userID = "1";
 
     const searchQuery = `id=${userID}`;
 
@@ -15,4 +22,14 @@ export async function getUser() {
     const dataFromAPI = await result.json();
 
     return dataFromAPI.data || dataFromAPI;
+}
+
+export async function getUserScores(game){
+
+    //This will change to the session storage grab
+    const userID = "1";
+
+    const searchQuery = `id=${userId}`;
+
+
 }

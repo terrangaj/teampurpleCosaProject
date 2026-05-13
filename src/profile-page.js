@@ -24,10 +24,13 @@ export default async function renderProfilePage(
         ${params.title}</h1>
     </div>
 
-    <div id='profile'>
-        <img src='images/${data.profilePicture}.png'/>
-        <h1>${data.gamerTag}</h1>
-
+    <div id='profile' class="d-flex justify-content-center align-items-center">
+        <img src='images/${data.profilePicture}.png' class="mw-75"/>
+        <div class="align-items-left"> 
+          <h4 class="text-danger">${data.isAdmin === 1 ? "Administrator Account" : ""}</h4>
+          <h2>${data.gamerTag}</h2>
+          <h4>${data.email}</h4>
+        </div>
     </div>
 
     <div id='score_board'>
