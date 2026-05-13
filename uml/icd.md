@@ -14,14 +14,16 @@ classDiagram
     }
 
     class YahtzeeScoreChart {
-        +scoreChart: String[]
-        +renderYahtzeeScoreChart(element:HTMLElement, score:int, gameActive: boolean, addScore:Function, submitScore:Function):HTMLElement
-        -createScoreCategory(category:String, score:int):HTMLElement
-        -updateScore(scoreSelection:int):int
+        +categories: String[]
+        +categoriesFilled: int
+        +renderYahtzeeScoreChart(element:HTMLElement, score:int, addScore:Function, submitScore:Function):HTMLElement
+        -updateScore(score: int):int
+        -gameOver() boolean
+        -buildScoreObject(score: int) Object
     }
 
     class ScoreService {
-        +uploadYahtzeeCountScore(scoreID:int, userID:int, game:String, score:int, dateAchieved:Date)
+        +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object)
     }
 
     %% Relationships

@@ -23,6 +23,8 @@ sequenceDiagram
     ycp->>ysc: renderYahtzeeScoreChart(element, score, addScore)
     activate ysc
 
+    %%createScoreCategory - MAKE SURE TO SEPARATE THEM
+
     loop for each score category in score chart
         ysc->>ysc: createScoreCategory(String)
         ysc-->>ysc: HTMLElement
@@ -45,6 +47,9 @@ sequenceDiagram
     %% Submit score function from the pass by reference. YahtzeeCountPage
     %% is the only one that talks to ScoreService
     alt All categories filled
+        ysc->>ysc: buildScoreObject(score) 
+        %%Remember to update this as well!!
+
         ysc->>ycp: uploadYahtzeeCountScore()
         ycp->>sservice: uploadYahtzeeCountScore()
         activate sservice

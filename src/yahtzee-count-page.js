@@ -34,10 +34,13 @@ export default function renderYahtzeeCountPage(
   const sharedParams = {
     score: 0,
     addScore: function (){
-        let input = document.getElementById("scoreInput");
-        this.score += input.value;
+        let input = parseInt(document.getElementById("scoreInput").value.trim());
+        this.score += input;
+        return input;
     },
-    submitScore: function() {console.log("score submitted!")}
+    submitScore: function(){
+        console.log(y);
+    }
   };
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);

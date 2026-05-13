@@ -9,7 +9,7 @@ Purpose:     Displays and allows the user to score a Yahtzee roll.
 const categories = ["Aces", "Twos", "Threes", "Fours", "Fives", "Sixes", "Chance", 
     "3-of-a-Kind", "Four-of-a-Kind", "Full House", "Small Straight", "Large Straight", "Yahtzee"];
 
-let roundsPlayed = 0;
+let categoriesFilled = 0;
 
 export default function renderYahtzeeScoreChart(element = document.createElement('div'),
     params = {
@@ -22,21 +22,42 @@ export default function renderYahtzeeScoreChart(element = document.createElement
     element.innerHTML = `
         <h2>Scores & Charts</h2>
         <ul id="categories"></ul>
-        <p></p>
+        <h2 id="totalScore">Current Total: 0</h2>
 
         `;
 
     for (let category of categories)
     {
         let newCategory = document.createElement("li");
-        newCategory.innerHTML = `${category}:`;
+        newCategory.innerHTML = `${category}: `;
         newCategory.addEventListener("click", function(){
-            params.addScore
-            console.log(this.score);
+            let x = newCategory.innerText.indexOf(":") + 1;
+            if(newCategory.innerText.substring(x).trim().length > 0){
+                return;
+            }
+
+            let pointsScored = params.addScore();
+            categoriesFilled += 1;
+
+            this.innerText += " " + pointsScored;
+            updateScore(params.score)
+            
+
+            if (gameOver()){
+                //!Receive user data from session storage, parse JSON string for necessary 
+                //! information, add to submit score
+                //userID
+                //gamerTag
+                //profilePicture
+                let dateAchieved = new Date();
+                //include score
+                params.submitScore();
+            }
+            
+
         });
 
         document.getElementById("categories").appendChild(newCategory);
-
 
     }
 
@@ -45,5 +66,23 @@ export default function renderYahtzeeScoreChart(element = document.createElement
   }
 
 
+function updateScore(score){
+    document.getElementById("totalScore").innerText = `Current Total: ${score}`;
+}
 
+function gameOver()
+{
+    return categoriesFilled === 13;
+}
+
+function buildScoreObject(score){
+    let userInfo = sessionStorage.getItem("placeholder").json();
+
+
+    let newEntry = {
+
+    }
+
+    return newEntry;
+}
 
