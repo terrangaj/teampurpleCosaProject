@@ -5,31 +5,28 @@ Date:     2026-05-12
 Purpose:  Contains functions to get data concerning user
 */
 
-
 export async function getUser() {
+  //This will change to have code the gets an ID from a storage when they log in
+  const userID = "AC1";
 
-    //This will change to have code the gets an ID from a storage when they log in
-    const userID = "1";
+  const searchQuery = `id=${userID}`;
 
-    const searchQuery = `id=${userID}`;
+  const result = await fetch(`/api/users?${searchQuery}`);
 
-    const result = await fetch(`/api/users?${searchQuery}`);
+  //if result does not have an OK status then return an empty array
+  if (!result.ok) {
+    return [];
+  }
 
-    //if result does not have an OK status then return an empty array
-    if (!result.ok) { return [] }
+  //parse the JSON from the result into a JS array of Product objects - wait for parsing to complete then return
+  const dataFromAPI = await result.json();
 
-    //parse the JSON from the result into a JS array of Product objects - wait for parsing to complete then return
-    const dataFromAPI = await result.json();
-
-    return dataFromAPI.data || dataFromAPI;
+  return dataFromAPI.data || dataFromAPI;
 }
 
-export async function getUserScores(game){
+export async function getUserScores(game) {
+  //This will change to the session storage grab
+  const userID = "AC1";
 
-    //This will change to the session storage grab
-    const userID = "1";
-
-    const searchQuery = `id=${userId}`;
-
-
+  const searchQuery = `id=${userId}`;
 }
