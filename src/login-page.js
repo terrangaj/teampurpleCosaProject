@@ -4,6 +4,9 @@
  * @param {*} element - HTML element target container
  * @param {*} params - optional values, objects or functions needed to render on the page
  */
+
+import {login} from './lib/user-service.js';
+
 export default function renderLoginPage(
 element = document.createElement('div'), /*default - new div element*/
 params = { title: 'Login' } /*default - object with title property*/
@@ -24,13 +27,30 @@ params = { title: 'Login' } /*default - object with title property*/
                 <label for="password" class="form-label">Password</label>
                 <input type="password" class="form-control" id="password" placeholder="Enter your password">
             </div>
-            <input class="btn btn-primary" type="submit" value="Login">
+            <input class="btn btn-primary" type="submit" id="submit" value="Login">
             <div clas"mb-3">
                 <a href="/register">Don't have an account? Register</a>
             </div>
         </form>
         `;
 
+        const loginInput = document.getElementById("email");
+        const passInput = document.getElementById("password");
+
+        const form = document.getElementById("login-form");
+        // form.addEventListener("submit", () => {
+        //     const login = login(
+        //         {
+        //             email: loginInput.value,
+        //             password: passInput.value
+        //         }
+        //     )
+
+        //     console.log(login);
+        // })
+        form.addEventListener("submit", login);
+
+        
     //return the element in case it is needed for further logic
     return element;
 };
