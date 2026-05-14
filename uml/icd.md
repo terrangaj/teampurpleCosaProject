@@ -11,9 +11,15 @@ classDiagram
     class UserService {
         +login(email:string, password:string)
         +register(user:User[])
-        +checkEmail(email:string)
+        +getCurrentUser() User
+        +logoutUser() void
     }
 
+    class dbAPI {
+        +GET /users?email,password User[]
+        +GET /users?email User[]
+        +POST /users(user:User) User
+    }
     class UserList {
         +registerUser(User[]:user)
         +checkUser(email:string, password:string)
@@ -25,12 +31,14 @@ classDiagram
     }
 
     class RegisterPage {
-         +renderRegisterPage(element:HTMLElement,title:string,pageNum:int):HTMLElement
+         +renderRegisterPage(element:HTMLElement,title:string):HTMLElement
+         +validate(password:String, confirmPassword:string) boolean
     }
     
     LoginPage --> UserService : uses
     RegisterPage --> UserService : uses
-    UserService --> UserList : uses
+    UserService --> dbAPI : calls
+    dbAPI ->> User : returns
 
     
 

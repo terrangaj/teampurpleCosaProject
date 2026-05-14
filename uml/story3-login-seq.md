@@ -11,25 +11,26 @@ title: User logs into the website
     actor u as Gamer
     participant p as LoginPage<br><<component>>
     participant s as UserService<br><<service>>
-    participant l as UserList<br><<component>>
+    participant api as JSON API<br><<datastore>>
 
     u->>p: navigates to page
     activate p
 
     p->>p: renderLoginPage(element, title)
+    u->>p: submits email and password
     p->>s: login(email, password)
     activate s
-    s->>l: checkUser(email, password)
-    activate l
-    l->>s: User[]
-    deactivate l
+    s->>api: GET /users?email=email&password=password
+    activate api
+    api->>s: User[]
+    deactivate api
     s->>p: User[]
+    deactivate s
     alt User object is empty
         p-->>u: Error: email or password is incorrect
     else User object exists
         p-->>u: Gamer is logged in
     end
-    deactivate s
     deactivate p
 
 ```

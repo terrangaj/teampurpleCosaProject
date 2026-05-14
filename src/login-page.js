@@ -23,10 +23,13 @@ params = { title: 'Login' } /*default - object with title property*/
                 <label for="email" class="form-label">Email</label>
                 <input type="email" class="form-control" id="email" placeholder="Enter your email">
             </div>
-            <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" class="form-control" id="password" placeholder="Enter your password">
+            <div class="input-group">
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Enter your password">
+                </div>
             </div>
+            <div id="login-message" class="mb-3"></div>
             <input class="btn btn-primary" type="submit" id="submit" value="Login">
             <div clas"mb-3">
                 <a href="/register">Don't have an account? Register</a>
@@ -34,22 +37,62 @@ params = { title: 'Login' } /*default - object with title property*/
         </form>
         `;
 
-        const loginInput = document.getElementById("email");
-        const passInput = document.getElementById("password");
 
         const form = document.getElementById("login-form");
-        form.addEventListener("submit", () => {
-            login(
-                {
-                    email: loginInput.value,
-                    password: passInput.value
-                });
-            console.log("function works");
+        form.addEventListener("submit", async (event) => {
             event.preventDefault();
+
+            const emailInput = document.querySelector("#email").value.trim();
+            const passwordInput = document.querySelector("#password").value;
+            const message = document.querySelector("#login-message");
+            
+            const user = await login(emailInput, passwordInput);
+
+            if (!user.length) {
+                message.className = 'alert alert-danger';
+                message.textContent = 'Error: Incorrect email and password'
+            }
+            else {
+                localStorage.setItem('currentUser', JSON.stringify(user[0]));
+                message.className = 'alert alert-success';
+                message.textContent = `Welcome back, ${user[0].gamerTag}`;
+            }
         });
         
 
         
+        /*!
+ * Bootstrap Show Password Toggle v1.4.1
+ * Copyright 2020-2023 C.Oliff
+ * Licensed under MIT (https://github.com/coliff/bootstrap-show-password-toggle/blob/main/LICENSE)
+ */
+
+        /*
+    var ShowPasswordToggle = document.querySelector("[type='password']");
+    ShowPasswordToggle.onclick = function () {
+    document.querySelector("[type='password']").classList.add("input-password");
+    document.getElementById("toggle-password").classList.remove("d-none");
+
+    const passwordInput = document.querySelector("[type='password']");
+    const togglePasswordButton = document.getElementById("toggle-password");
+
+    togglePasswordButton.addEventListener("click", togglePassword);
+    function togglePassword() {
+        if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePasswordButton.setAttribute("aria-label", "Hide password.");
+        } else {
+        passwordInput.type = "password";
+        togglePasswordButton.setAttribute(
+            "aria-label",
+            "Show password as plain text. " +
+            "Warning: this will display your password on the screen."
+        );
+        }
+    }
+    };
+    */
+
     //return the element in case it is needed for further logic
     return element;
 };

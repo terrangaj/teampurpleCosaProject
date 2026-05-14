@@ -103,6 +103,17 @@
 				{"id":8, "orderId":3, "productId":2, "quantity":5},
 				{"id":9, "orderId":3, "productId":11, "quantity":5}
 			]
-		}
-	]	
+		}	
+	],
+	"users": [
+    {
+      "id": "AC1",
+      "email": "testaccount@test.ca",
+      "password": "Testing1234",
+      "gamerTag": "John Doe",
+      "profilePicture": "deer",
+      "isAdmin": 1
+    }
+  ]
+	
 }
