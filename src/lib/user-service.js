@@ -22,10 +22,23 @@ export async function login(email, password){
     return await result.json();
 }
 
-export async function register(email, password, confirmPassword, avatarId)
+export async function register(email, password, confirmPassword, gamerTag, profilePicture)
 {
+    // check to see if the email is already taken
+    const checkResult = await fetch(`/api/users?email=${encodeURIComponent(email)}`);
+    if (!checkResult.ok) { return null }
+    const existing = await checkResult.json();
+    if (existing.length) { return { emailTaken: true } }
+
+    //TODO
+    // Find what the highest ID is and make the new users id be incremented by one off that
+
+    // create the new user and post it to the API
     const result = await fetch('/api/users', {
         method: 'POST',
-        body: JSON.stringify({ id, isAdmin: 0, gamerTag, email, password, profilePicture }),
+        body: JSON.stringify({ id, email, password, gamerTag, profilePicture, isAdmin : 0}),
     });
+    if (!result.ok) 
+        { return null }
+    return await result.json();
 }

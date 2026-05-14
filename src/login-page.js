@@ -13,6 +13,7 @@ params = { title: 'Login' } /*default - object with title property*/
 ) {
     //set the content for the home page
     element.innerHTML = `
+    <div class=container mt-4" style="max-width:540px">
         <div>
             <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech Logo" />
             ${params.title}</h1>
@@ -31,10 +32,11 @@ params = { title: 'Login' } /*default - object with title property*/
             </div>
             <div id="login-message" class="mb-3"></div>
             <input class="btn btn-primary" type="submit" id="submit" value="Login">
-            <div clas"mb-3">
+            <div class="mb-3">
                 <a href="/register">Don't have an account? Register</a>
             </div>
         </form>
+    </div>
         `;
 
 
@@ -42,17 +44,20 @@ params = { title: 'Login' } /*default - object with title property*/
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
 
+            // Obtain fields from the login-form
             const emailInput = document.querySelector("#email").value.trim();
             const passwordInput = document.querySelector("#password").value;
             const message = document.querySelector("#login-message");
             
+            // call login With the fields, accesses user-service.js login function
             const user = await login(emailInput, passwordInput);
 
+            // if user is not returned, call an alert and error message
             if (!user.length) {
                 message.className = 'alert alert-danger';
                 message.textContent = 'Error: Incorrect email and password'
             }
-            else {
+            else { // set localstorage currentUser to the stringify json of the returned user, and appropraite messages.
                 localStorage.setItem('currentUser', JSON.stringify(user[0]));
                 message.className = 'alert alert-success';
                 message.textContent = `Welcome back, ${user[0].gamerTag}`;
