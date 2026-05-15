@@ -1,14 +1,16 @@
 /*
-    Filename:    personal-leaderbord.cy.js
+    Filename:    personal-leaderboard.js
     Student:     
     Course:      COSA 195 (Systems Project)
     Date:        2026-05-15
-    Purpose:     Test Personal Leaderboard Component
+    Purpose:     Test Personal Leaderboard
 */
-import renderPersonalLbList from "../../src/components/personal-leaderboard";
-import textScores from "../fixtures/craps-global-scores.json";
-import { getPersonalThree } from "../../src/lib/user-service";
 
-describe("counter component tests", () => {
- 
-});
+import renderPersonalLb from "../../src/components/personal-leaderboard";
+import testScores from '../fixtures/craps-global-scores.json'
+
+describe("Personal leaderboard component test", () => {
+    it('displays the scores properly when loaded', () => {
+        cy.mount(renderPersonalLb, )
+    })
+})

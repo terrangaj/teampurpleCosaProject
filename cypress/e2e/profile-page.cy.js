@@ -41,4 +41,12 @@ describe("contact page test", () => {
   it("has scoreboard", () => {
     cy.get("#score_board").should("have.descendants", "div");
   });
+
+  it("test logout button", () => {
+    cy.get("button#btnLogout")
+      .click()
+      .should(() => {
+        expect(localStorage.getItem("currentUser")).to.be.null;
+      });
+  });
 });
