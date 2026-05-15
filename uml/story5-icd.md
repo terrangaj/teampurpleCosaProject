@@ -9,21 +9,33 @@ classDiagram
 %%  direction LR
 
     class leaderboard-page{
-        +init()
-        +renderLeaderboardPage()
-        :HTMLElement
-        +displayYahtzeeCount():HTMLElement
-        +displayCraps():HTMLElement
-
+        +renderLeaderboard(element:HTMLElement,params:params[]):HTMLElement
+        
     }
 
-    class leaderboard{
-        
-        -score:Scores[]
-        -title:String
+    class leaderboard-list{
+        +renderLeaderboardList(element:HTMLElement,params:params[]):HTMLElement
+    }
 
-        +renderGlobalThree(Scores[]:score,String:title)
-        +
+    class scores-service{
+        +getGlobalThree(game:String,params:params[]):score[]
+    }
+
+    class db-for-api{
+        -CrapsGlobalScores:scores[]
+        -YahtzeeCountGlobalScores;scores[]
+    }
+
+    class score{
+        -scoreid:int
+        -user:user
+        -game:String
+        -score:int
+        -dateAchieved
+
+        +score(scoreId:int,user:user,game:string,score:int,dateAchieved:date)   
+
+
     }
 
     
@@ -32,7 +44,10 @@ classDiagram
 
 
 %% Relationships
-leaderboard-page --> leaderboard : implements 
+leaderboard-page --> leaderboard-list : implements 
+leaderboard-page --> scores-service: generates
+scores-service --> db-for-api: fetches
+db-for-api --> score: uses
 
 
     
