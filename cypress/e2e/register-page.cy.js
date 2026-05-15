@@ -17,6 +17,7 @@ describe('login page test', () => {
         cy.get('#email').type('newaccount2@test.ca')
         cy.get('#password').type('Testing4321')
         cy.get('#confirmPassword').type('Testing4321')
+        cy.get('#avatar-elephant').click({force: true})
         cy.get('#submit').click()
 
         cy.url().should('include', 'http://localhost:5173')
