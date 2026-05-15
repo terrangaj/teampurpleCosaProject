@@ -16,13 +16,19 @@ describe('Leaderboard data test', () => {
 
     it('compares the top and second place scores',() =>  {
 
-        cy.get('#YahtzeeCountList li #score').eq(0)
+        cy.get('#YahtzeeCountList li span:nth-of-type(2)').first()
         .invoke('text').then(parseInt)
         .then((scoreA) => {
-            cy.get('#YahtzeeCountList li #score').eq(1)
+            cy.get('#YahtzeeCountList li:nth-of-type(2) span:nth-of-type(2)')
             .invoke('text').then(parseInt)
             .then((scoreB) => {
-                expect(scoreA, 'player A wins').to.be.lessThan(scoreB)
+                cy.get('#YahtzeeCountList li:nth-of-type(3) span:nth-of-type(2)')
+                .invoke('text').then(parseInt)
+                .then((scoreC)=> {
+                    expect(scoreA, 'player A wins').to.be.lessThan(scoreB)
+                    expect(scoreB,'player B wins').to.be.lessThan(scoreC)
+                })
+                
             })
         })
     })

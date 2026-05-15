@@ -1,61 +1,42 @@
 {
-  "CrapsGlobalScores": [
+ "CrapsGlobalScores": [
     {
       "statId": 1,
-      "user": [
-        {"id": 1, "gamerTag": "sigma_rizzler", "avatar": "img_file"},
-        {"id": 2, "gamerTag": "gyatt_man", "avatar": "img_file"},
-        {"id": 3, "gamerTag": "little_boy", "avatar": "img_file"},
-        {"id": 4, "gamerTag": "sigskd", "avatar": "img_file"}
-      ],
+      "user": 
+        {"id": 1, "gamerTag": "sigma_rizzler", "avatar": "bison"},
       "game": "Craps",
       "score": 200,
       "dateAchieved": "2026-05-11"
     },
     {
       "statId": 2,
-      "user": [
-        {"id": 5, "gamerTag": "dice_demon", "avatar": "img_file"},
-        {"id": 6, "gamerTag": "lucky_larry", "avatar": "img_file"},
-        {"id": 7, "gamerTag": "hot_roller", "avatar": "img_file"},
-        {"id": 8, "gamerTag": "craps_king99", "avatar": "img_file"}
-      ],
+      "user": 
+        {"id": 5, "gamerTag": "dice_demon", "avatar": "elephant"},
       "game": "Craps",
       "score": 450,
       "dateAchieved": "2026-05-09"
     },
     {
       "statId": 3,
-      "user": [
-        {"id": 9, "gamerTag": "neon_shooter", "avatar": "img_file"},
-        {"id": 10, "gamerTag": "bigbucks_bob", "avatar": "img_file"},
-        {"id": 11, "gamerTag": "rollmaster_flex", "avatar": "img_file"},
-        {"id": 12, "gamerTag": "seven_out", "avatar": "img_file"}
-      ],
+      "user": 
+        {"id": 9, "gamerTag": "neon_shooter", "avatar": "squirrel"},
+      
       "game": "Craps",
       "score": 310,
       "dateAchieved": "2026-05-07"
     },
     {
       "statId": 4,
-      "user": [
-        {"id": 13, "gamerTag": "snake_eyes_sam", "avatar": "img_file"},
-        {"id": 14, "gamerTag": "yolo_roller", "avatar": "img_file"},
-        {"id": 15, "gamerTag": "pass_line_pete", "avatar": "img_file"},
-        {"id": 16, "gamerTag": "boxcar_benny", "avatar": "img_file"}
-      ],
+      "user": 
+        {"id": 13, "gamerTag": "snake_eyes_sam", "avatar": "elephant"},
       "game": "Craps",
       "score": 575,
       "dateAchieved": "2026-05-03"
     },
     {
       "statId": 5,
-      "user": [
-        {"id": 17, "gamerTag": "double_down_dan", "avatar": "img_file"},
-        {"id": 18, "gamerTag": "hardway_hank", "avatar": "img_file"},
-        {"id": 19, "gamerTag": "field_bet_fiona", "avatar": "img_file"},
-        {"id": 20, "gamerTag": "natural_nina", "avatar": "img_file"}
-      ],
+      "user": 
+        {"id": 17, "gamerTag": "double_down_dan", "avatar": "tiger"},
       "game": "Craps",
       "score": 130,
       "dateAchieved": "2026-04-30"
@@ -64,62 +45,42 @@
 "YahtzeeCountGlobalScores": [
   {
     "statId": 1,
-    "user": [
-      {"id": 1, "gamerTag": "dice_wizard", "avatar": "img_file"},
-      {"id": 2, "gamerTag": "yahtzee_yolo", "avatar": "img_file"},
-      {"id": 3, "gamerTag": "five_of_a_kind", "avatar": "img_file"},
-      {"id": 4, "gamerTag": "roll_n_score", "avatar": "img_file"}
-    ],
+    "user": 
+      {"id": 1, "gamerTag": "dice_wizard", "avatar": "elephant"},
     "game": "YahtzeeCount",
-    "score": 245,
+    "score": 24,
     "dateAchieved": "2026-05-11"
   },
   {
     "statId": 2,
-    "user": [
-      {"id": 5, "gamerTag": "full_house_fred", "avatar": "img_file"},
-      {"id": 6, "gamerTag": "bonus_blitz", "avatar": "img_file"},
-      {"id": 7, "gamerTag": "triple_threat99", "avatar": "img_file"},
-      {"id": 8, "gamerTag": "upper_section_ux", "avatar": "img_file"}
-    ],
+    "user": 
+      {"id": 5, "gamerTag": "full_house_fred", "avatar": "tiger"},
     "game": "YahtzeeCount",
-    "score": 480,
+    "score": 48,
     "dateAchieved": "2026-05-09"
   },
   {
     "statId": 3,
-    "user": [
-      {"id": 9, "gamerTag": "small_straight_sal", "avatar": "img_file"},
-      {"id": 10, "gamerTag": "chance_master", "avatar": "img_file"},
-      {"id": 11, "gamerTag": "large_larry", "avatar": "img_file"},
-      {"id": 12, "gamerTag": "scorecard_slayer", "avatar": "img_file"}
-    ],
+    "user": 
+      {"id": 9, "gamerTag": "small_straight_sal", "avatar": "squirrel"},
     "game": "YahtzeeCount",
-    "score": 330,
+    "score": 33,
     "dateAchieved": "2026-05-07"
   },
   {
     "statId": 4,
-    "user": [
-      {"id": 13, "gamerTag": "four_kind_king", "avatar": "img_file"},
-      {"id": 14, "gamerTag": "reroll_rex", "avatar": "img_file"},
-      {"id": 15, "gamerTag": "ones_and_done", "avatar": "img_file"},
-      {"id": 16, "gamerTag": "sixes_supreme", "avatar": "img_file"}
-    ],
-    "game": "YahtzeeCount",
-    "score": 560,
+    "user": 
+      {"id": 13, "gamerTag": "four_kind_king", "avatar": "tiger"},
+     "game": "YahtzeeCount",
+    "score": 56,
     "dateAchieved": "2026-05-03"
   },
   {
     "statId": 5,
-    "user": [
-      {"id": 17, "gamerTag": "two_pair_tommy", "avatar": "img_file"},
-      {"id": 18, "gamerTag": "wild_cup_wendy", "avatar": "img_file"},
-      {"id": 19, "gamerTag": "bonus_hunter_b", "avatar": "img_file"},
-      {"id": 20, "gamerTag": "yahtzee_queen", "avatar": "img_file"}
-    ],
+    "user": 
+      {"id": 17, "gamerTag": "two_pair_tommy", "avatar": "tiger"},
     "game": "YahtzeeCount",
-    "score": 155,
+    "score": 15,
     "dateAchieved": "2026-04-30"
   }
 ]
