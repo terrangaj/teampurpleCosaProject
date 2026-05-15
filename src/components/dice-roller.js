@@ -31,7 +31,7 @@ export default function createDiceRender(
     diceArray.push(0);
   }
 
-  const btn = document.querySelector(`.rollButton`);
+  const btn = element.querySelector(`.rollButton`);
   console.log(document.querySelector(`.rollButton`))
   btn.addEventListener("click", rollDie);
   function rollDie() {
