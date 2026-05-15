@@ -42,6 +42,7 @@ describe("contact page test", () => {
     cy.get("#score_board").should("have.descendants", "div");
   });
 
+  //Test the logout button functionality
   it("test logout button", () => {
     cy.get("button#btnLogout")
       .click()
