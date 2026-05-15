@@ -17,5 +17,5 @@ export function uploadYahtzeeCountScore(scoreObject) {
   scoreObject.game = "Yahtzee Count";
   // For now, the scoreObject just gets printed.
   console.log(scoreObject);
-  return scoreObject;
+  return "Your score has been submitted";
 }

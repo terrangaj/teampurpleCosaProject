@@ -7,7 +7,7 @@ Purpose:     Displays and allows the user to score a Yahtzee roll.
 */
 
 /** Array of strings for all categories to score in a Yahtzee game*/
-const categories = [
+const CATEGORIES = [
   "Aces",
   "Twos",
   "Threes",
@@ -47,7 +47,7 @@ export default function renderYahtzeeScoreChart(
       return 1;
     },
     submitScore: function () {
-      console.log("Score submitted!");
+      return "Score submitted!";
     },
   },
 ) {
@@ -62,7 +62,7 @@ export default function renderYahtzeeScoreChart(
         `;
 
   // Create a category that can be clicked on to add score to the game.
-  for (let category of categories) {
+  for (let category of CATEGORIES) {
     // Create the category element
     let newCategory = createCategory(category);
 
@@ -94,9 +94,10 @@ export default function renderYahtzeeScoreChart(
         // should be processed.
         if (gameOver()) {
           let scoreObject = buildScoreObject(params.score);
-          params.submitScore(scoreObject);
+          let confirmationMessage = params.submitScore(scoreObject);
           element.children.namedItem("roundCount").innerText =
             `Round ${categoriesFilled}/13 - Game Complete!`;
+            element.children.namedItem("totalScore").innerHTML += "<br/>" + confirmationMessage;
         }
       }
     });
@@ -152,7 +153,7 @@ function createCategory(category) {
  * @returns An object containing the information listed.
  */
 function buildScoreObject(score) {
-  //let userInfo = sessionStorage.getItem("currentUser").json();
+  //let userInfo = localStorage.getItem("currentUser").json();
   let userId = 1;
   let gamerTag = "John Doe";
   let avatar = "img_path";

@@ -52,9 +52,9 @@ sequenceDiagram
         ysc->>ycp: submitScore(scoreObject)
         ycp->>sservice: uploadYahtzeeCountScore()
         activate sservice
-        sservice-->>ycp: returns scoreObject: Object
+        sservice-->>ycp: returns confirmationMessage: String
         deactivate sservice
-        ycp-->>ysc: returns scoreObject: Object
+        ycp-->>ysc: returns confirmationMessage: String
     end
 
     deactivate ycp

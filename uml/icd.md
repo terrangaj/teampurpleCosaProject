@@ -23,7 +23,7 @@ classDiagram
     }
 
     class ScoreService {
-        +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : Object
+        +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
     }
 
     %% Relationships

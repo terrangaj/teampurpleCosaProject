@@ -51,7 +51,7 @@ export default function renderYahtzeeCountPage(
       return -1;
     },
     submitScore: function (scoreObject) {
-      uploadYahtzeeCountScore(scoreObject);
+      return uploadYahtzeeCountScore(scoreObject);
     },
   };
 
