@@ -3,7 +3,7 @@
     {
       "statId": 1,
       "user": 
-        {"id": 1, "gamerTag": "sigma_rizzler", "avatar": "img_file"},
+        {"id": 1, "gamerTag": "sigma_rizzler", "avatar": "bison"},
       "game": "Craps",
       "score": 200,
       "dateAchieved": "2026-05-11"
@@ -11,7 +11,7 @@
     {
       "statId": 2,
       "user": 
-        {"id": 5, "gamerTag": "dice_demon", "avatar": "public/images/elephant 1.png"},
+        {"id": 5, "gamerTag": "dice_demon", "avatar": "elephant"},
       "game": "Craps",
       "score": 450,
       "dateAchieved": "2026-05-09"
@@ -19,7 +19,7 @@
     {
       "statId": 3,
       "user": 
-        {"id": 9, "gamerTag": "neon_shooter", "avatar": "public/images/elephant 1.png"},
+        {"id": 9, "gamerTag": "neon_shooter", "avatar": "squirrel"},
       
       "game": "Craps",
       "score": 310,
@@ -28,7 +28,7 @@
     {
       "statId": 4,
       "user": 
-        {"id": 13, "gamerTag": "snake_eyes_sam", "avatar": "public/images/elephant 1.png"},
+        {"id": 13, "gamerTag": "snake_eyes_sam", "avatar": "elephant"},
       "game": "Craps",
       "score": 575,
       "dateAchieved": "2026-05-03"
@@ -36,7 +36,7 @@
     {
       "statId": 5,
       "user": 
-        {"id": 17, "gamerTag": "double_down_dan", "avatar": "img_file"},
+        {"id": 17, "gamerTag": "double_down_dan", "avatar": "tiger"},
       "game": "Craps",
       "score": 130,
       "dateAchieved": "2026-04-30"
@@ -46,7 +46,7 @@
   {
     "statId": 1,
     "user": 
-      {"id": 1, "gamerTag": "dice_wizard", "avatar": "public/images/elephant 1.png"},
+      {"id": 1, "gamerTag": "dice_wizard", "avatar": "elephant"},
     "game": "YahtzeeCount",
     "score": 245,
     "dateAchieved": "2026-05-11"
@@ -54,7 +54,7 @@
   {
     "statId": 2,
     "user": 
-      {"id": 5, "gamerTag": "full_house_fred", "avatar": "img_file"},
+      {"id": 5, "gamerTag": "full_house_fred", "avatar": "tiger"},
     "game": "YahtzeeCount",
     "score": 480,
     "dateAchieved": "2026-05-09"
@@ -62,7 +62,7 @@
   {
     "statId": 3,
     "user": 
-      {"id": 9, "gamerTag": "small_straight_sal", "avatar": "public/images/elephant 1.png"},
+      {"id": 9, "gamerTag": "small_straight_sal", "avatar": "squirrel"},
     "game": "YahtzeeCount",
     "score": 330,
     "dateAchieved": "2026-05-07"
@@ -70,7 +70,7 @@
   {
     "statId": 4,
     "user": 
-      {"id": 13, "gamerTag": "four_kind_king", "avatar": "img_file"},
+      {"id": 13, "gamerTag": "four_kind_king", "avatar": "tiger"},
      "game": "YahtzeeCount",
     "score": 560,
     "dateAchieved": "2026-05-03"
@@ -78,8 +78,7 @@
   {
     "statId": 5,
     "user": 
-      {"id": 17, "gamerTag": "two_pair_tommy", "avatar": "public/images/elephant 1.png"},
-    
+      {"id": 17, "gamerTag": "two_pair_tommy", "avatar": "tiger"},
     "game": "YahtzeeCount",
     "score": 155,
     "dateAchieved": "2026-04-30"

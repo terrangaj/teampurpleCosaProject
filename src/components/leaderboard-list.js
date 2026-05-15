@@ -22,8 +22,8 @@ export default function renderLeaderboardList(
     element.innerHTML = params.scores.reduce((str, p) => `
     ${str}
     <li class="list-group-item d-flex  align-items-center">
-        <img  src ="${p.user.avatar}" class="p-2 icon-img" />
-        <div class="p-2 flex-grow-1">${p.user.gamerTag}</div>
+        <img  src ="images/${p.user.avatar}.png" class="p-2 icon-img" />
+        <div class="p-2 flex-grow-1" id="gamerTag">${p.user.gamerTag}</div>
         <span class = "p-2 badge bg-primary rounded pill">${p.score}</span>
     </li>
     `, '');
