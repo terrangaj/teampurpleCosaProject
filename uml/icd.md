@@ -45,7 +45,7 @@ classDiagram
 
 %% Relationships
 leaderboard-page --> leaderboard-list : implements 
-leaderboard-page --> scores-service: generates
+leaderboard-page --> scores-service: uses
 scores-service --> db-for-api: fetches
 db-for-api --> score: uses
 
