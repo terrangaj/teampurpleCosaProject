@@ -22,7 +22,7 @@ describe('login page test', () => {
 
         cy.url().should('include', 'http://localhost:5173')
         cy.get('#gamerTag').should('have.text', "New Account") 
-        //todo check the #profileButton
+        cy.get('#profileButton').invoke('prop', 'src').should('contain', 'elephant')
     })
 
     it('displays error message with existing email', () => {
