@@ -1,0 +1,86 @@
+/*
+    Filename:    login-page.cy.js
+    Student:     teampurple2026
+    Course:      COSA 195 (Systems Project)
+    Date:        2026-05-15
+    Purpose:     End To End test Login Page Component
+*/
+
+
+describe('login page test'), () => {
+    beforeEach(() => {
+        cy.visit(`http://localhost:5173/login`)
+    })
+
+    it('redirects to dashboard with valid creds', () => {
+        cy.get('#email').type('testaccount@test.ca')
+        cy.get('#password').type('Testing1234')
+        cy.get('#submit').click()
+
+        cy.url().should('include', '/dashboard')
+    })
+
+    it('displays error message with invalid creds', () => {
+        cy.get('#email').type('noaccount@test.ca')
+        cy.get('#password').type('Testing1234')
+        cy.get('#submit').click()
+
+        const expectedInnerText = `Incorrect email and password`
+
+        cy.get('#login-message').should('have.text', expectedInnerText);
+    })
+
+
+    it('displays error message with no email input', () => {
+        cy.get('#email').type('noaccount@test.ca')
+        cy.get('#submit').click()
+
+        const expectedInnerText = `Incorrect email and password`
+
+        cy.get('#login-message').should('have.text', expectedInnerText);
+    })
+
+    it('displays error message with no password input', () => {
+        cy.get('#password').type('Testing1234')
+        cy.get('#submit').click()
+
+        const expectedInnerText = `Incorrect email and password`
+
+        cy.get('#login-message').should('have.text', expectedInnerText);
+    })
+
+    
+    it('triggers HTML validation message with wrong email format', () => {
+        cy.get('#email').type('noaccount')
+        cy.get('#password').type('Testing1234')
+        cy.get('#submit').click()
+
+        const expectedInnerText = `Please include an '@' in the email address.`
+    
+        cy.get('#email').its('validationMessage').should('contain', )
+    })
+
+    //not sure if redundant
+    it('triggers HTML validation message with no input', () => {
+        cy.get('#submit').click()
+
+        const expectedInnerText = `Incorrect email and password`
+
+        cy.get('#login-message').should('have.text', expectedInnerText);
+    })
+
+    it('redirects to register page when clicking register link', () => {
+        cy.get('a[href*="register"]').click()
+
+        cy.url().should('include', '/register')
+    })
+
+    
+
+
+
+
+
+
+
+}
