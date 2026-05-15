@@ -158,14 +158,6 @@
       "gamerTag": "JohnDoe",
       "profilePicture": "deer",
       "isAdmin": 1
-    },
-    {
-      "email": "newaccount2@test.ca",
-      "password": "Testing4321",
-      "gamerTag": "New Account",
-      "profilePicture": "bison",
-      "isAdmin": 0,
-      "id": "aaQMFBBuOEc"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

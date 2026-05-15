@@ -80,7 +80,7 @@ describe('login page test', () => {
     //TODO: TESTING SHOW PASSWORD ICON
     // it('shows password when clicking on icon', () => {
         
-    // })
+    // })gi
 
     it('redirects to register page when clicking register link', () => {
         cy.get('#registerlink').click()
