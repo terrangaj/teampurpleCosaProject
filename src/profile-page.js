@@ -7,6 +7,7 @@
  */
 
 import { getUser } from "./lib/user-service";
+import { getPersonalThree } from "./lib/user-service";
 
 export default async function renderProfilePage(
   element = document.createElement("div") /*default - new div element*/,
@@ -14,9 +15,20 @@ export default async function renderProfilePage(
 ) {
   const user = await getUser();
 
-  console.log(user);
+  const yahtzeeScores = await getPersonalThree("YahtzeeCountGlobalScores");
+  const crapsScores = await getPersonalThree("CrapsGlobalScores");
 
-  let data = user[0];
+  console.log(user);
+  console.log(yahtzeeScores);
+  console.log(crapsScores);
+
+
+
+
+
+
+
+
 
   element.innerHTML = `
     <div>
@@ -25,11 +37,11 @@ export default async function renderProfilePage(
     </div>
 
     <div id='profile' class="d-flex justify-content-center align-items-center">
-        <img src='images/${data.profilePicture}.png' class="mw-75"/>
+        <img src='images/${user.profilePicture}.png' class="mw-75"/>
         <div class="align-items-left"> 
-          <h4 class="text-danger">${data.isAdmin === 1 ? "Administrator Account" : ""}</h4>
-          <h2>${data.gamerTag}</h2>
-          <h4>${data.email}</h4>
+          <h4 class="text-danger">${user.isAdmin === 1 ? "Administrator Account" : ""}</h4>
+          <h2>${user.gamerTag}</h2>
+          <h4>${user.email}</h4>
         </div>
     </div>
 
