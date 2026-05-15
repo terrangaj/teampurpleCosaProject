@@ -32,13 +32,11 @@ export default function createDiceRender(
   }
 
   const btn = element.querySelector(`.rollButton`);
-  console.log(document.querySelector(`.rollButton`))
   btn.addEventListener("click", rollDie);
   function rollDie() {
     const count = diceArray.length;
     for (let i = 1; i <= count; i++) {
       let currentRoll = Math.floor(Math.random() * 6) + 1;
-      console.log(document.getElementById(`dice${i}`));
       document.getElementById(`dice${i}`).src = `/images/dice${currentRoll}.png`;
       diceArray[i - 1] = currentRoll;
     }
