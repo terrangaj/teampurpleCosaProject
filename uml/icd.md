@@ -18,6 +18,11 @@ classDiagram
         +renderNavBar(element:HTMLElement, paramsObject):HTMLElement
     }
 
+    class PersonalLeaderboard {
+        <<component>>
+        +renderPersonalLbList(element, params):HTMLElement
+    }
+
 
     class User {
         <<model>>
@@ -26,17 +31,20 @@ classDiagram
         password: string
         gamerTag: string
         profilePicture: String
-        isAdmin: int (0-false, 1-true)
-    
+        isAdmin: int
     }
 
     class UserService {
         <<service>>
-        +getUser(): Array[]
+        +getUser(): JSON data
+        +logoutUser():
+        +getGlobal(game, params): JSON data
+        +getPersonal(game): Array[]
     }
 
     %% Relationships
     NavBar <-- ProfilePage: layout
+    PersonalLeaderboard <-- ProfilePage: layout
 
     ProfilePage --> UserService: fetches data
     UserService --> User: uses

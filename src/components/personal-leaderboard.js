@@ -11,7 +11,7 @@
  * @param {*} element - css selector of element to inject content
  * @param {*} params - optional values, objects or functions needed to render on the page
  */
-export default function renderPersonalLbList(
+export default function renderPersonalLb(
     element = document.createElement('ol'),/*default - new button element*/
     params = { scores: [] }/* default - object with: Scores empty array */
 ) {

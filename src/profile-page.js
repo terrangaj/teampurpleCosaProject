@@ -6,32 +6,30 @@
  * Purpose: Allows user to view and interact with the profile page
  */
 
-import renderPersonalLbList from "./components/personal-leaderboard"
+import renderPersonalLb from "./components/personal-leaderboard"
 
 import { getUser } from "./lib/user-service";
-import { getPersonalThree } from "./lib/user-service";
+import { getPersonal } from "./lib/user-service";
 import { logoutUser } from "./lib/user-service";
 
 
 export default async function renderProfilePage(
   element = document.createElement("div") /*default - new div element*/,
-  params = { title: "Profile Page" } /*default - object with title property*/,
+  params = { title: "User Profile" } /*default - object with title property*/,
 ) {
+
+
   const user = await getUser();
 
-  const yahtzeeScores = await getPersonalThree("YahtzeeCountGlobalScores");
-  const crapsScores = await getPersonalThree("CrapsGlobalScores");
-
-  console.log(user);
-  console.log(yahtzeeScores);
-  console.log(crapsScores);
 
   element.innerHTML = `
     <div>
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech Logo" />
         ${params.title}</h1>
 
-        <button id="btnLogout" type="button" class="btn btn-secondary">Logout</Button>
+        <div class="d-flex flex-row-reverse">
+          <button id="btnLogout" type="button" class="btn btn-secondary">Logout</Button>
+        </div>
     </div>
 
     <div id='profile' class="d-flex justify-content-center align-items-center">
@@ -57,8 +55,12 @@ export default async function renderProfilePage(
     </div>
     `;
 
-    renderPersonalLbList(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
-    renderPersonalLbList(document.querySelector('#CrapsList'), { scores: crapsScores});
+    //Loading user scores and rendering them onto the profile page
+    const yahtzeeScores = await getPersonal("YahtzeeCountGlobalScores");
+    const crapsScores = await getPersonal("CrapsGlobalScores");
+
+    renderPersonalLb(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
+    renderPersonalLb(document.querySelector('#CrapsList'), { scores: crapsScores});
 
     document.getElementById("btnLogout").addEventListener("click", logoutUser);
 }

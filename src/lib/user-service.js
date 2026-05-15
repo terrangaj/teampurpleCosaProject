@@ -7,6 +7,11 @@ Purpose:  Contains functions to get data concerning user and users personal scor
 
 let userID = "";
 
+/**
+ * This function grabs the user JSON object in the
+ * from the local storage and returns it
+ * @returns JSON object
+ */
 export async function getUser() {
 
     // below is just a test of grabbing an object from local storage
@@ -21,23 +26,32 @@ export async function getUser() {
     localStorage.setItem("currentUser", JSON.stringify(user));
     //----------------------------------------------------
 
-
+    //parse the JSON data
     let data = JSON.parse(localStorage.getItem("currentUser"));
 
+    //sets the global variable to the users ID for use in ther functions
     userID = data.id;
 
     return data;
 }
 
 
-
+/**
+ * This function clears the local storage and sends them to the 
+ * home page
+ */
 export function logoutUser() {
     localStorage.removeItem('currentUser');
     window.location.href="/";
 }
 
 
-
+/**
+ * This function gets the data from the database
+ * @param {*} game 
+ * @param {*} params 
+ * @returns 
+ */
 export async function getGlobal(game, params={}){
     //transform the params.textSearch in a URL query string so that API server does a text search on title and size of product
     const searchQuery =  params.textSearch?.length ? `game:contains=${params.textSearch}` : '';
@@ -61,22 +75,24 @@ export async function getGlobal(game, params={}){
     return dataFromAPI.data || dataFromAPI
 }
 
-export async function getPersonalThree(game) {
+/**
+ * This function gets the data scores of the game and then filters it
+ * based on the userID variable set in the getUser function
+ * @param {String} game The name of the game
+ * @returns Array of the top 5 personal scores
+ */
+export async function getPersonal(game) {
     let gameScores;
 
-    //The ifstatement will be used to determin how a game is sorted by score with ascending or decending
-    //TODO add more games to the statement
+    //The if statement will be used to determin how a game is sorted by score with ascending or decending
+    //TODO add more games to the statement to determine the sort order
     if (game === "YahtzeeCountGlobalScores" || game === "CrapsGlobalScores") {
         gameScores = await getGlobal( game, {sortOrder: '-score'});
-    } else {
-
     }
-
-
 
     let personalGame = [];
     for (let personal of gameScores) {
-        if (personal.user.id === userID) {
+        if (personal.user.id === userID && personalGame.length < 5) {
             personalGame.push(personal);
         }
     }
