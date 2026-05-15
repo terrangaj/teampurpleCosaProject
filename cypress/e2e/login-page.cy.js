@@ -57,7 +57,7 @@ describe('login page test', () => {
 
         const expectedInnerText = `Please include an '@' in the email address.`
     
-        cy.get('#email').its('validationMessage').should('contain', expectedInnerText)
+        cy.get('#email').invoke('prop', 'validationMessage').should('contain', expectedInnerText)
     })
 
     it('triggers HTML validation message with no input', () => {

@@ -14,14 +14,94 @@ describe('login page test', () => {
 
     it('redirects to home page and logged into new account', () => {
         cy.get('#gamerTag').type('New Account')
-        cy.get('#email').type('newaccount@test.ca')
+        cy.get('#email').type('newaccount2@test.ca')
         cy.get('#password').type('Testing4321')
         cy.get('#confirmPassword').type('Testing4321')
-        //todo -- add more input
+        cy.get('#submit').click()
 
-
+        cy.url().should('include', 'http://localhost:5173')
+        cy.get('#gamerTag').should('have.text', "New Account") 
+        //todo check the #profileButton
     })
 
+    it('displays error message with existing email', () => {
+        cy.get('#gamerTag').type('New Account')
+        cy.get('#email').type('newaccount2@test.ca')
+        cy.get('#password').type('Testing4321')
+        cy.get('#confirmPassword').type('Testing4321')
+        cy.get('#submit').click()
+
+        cy.get('#registerMessage').should('have.text', "Error: that email is already taken!")
+    })
+
+    it('displays error message when password < 10 chars', () => {
+        cy.get('#gamerTag').type('New Account')
+        cy.get('#email').type('newaccount3@test.ca')
+        cy.get('#password').type('test123')
+        cy.get('#confirmPassword').type('test123')
+        cy.get('#submit').click()
+
+        cy.get('#registerMessage').should('have.text', "Password must be at least 10 characters")
+    })
+
+    it('displays error message when password has no uppercase letter', () => {
+        cy.get('#gamerTag').type('New Account')
+        cy.get('#email').type('newaccount3@test.ca')
+        cy.get('#password').type('testing1234')
+        cy.get('#confirmPassword').type('testing1234')
+        cy.get('#submit').click()
+
+        cy.get('#registerMessage').should('have.text', "Password must have at least one uppercase letter")
+    })
+
+    it('displays error message when password has no number', () => {
+        cy.get('#gamerTag').type('New Account')
+        cy.get('#email').type('newaccount3@test.ca')
+        cy.get('#password').type('testingOneTwo')
+        cy.get('#confirmPassword').type('testingOneTwo')
+        cy.get('#submit').click()
+
+        cy.get('#registerMessage').should('have.text', "Password must have at least one number")
+    })
+
+    it('displays error message when passwords dont match', () => {
+        cy.get('#gamerTag').type('New Account')
+        cy.get('#email').type('newaccount3@test.ca')
+        cy.get('#password').type('Testing1234')
+        cy.get('#confirmPassword').type('Testing4321')
+        cy.get('#submit').click()
+
+        cy.get('#registerMessage').should('have.text', "Passwords must match")
+    })
+
+    it('displays error message with no gamer tag input', () => {
+        cy.get('#email').type('newaccount3@test.ca')
+        cy.get('#password').type('Testing1234')
+        cy.get('#confirmPassword').type('Testing1234')
+        cy.get('#submit').click()
+
+        cy.get('#registerMessage').should('have.text', "Gamertag is required")
+    })
+
+    it('displays error message with no email input', () => {
+        cy.get('#gamerTag').type('New Account')
+        cy.get('#password').type('Testing1234')
+        cy.get('#confirmPassword').type('Testing1234')
+        cy.get('#submit').click()
+
+        cy.get('#registerMessage').should('have.text', "Email is required")
+    })
+
+    it('displays error message with wrong email format', () => {
+        cy.get('#gamerTag').type('New Account')
+        cy.get('#email').type('newaccount3')
+        cy.get('#password').type('Testing1234')
+        cy.get('#confirmPassword').type('Testing4321')
+        cy.get('#submit').click()
+
+        cy.get('#registerMessage').should('have.text', "Please enter a valid email address")
+    })
     
+    //AVATAR testing 
 
 })

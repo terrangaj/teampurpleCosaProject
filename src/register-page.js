@@ -21,18 +21,18 @@ function validate(gamerTag, email, password, confirmPassword)
     return "Gamertag is required";
   if (!email)
     return "Email is required";
-  if (!password)
-    return "Password is required";
-  if (password !== confirmPassword)
-    return "Passwords must match";
-  if (password.length < 10)
-    return "Password must be at least 10 characters";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return "Please enter a valid email address";
+  if (!password)
+    return "Password is required";
+  if (password.length < 10)
+    return "Password must be at least 10 characters";
   if (!/[A-Z]/.test(password))
     return "Password must have at least one uppercase letter";
   if (!/[0-9]/.test(password))
     return "Password must have at least one number";
+  if (password !== confirmPassword)
+    return "Passwords must match";
   return null;
 }
 
