@@ -34,6 +34,7 @@ export default function renderNavBar(
                         <li><a class="dropdown-item" href="/product">Product List From API</a></li>
                         <li><a class="dropdown-item" href="/product/page/2">Product List Paging 2</a></li>
                         <li><a class="dropdown-item" href="/product/page/3">Product List Paging 3</a></li>             
+                        <li><a class="dropdown-item" href="/craps">Craps</a></li>             
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="/fake-route">Not Found Example</a></li>
                     </ul>
