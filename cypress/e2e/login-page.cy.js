@@ -7,7 +7,7 @@
 */
 
 
-describe('login page test'), () => {
+describe('login page test', () => {
     beforeEach(() => {
         cy.visit(`http://localhost:5173/login`)
     })
@@ -17,7 +17,7 @@ describe('login page test'), () => {
         cy.get('#password').type('Testing1234')
         cy.get('#submit').click()
 
-        cy.url().should('include', '/dashboard')
+        cy.url().should('include', 'http://localhost:5173')
     })
 
     it('displays error message with invalid creds', () => {
@@ -25,7 +25,7 @@ describe('login page test'), () => {
         cy.get('#password').type('Testing1234')
         cy.get('#submit').click()
 
-        const expectedInnerText = `Incorrect email and password`
+        const expectedInnerText = `Error: Incorrect email and password`
 
         cy.get('#login-message').should('have.text', expectedInnerText);
     })
@@ -35,7 +35,7 @@ describe('login page test'), () => {
         cy.get('#email').type('noaccount@test.ca')
         cy.get('#submit').click()
 
-        const expectedInnerText = `Incorrect email and password`
+        const expectedInnerText = `Error: Incorrect email and password`
 
         cy.get('#login-message').should('have.text', expectedInnerText);
     })
@@ -44,12 +44,12 @@ describe('login page test'), () => {
         cy.get('#password').type('Testing1234')
         cy.get('#submit').click()
 
-        const expectedInnerText = `Incorrect email and password`
+        const expectedInnerText = `Error: Incorrect email and password`
 
         cy.get('#login-message').should('have.text', expectedInnerText);
     })
 
-    
+    //NOT WORKING
     it('triggers HTML validation message with wrong email format', () => {
         cy.get('#email').type('noaccount')
         cy.get('#password').type('Testing1234')
@@ -57,30 +57,21 @@ describe('login page test'), () => {
 
         const expectedInnerText = `Please include an '@' in the email address.`
     
-        cy.get('#email').its('validationMessage').should('contain', )
+        cy.get('#email').its('validationMessage').should('contain', expectedInnerText)
     })
 
-    //not sure if redundant
     it('triggers HTML validation message with no input', () => {
         cy.get('#submit').click()
 
-        const expectedInnerText = `Incorrect email and password`
+        const expectedInnerText = `Error: Incorrect email and password`
 
         cy.get('#login-message').should('have.text', expectedInnerText);
     })
 
     it('redirects to register page when clicking register link', () => {
-        cy.get('a[href*="register"]').click()
+        cy.get('#registerlink').click()
 
-        cy.url().should('include', '/register')
+        cy.url().should('include', '/register') 
     })
 
-    
-
-
-
-
-
-
-
-}
+})

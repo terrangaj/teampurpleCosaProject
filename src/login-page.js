@@ -33,7 +33,7 @@ params = { title: 'Login' } /*default - object with title property*/
             <div id="login-message" class="mb-3"></div>
             <input class="btn btn-primary" type="submit" id="submit" value="Login">
             <div class="mb-3">
-                <a href="/register">Don't have an account? Register</a>
+                <a id="registerlink" href="/register">Don't have an account? Register</a>
             </div>
         </form>
     </div>
