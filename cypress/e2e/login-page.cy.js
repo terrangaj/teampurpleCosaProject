@@ -49,7 +49,6 @@ describe('login page test', () => {
         cy.get('#login-message').should('have.text', expectedInnerText);
     })
 
-    //NOT WORKING
     it('triggers HTML validation message with wrong email format', () => {
         cy.get('#email').type('noaccount')
         cy.get('#password').type('Testing1234')
@@ -60,7 +59,7 @@ describe('login page test', () => {
         cy.get('#email').invoke('prop', 'validationMessage').should('contain', expectedInnerText)
     })
 
-    it('triggers HTML validation message with no input', () => {
+    it('displays error message with no input', () => {
         cy.get('#submit').click()
 
         const expectedInnerText = `Error: Incorrect email and password`
@@ -68,10 +67,26 @@ describe('login page test', () => {
         cy.get('#login-message').should('have.text', expectedInnerText);
     })
 
+    it('displays error message with wrong password', () => {
+        cy.get('#email').type('testaccount@test.ca')
+        cy.get('#password').type('Testing4321')
+        cy.get('#submit').click()
+
+        const expectedInnerText = `Error: Incorrect email and password`
+
+        cy.get('#login-message').should('have.text', expectedInnerText);
+    })
+
+    //TODO: TESTING SHOW PASSWORD ICON
+    // it('shows password when clicking on icon', () => {
+        
+    // })
+
     it('redirects to register page when clicking register link', () => {
         cy.get('#registerlink').click()
 
         cy.url().should('include', '/register') 
     })
+    
 
 })
