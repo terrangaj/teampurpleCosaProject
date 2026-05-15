@@ -21,7 +21,7 @@ export default function renderNavBar(
             Dice Games
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
-            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon"></span>   
         </button>
         <div class="collapse navbar-collapse" id="navContent">
             <ul class="navbar-nav">
@@ -29,16 +29,10 @@ export default function renderNavBar(
                     <a class="nav-link" href="/">Home</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Examples</a>
+                    <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Games</a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="/memory">Memory Game Using Component Animation</a></li>
-                        <li><a class="dropdown-item" href="/counter">Counter Component Sharing Params</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="/product">Product List From API</a></li>
-                        <li><a class="dropdown-item" href="/product/page/2">Product List Paging 2</a></li>
-                        <li><a class="dropdown-item" href="/product/page/3">Product List Paging 3</a></li>             
-                        <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item" href="/fake-route">Not Found Example</a></li>
+                        <li><a class="dropdown-item" href="/craps">Craps Game</a></li>
+                        <li><a class="dropdown-item" href="/yahtzeecountcheat">Yahtzee Count</a></li>
                     </ul>
                 </li>
             </ul>

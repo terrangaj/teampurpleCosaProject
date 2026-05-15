@@ -43,6 +43,9 @@ export async function register(email, password, gamerTag, profilePicture)
     // create the new user and post it to the API (jsonserver assigns id automaticaly)
     const result = await fetch('/api/users', {
         method: 'POST',
+        headers: {
+            "Content-Type": "application/json"
+        },
         body: JSON.stringify({ email, password, gamerTag, profilePicture, isAdmin: 0}),
     });
     if (!result.ok) 
