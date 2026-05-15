@@ -9,7 +9,6 @@ classDiagram
 %%  direction LR
 
     class YahtzeeCountPage {
-        +score: int
         +renderYahtzeeCountPage(element:HTMLElement, title:String):HTMLElement
     }
 
@@ -18,12 +17,13 @@ classDiagram
         +categoriesFilled: int
         +renderYahtzeeScoreChart(element:HTMLElement, score:int, addScore:Function, submitScore:Function):HTMLElement
         -updateScore(score: int):int
-        -gameOver() boolean
-        -buildScoreObject(score: int) Object
+        -gameOver(): boolean
+        -createCategory(category: String): HTMLElement
+        -buildScoreObject(score: int): Object
     }
 
     class ScoreService {
-        +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object)
+        +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : Object
     }
 
     %% Relationships

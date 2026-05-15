@@ -4,8 +4,11 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 erDiagram
-    yahtzee_count_global_scores
-    {
-
+    yahtzee_count_score {
+        int statId PK
+        Object user
+        String game
+        int score
+        Date dateAchieved
     }
 ```

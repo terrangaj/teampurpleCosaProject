@@ -10,14 +10,16 @@ import renderYahtzeeScoreChart from "./components/yahtzee-score-chart.js";
 import { uploadYahtzeeCountScore } from "./lib/score-service.js";
 
 /**
- * ContactPage Component - Acts like a "Page" and can be used in the router in main.js
+ * YahtzeeCountPage Component - Acts like a "Page" and can be used in the router in main.js
  * Render function to inject content into an HTML element
  * @param {*} element - HTML element target container
  * @param {*} params - optional values, objects or functions needed to render on the page
  */
 export default function renderYahtzeeCountPage(
   element = document.createElement("div") /*default - new div element*/,
-  params = { title: "Yahtzee Count Cheat" } /*default*/,
+  params = {
+    title: "Yahtzee Count Cheat",
+  } /*default - Yahtzee Count Cheat mode*/,
 ) {
   // set the content of the element
   element.innerHTML = `
@@ -38,6 +40,7 @@ export default function renderYahtzeeCountPage(
       const PATTERN = /^\d+$/;
       let input = document.getElementById("scoreInput").value.trim();
 
+      // If the regEx passes (input is a valid number), parse as int and return the value.
       if (PATTERN.test(input)) {
         input = parseInt(input);
         this.score += input;

@@ -23,41 +23,41 @@ sequenceDiagram
     ycp->>ysc: renderYahtzeeScoreChart(element, score, addScore)
     activate ysc
 
-    %%createScoreCategory - MAKE SURE TO SEPARATE THEM
-
     loop for each score category in score chart
-        ysc->>ysc: createScoreCategory(String)
-        ysc-->>ysc: HTMLElement
+        ysc->>ysc: createCategory(category)
+        ysc-->>ysc: returns newCategory: HTMLElement
     end
 
-    ysc-->>ycp: HTMLElement
+    ysc-->>ycp: renders Yahtzee Score Chart Component
 
     ycp-->>u: Displays Yahtzee Count Page
-
 
     u->>ysc: User enters score in textbox
     u->>ysc: User clicks on category
 
     ysc->>ysc: addScore(scoreSelection)
+    ysc-->>ysc: returns input: int
 
     ysc->>ysc: updateScore()
+    ysc-->>ysc: returns score: int
 
     ysc-->>u: Display updated score
 
     %% Submit score function from the pass by reference. YahtzeeCountPage
     %% is the only one that talks to ScoreService
     alt All categories filled
-        ysc->>ysc: buildScoreObject(score) 
-        %%Remember to update this as well!!
+        ysc->>ysc: buildScoreObject(score)
+        ysc-->>ysc: returns scoreObject: Object
 
-        ysc->>ycp: uploadYahtzeeCountScore()
+        ysc->>ycp: submitScore(scoreObject)
         ycp->>sservice: uploadYahtzeeCountScore()
         activate sservice
-        sservice-->>ycp: score:int
+        sservice-->>ycp: returns scoreObject: Object
         deactivate sservice
-        deactivate ycp
+        ycp-->>ysc: returns scoreObject: Object
     end
 
+    deactivate ycp
     deactivate ysc
 
 ```

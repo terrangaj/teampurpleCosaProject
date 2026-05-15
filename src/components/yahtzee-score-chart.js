@@ -34,19 +34,19 @@ let categoriesFilled = 0;
  * the component is rendered to. It requires a score, an addScore function to
  * return a rolled score to the component, and a submitScore function to determine
  * how the score should be processed on completion.
- * @param {*} element
- * @param {*} params
- * @returns
+ * @param {*} element The element the component will render itself into
+ * @param {*} params The pass by object which contains the score, addScore function, and submitScore function.
+ * @returns The element the component is rendered into.
  */
 export default function renderYahtzeeScoreChart(
   element = document.createElement("div"),
   params = {
     score: 0,
     addScore: function () {
-      this.score += this.score;
+      this.score += 1;
     },
     submitScore: function () {
-      console.log("score submitted!");
+      console.log("Score submitted!");
     },
   },
 ) {
@@ -94,6 +94,8 @@ export default function renderYahtzeeScoreChart(
         if (gameOver()) {
           let scoreObject = buildScoreObject(params.score);
           params.submitScore(scoreObject);
+          document.getElementById("roundCount").innerText =
+            `Round ${categoriesFilled}/13 - Game Complete!`;
         }
       }
     });
@@ -106,14 +108,32 @@ export default function renderYahtzeeScoreChart(
   return element;
 }
 
+/**
+ * This function will update the HTMLElement with the id "totalScore" with
+ * a new value that displays the current game's score.
+ * @param {*} score The value of the score to update the score total element with.
+ * @returns The initial score given.
+ */
 function updateScore(score) {
   document.getElementById("totalScore").innerText = `Current Total: ${score}`;
+  return score;
 }
 
+/**
+ * This function will determine if the game is over depending on if the
+ * categories filled match the maximum amount of 13.
+ * @returns True or false depending on if the categories filled match the maximum categories
+ */
 function gameOver() {
   return categoriesFilled === 13;
 }
 
+/**
+ * This function will create a category list item element and apply
+ * the necessary styling towards the element.
+ * @param {*} category The Yahtzee category to display
+ * @returns The HTMLElement created
+ */
 function createCategory(category) {
   let newCategory = document.createElement("li");
   newCategory.innerHTML = `${category}: `;
@@ -122,6 +142,12 @@ function createCategory(category) {
   return newCategory;
 }
 
+/**
+ * This function will build a base score object containing the statId, user information,
+ * the game, the score achieved, and the date the score was achieved on
+ * @param {*} score The final score to use for the object
+ * @returns An object containing the information listed.
+ */
 function buildScoreObject(score) {
   //let userInfo = sessionStorage.getItem("currentUser").json();
   let userId = 1;
@@ -131,6 +157,7 @@ function buildScoreObject(score) {
   let newEntry = {
     statid: 0,
     user: { id: userId, gamerTag: gamerTag, avatar: avatar },
+    game: "Game",
     score: score,
     dateAchieved: new Date(),
   };

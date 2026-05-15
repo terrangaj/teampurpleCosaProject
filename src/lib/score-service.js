@@ -1,3 +1,21 @@
+/* 
+Filename:    yahtzee-count-page.js 
+Student:     Team Purple (teampurple2026) 
+Course:      COSA 195 (Systems Project) 
+Date:        2026-05-15 
+Purpose:     Retrieves and uploads scores to a database
+*/
+
+/**
+ * This function will receive a score object and make the necessary changes to
+ * make it specific to a Yahtzee Count score. This then uploads the score
+ * to the database.
+ * @param {*} scoreObject
+ * @returns
+ */
 export function uploadYahtzeeCountScore(scoreObject) {
+  scoreObject.game = "Yahtzee Count";
+  // For now, the scoreObject just gets printed.
   console.log(scoreObject);
+  return scoreObject;
 }
