@@ -11,28 +11,41 @@ sequenceDiagram
 title: Simplified Shopper views a list of products
 
    actor g as Gamer
-   participant lp as LeaderboardPage<br><<view>>
-   participant l as Leaderboard<br><<component>>
+   participant lp as LeaderboardPage<br><<component>>
+   participant ls as LeaderboardList<br><<component>>
+   participant ss as ScoresService<br><service>
    participant db as DbForApi<br><<database>>
+   participant app as App<br><view>
    
    
-   g->>lp: navigates to page
+   g->>app: navigates to page
+   app-->>lp: renderLeaderboardPage(element,param[]);
    activate lp
 
-   lp->>lp: renderLeaderboardPage(element, title,pageNum)
-   lp->>l: renderLeaderboard()
-   activate l
-   l->>db: getYahtzeeCountScores(int)
-   activate db
-   db-->>l: returns scores:YahtzeeCountGlobalScores[]
+   lp->>lp: renderLeaderboardPage(element, param[])
+   lp->>ss: getGlobalThree(game,param[])
+   activate ss
+   ss ->> db: getGlobalThree(game,param[])
+   db -->> ss: scores[]
+   ss-->>lp: scores[]
+   lp->>ss: getGlobalThree(game,param[])
+   activate ss
+   ss ->> db: getGlobalThree(game,param[])
+   db -->> ss: scores[]
+   ss-->>lp: scores[]
+   deactivate ss
 
-   l->>db: getCrapsScores(display)
-   db-->>l: scores:CrapsGlobalScores[]
-   deactivate db
-   l-->>lp: Rendered Scores Components
-   deactivate l
-   lp-->>g: Displays Global Scores
+   lp->>ls: renderLeaderboardList(lement,scores[])
+   activate ls
+   ls->>lp: HTMLElement
+   lp->>ls: renderLeaderboardList(lement,scores[])
+   activate ls
+   ls->>lp: HTMLElement
+   deactivate ls
+   
+   lp-->>app: HTMLElement
    deactivate lp
+   app-->>g: displays leaderboard page
 
 
    
