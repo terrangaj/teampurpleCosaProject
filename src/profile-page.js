@@ -6,8 +6,11 @@
  * Purpose: Allows user to view and interact with the profile page
  */
 
+import renderPersonalLbList from "./components/personal-leaderboard"
+
 import { getUser } from "./lib/user-service";
 import { getPersonalThree } from "./lib/user-service";
+
 
 export default async function renderProfilePage(
   element = document.createElement("div") /*default - new div element*/,
@@ -21,14 +24,6 @@ export default async function renderProfilePage(
   console.log(user);
   console.log(yahtzeeScores);
   console.log(crapsScores);
-
-
-
-
-
-
-
-
 
   element.innerHTML = `
     <div>
@@ -46,7 +41,24 @@ export default async function renderProfilePage(
     </div>
 
     <div id='score_board'>
-        
+        <div class="row">
+            <div class="col">
+                <h1 class="text-center">Yahtzee Count Scores</h1>
+                <ol id= "YahtzeeCountList" class = "list-group list-group-numbered">
+                
+
+                </ol>
+            </div>
+            <div class="col">
+                <h1 class="text-center">Craps Scores</h1>
+                <ol id = "CrapsList" class = "list-group list-group-numbered">
+                
+                </ol>
+            </div>
+        </div>
     </div>
     `;
+
+    renderPersonalLbList(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
+    renderPersonalLbList(document.querySelector('#CrapsList'), { scores: crapsScores});
 }

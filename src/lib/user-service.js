@@ -2,7 +2,7 @@
 Filename: user-service.js
 Student: Carter & Alex (teampurple2026)
 Date:     2026-05-12
-Purpose:  Contains functions to get data concerning user
+Purpose:  Contains functions to get data concerning user and users personal scores
 */
 
 let userID = "";
@@ -18,11 +18,9 @@ export async function getUser() {
         "profilePicture": "deer",
         "isAdmin": 1
     }
-
+    localStorage.setItem("currentUser", JSON.stringify(user));
     //----------------------------------------------------
 
-
-    localStorage.setItem("currentUser", JSON.stringify(user));
 
     let data = JSON.parse(localStorage.getItem("currentUser"));
 
@@ -69,7 +67,7 @@ export async function getPersonalThree(game) {
     }
 
 
-    
+
     let personalGame = [];
     for (let personal of gameScores) {
         if (personal.user.id === userID) {
