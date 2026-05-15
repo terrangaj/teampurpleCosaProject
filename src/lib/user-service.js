@@ -31,6 +31,12 @@ export async function getUser() {
 
 
 
+export function logoutUser() {
+    localStorage.removeItem('currentUser');
+    window.location.href="/";
+}
+
+
 
 export async function getGlobal(game, params={}){
     //transform the params.textSearch in a URL query string so that API server does a text search on title and size of product
