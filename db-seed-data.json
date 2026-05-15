@@ -105,21 +105,11 @@
       ]
     }
   ],
-  "users": [
-    {
-      "id": "AC1",
-      "email": "example@gmail.com",
-      "password": "****",
-      "gamerTag": "John Doe",
-      "profilePicture": "deer",
-      "isAdmin": 1
-    }
-  ],
   "CrapsGlobalScores": [
     {
       "statId": 1,
       "user": 
-        {"id": "asdf", "gamerTag": "sigma_rizzler", "avatar": "img_file"},
+        {"id": "sd", "gamerTag": "sigma_rizzler", "avatar": "img_file"},
       "game": "Craps",
       "score": 200,
       "dateAchieved": "2026-05-11"
@@ -127,7 +117,7 @@
     {
       "statId": 2,
       "user": 
-        {"id": 5, "gamerTag": "dice_demon", "avatar": "public/images/elephant 1.png"},
+        {"id": "asdf", "gamerTag": "dice_demon", "avatar": "public/images/elephant 1.png"},
       "game": "Craps",
       "score": 450,
       "dateAchieved": "2026-05-09"
@@ -144,7 +134,7 @@
     {
       "statId": 4,
       "user": 
-        {"id": "asdf", "gamerTag": "snake_eyes_sam", "avatar": "public/images/elephant 1.png"},
+        {"id": "fd", "gamerTag": "snake_eyes_sam", "avatar": "public/images/elephant 1.png"},
       "game": "Craps",
       "score": 575,
       "dateAchieved": "2026-05-03"
@@ -152,9 +142,17 @@
     {
       "statId": 5,
       "user": 
-        {"id": 17, "gamerTag": "double_down_dan", "avatar": "img_file"},
+        {"id": "asdf", "gamerTag": "double_down_dan", "avatar": "img_file"},
       "game": "Craps",
       "score": 130,
+      "dateAchieved": "2026-04-30"
+    },
+    {
+      "statId": 6,
+      "user": 
+        {"id": "asdf", "gamerTag": "double_down_dan", "avatar": "img_file"},
+      "game": "Craps",
+      "score": 230,
       "dateAchieved": "2026-04-30"
     }
   ],

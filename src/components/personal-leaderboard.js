@@ -17,12 +17,14 @@ export default function renderPersonalLb(
 ) {
 
 
+    
+
     //use the built-in JS array function 'reduce' to convert the array of product objects in to an HTML string
     //reduce loops through each item in the products array and outputs an HTML string for each then joins them all in several list items
     element.innerHTML = params.scores.reduce((str, p) => `
     ${str}
     <li class="list-group-item d-flex  align-items-center">
-        <div class="p-2 flex-grow-1">${p.dateAchieved}</div>
+        <div class="p-2 flex-grow-1 text-center">${p.dateAchieved}</div>
         <span class = "p-2 badge bg-primary rounded pill">${p.score}</span>
     </li>
     `, '');

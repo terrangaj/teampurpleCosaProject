@@ -13,6 +13,11 @@ import { getPersonal } from "./lib/user-service";
 import { logoutUser } from "./lib/user-service";
 
 
+/**
+ * This function renders the entire profile page for the user
+ * @param {*} element 
+ * @param {*} params 
+ */
 export default async function renderProfilePage(
   element = document.createElement("div") /*default - new div element*/,
   params = { title: "User Profile" } /*default - object with title property*/,
@@ -28,7 +33,7 @@ export default async function renderProfilePage(
         ${params.title}</h1>
 
         <div class="d-flex flex-row-reverse">
-          <button id="btnLogout" type="button" class="btn btn-secondary">Logout</Button>
+          <button id="btnLogout" type="button" class="btn btn-danger">Logout</Button>
         </div>
     </div>
 

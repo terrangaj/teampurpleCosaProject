@@ -105,21 +105,11 @@
       ]
     }
   ],
-  "users": [
-    {
-      "id": "asdf",
-      "email": "example@gmail.com",
-      "password": "****",
-      "gamerTag": "John Doe",
-      "profilePicture": "deer",
-      "isAdmin": 1
-    }
-  ],
   "CrapsGlobalScores": [
     {
       "statId": 1,
       "user": 
-        {"id": "asdf", "gamerTag": "sigma_rizzler", "avatar": "img_file"},
+        {"id": "sd", "gamerTag": "sigma_rizzler", "avatar": "img_file"},
       "game": "Craps",
       "score": 200,
       "dateAchieved": "2026-05-11"
@@ -144,7 +134,7 @@
     {
       "statId": 4,
       "user": 
-        {"id": "asdf", "gamerTag": "snake_eyes_sam", "avatar": "public/images/elephant 1.png"},
+        {"id": "fd", "gamerTag": "snake_eyes_sam", "avatar": "public/images/elephant 1.png"},
       "game": "Craps",
       "score": 575,
       "dateAchieved": "2026-05-03"
