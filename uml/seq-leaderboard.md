@@ -31,12 +31,24 @@ title: Simplified Shopper views a list of products
    ss-->>lp: scores[]
    deactivate ss
 
-   lp->>ls: renderLeaderboardList(lement,scores[])
+   
+   lp->>ls: renderLeaderboardList(element,scores[])
    activate ls
-   ls->>lp: HTMLElement
-   lp->>ls: renderLeaderboardList(lement,scores[])
-   activate ls
-   ls->>lp: HTMLElement
+   alt no data found
+      ls->>lp: HTMLElement: error message
+   else
+      ls->>lp: HTMLElement: score data
+
+   end
+   
+   lp->>ls: renderLeaderboardList(element,scores[])
+    alt no data found
+      ls->>lp: HTMLElement: error message
+   else
+      ls->>lp: HTMLElement: score data
+
+   end
+   
    deactivate ls
    
    lp-->>app: HTMLElement
