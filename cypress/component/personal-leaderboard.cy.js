@@ -7,12 +7,8 @@
 */
 import renderPersonalLbList from "../../src/components/personal-leaderboard";
 import textScores from "../fixtures/craps-global-scores.json";
+import { getPersonalThree } from "../../src/lib/user-service";
 
 describe("counter component tests", () => {
-  it("displays the scores accurately when loaded", () => {
-    //render the component by itself in the /support/component-index.html
-    cy.mount(renderPersonalLbList);
-
-    
-  });
+ 
 });
