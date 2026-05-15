@@ -10,10 +10,11 @@ import createDiceRender from "../../../src/components/dice-roller.js";
 describe("counter component tests", () => {
   it("renders the correct amount of die", () => {
     //render the component by itself in the /support/component-index.html
-    cy.mount(createDiceRender);
-    const cardNums = [1,2,3,4,5]
+    const defaultNums = [1,2,3,4,5]
+    const dices = []
+    cy.mount(createDiceRender,dices);
 
-    const expectedImgSrcs = cardNums.map((c) => `/images/dice${c}.png` )
+    const expectedImgSrcs = defaultNums.map((c) => `/images/dice${c}.png` )
 
     cy.get('img', {timeout:6000})
             .should(($items) => {
@@ -26,5 +27,16 @@ describe("counter component tests", () => {
                     expect(actualImgSrcPath).to.eq(expectedImgSrcs[i]);
                 });
         });
+    });
+
+  it("changes card numbers on roll click", () => {
+    const defaultNums = [1,2,3,4,5]
+    const dices = []
+    cy.mount(createDiceRender,dices);
+
+    const expectedImgSrcs = defaultNums.map((c) => `/images/dice${c}.png` )
+
+    cy.get('button',{timeout:6000}).click()
+
     });
 });

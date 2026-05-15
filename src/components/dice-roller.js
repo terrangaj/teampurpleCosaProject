@@ -14,7 +14,8 @@
  */
 export default function createDiceRender(
   element = document.createElement("div"),
-  params = { numdice: 5}, diceArray = []
+  params = { numdice: 5 },
+  diceArray = [],
 ) {
   let diceNum = 1;
   for (let i = 1; i <= params.numdice; i++) {
@@ -23,20 +24,20 @@ export default function createDiceRender(
       `;
   }
 
-    element.innerHTML += `
-            <button id="btnRoll">roll Dice</button>
+  element.innerHTML += `
+            <button id="btnRoll" class="rollButton">roll Dice</button>
       `;
-  for (let i =0; i<params.numdice;i++){
+  for (let i = 0; i < params.numdice; i++) {
     diceArray.push(0);
   }
 
-  document.getElementById("btnRoll").onclick(rollDie)
+  element.querySelector(".rollButton").addEventListener("click", rollDie);
   function rollDie() {
     const count = element.childElementCount;
     for (let i = 1; i < count; i++) {
       let currentRoll = Math.floor(Math.random() * 6) + 1;
       document.getElementById(`${i}`).src = `/images/dice${currentRoll}.png`;
-      diceArray[i-1] = currentRoll;
+      diceArray[i - 1] = currentRoll;
     }
   }
 
