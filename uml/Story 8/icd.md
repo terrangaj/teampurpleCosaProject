@@ -10,26 +10,26 @@ classDiagram
 
 %% ------------------ MODELS -----------------
 
-class user{
-    id: string
+class CrapsPage {
+    +renderCrapsPage(element: HTMLElement, params: Object) HTMLElement
 }
 
-class dice-roller{
-    +roll()
-    +updateScore(roll:dice[], score:int)
+class NavBar {
+    +renderNavBar(element: HTMLElement, params: Object) HTMLElement
 }
 
-class craps-service{
-    +submit(id:string,score:int):int
+class ScoreService {
+    +getScore() Object
+    +saveScore(score: Object)
 }
 
-class craps-page{
-    +renderCrapsPage(element:HTMLElement, userId:string, title:string)
+class ScoreDisplay {
+    +renderScoreDisplay(element: HTMLElement, score: Object) HTMLElement
 }
 
-class previous-roll{
-    rolls: dice[]
-    +storeRoll(roll:dice[])
-}
 
-    ```
+%%Relationships
+    NavBar <-- CrapsPage : layout
+    CrapsPage --> ScoreService : reads and writes score
+    CrapsPage ->> ScoreDisplay : renders score
+```
