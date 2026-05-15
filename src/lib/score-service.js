@@ -1,5 +1,3 @@
-
-
-function uploadYahtzeeCountScore(scoreObject){
-    console.log(scoreObject);
+export function uploadYahtzeeCountScore(scoreObject) {
+  console.log(scoreObject);
 }

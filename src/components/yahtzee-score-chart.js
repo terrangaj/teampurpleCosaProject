@@ -6,83 +6,134 @@ Date:        2026-05-11
 Purpose:     Displays and allows the user to score a Yahtzee roll.
 */
 
-const categories = ["Aces", "Twos", "Threes", "Fours", "Fives", "Sixes", "Chance", 
-    "3-of-a-Kind", "Four-of-a-Kind", "Full House", "Small Straight", "Large Straight", "Yahtzee"];
+/** Array of strings for all categories to score in a Yahtzee game*/
+const categories = [
+  "Aces",
+  "Twos",
+  "Threes",
+  "Fours",
+  "Fives",
+  "Sixes",
+  "Chance",
+  "3-of-a-Kind",
+  "Four-of-a-Kind",
+  "Full House",
+  "Small Straight",
+  "Large Straight",
+  "Yahtzee",
+];
 
+/** Count of how many categories are filled or rounds played. */
 let categoriesFilled = 0;
 
-export default function renderYahtzeeScoreChart(element = document.createElement('div'),
-    params = {
+/**
+ * This function will create and render a Yahztee Score Chart component in
+ * the webpage. This function takes in two parameters, element and params.
+ * element is a given HTMLElement where the component will render itself into.
+ * params is an object containing variables that will be shared with the page
+ * the component is rendered to. It requires a score, an addScore function to
+ * return a rolled score to the component, and a submitScore function to determine
+ * how the score should be processed on completion.
+ * @param {*} element
+ * @param {*} params
+ * @returns
+ */
+export default function renderYahtzeeScoreChart(
+  element = document.createElement("div"),
+  params = {
     score: 0,
-    addScore: function () { this.score += this.score; },
-    submitScore: function() {console.log("score submitted!")}
-  })
-  {
-    // set the content of the element
-    element.innerHTML = `
-        <h2>Scores & Charts</h2>
-        <ul id="categories"></ul>
-        <h2 id="totalScore">Current Total: 0</h2>
-
+    addScore: function () {
+      this.score += this.score;
+    },
+    submitScore: function () {
+      console.log("score submitted!");
+    },
+  },
+) {
+  // Set up the target container to have the designated styling and HTML
+  element.classList.add("rounded-5");
+  element.classList.add("bg-body-secondary");
+  element.innerHTML = `
+        <h2 class="text-center">Scores & Charts</h2>
+        <h3 id="roundCount" class="text-center">Round 0/13</h2>
+        <ul id="categories" class="list-group list-group-flush"></ul>
+        <h3 id="totalScore" class="text-center">Current Total: 0</h2>
         `;
 
-    for (let category of categories)
-    {
-        let newCategory = document.createElement("li");
-        newCategory.innerHTML = `${category}: `;
-        newCategory.addEventListener("click", function(){
-            let x = newCategory.innerText.indexOf(":") + 1;
-            if(newCategory.innerText.substring(x).trim().length > 0){
-                return;
-            }
+  // Create a category that can be clicked on to add score to the game.
+  for (let category of categories) {
+    // Create the category element
+    let newCategory = createCategory(category);
 
-            let pointsScored = params.addScore();
-            categoriesFilled += 1;
+    // Add the click listener that contains the logic for adding score.
+    newCategory.addEventListener("click", function () {
+      // First, make sure the element isn't score already.
+      // Return and do nothing if the category has already been scored.
+      let x = newCategory.innerText.indexOf(":") + 1;
+      if (newCategory.innerText.substring(x).trim().length > 0) {
+        return;
+      }
 
-            this.innerText += " " + pointsScored;
-            updateScore(params.score)
-            
+      // Get the score from the addScore function.
+      let pointsScored = params.addScore();
 
-            if (gameOver()){
-                //!Receive user data from session storage, parse JSON string for necessary 
-                //! information, add to submit score
-                //userID
-                //gamerTag
-                //profilePicture
-                let dateAchieved = new Date();
-                //include score
-                params.submitScore();
-            }
-            
+      // if addScore doesn't return a failing number (-1), run through the
+      // scoring logic.
+      if (pointsScored !== -1) {
+        // Mark a category filled and add to the round count.
+        categoriesFilled += 1;
+        document.getElementById("roundCount").innerText =
+          `Round ${categoriesFilled}/13`;
 
-        });
+        // Update the category's score and update the total score.
+        this.innerText += " " + pointsScored;
+        updateScore(params.score);
 
-        document.getElementById("categories").appendChild(newCategory);
+        // Once the game is over, run the function that determines how the score
+        // should be processed.
+        if (gameOver()) {
+          let scoreObject = buildScoreObject(params.score);
+          params.submitScore(scoreObject);
+        }
+      }
+    });
 
-    }
-
-    //return the element in case it is needed for further logic
-    return element;
+    // Append the new category to the element with id "categories"
+    document.getElementById("categories").appendChild(newCategory);
   }
 
-
-function updateScore(score){
-    document.getElementById("totalScore").innerText = `Current Total: ${score}`;
+  // Return the element in case it is needed for further logic
+  return element;
 }
 
-function gameOver()
-{
-    return categoriesFilled === 13;
+function updateScore(score) {
+  document.getElementById("totalScore").innerText = `Current Total: ${score}`;
 }
 
-function buildScoreObject(score){
-    let userInfo = sessionStorage.getItem("placeholder").json();
-
-
-    let newEntry = {
-
-    }
-
-    return newEntry;
+function gameOver() {
+  return categoriesFilled === 13;
 }
 
+function createCategory(category) {
+  let newCategory = document.createElement("li");
+  newCategory.innerHTML = `${category}: `;
+  newCategory.classList.add("list-group-item");
+  newCategory.classList.add("bg-body-secondary");
+  return newCategory;
+}
+
+function buildScoreObject(score) {
+  //let userInfo = sessionStorage.getItem("currentUser").json();
+  let userId = 1;
+  let gamerTag = "John Doe";
+  let avatar = "img_path";
+
+  let newEntry = {
+    statid: 0,
+    user: { id: userId, gamerTag: gamerTag, avatar: avatar },
+    score: score,
+    dateAchieved: new Date(),
+  };
+
+  return newEntry;
+}
