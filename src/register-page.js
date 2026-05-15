@@ -7,10 +7,14 @@
 
 import {register} from './lib/user-service.js';
 
-const AVATARS = [
-
-];
-
+/**
+ * Validate all registration fields
+ * @param {*} gamerTag 
+ * @param {*} email 
+ * @param {*} password 
+ * @param {*} confirmPassword 
+ * @returns 
+ */
 function validate(gamerTag, email, password, confirmPassword)
 {
   if (!gamerTag)
@@ -21,12 +25,13 @@ function validate(gamerTag, email, password, confirmPassword)
     return "Password is required";
   if (password !== confirmPassword)
     return "Passwords must match";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return "Please enter a valid email address";
   if (!/[A-Z]/.test(password))
     return "Password must have at least one uppercase letter";
   if (!/[0-9]/.test(password))
     return "Password must have at least one number";
-  if (password.length() <= 10)
-    return "Password must be at least 10 characters";
+  return null;
 }
 
 export default function renderRegisterPage(
@@ -58,58 +63,98 @@ export default function renderRegisterPage(
             </div>
           </div>
 
-          <label for="confirmPassword" class="form-label">Confirm Password</label>
-          <input type="confirmPassword" id="confirmPassword" class="form-control" >
+          <div class "mb-3">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input type="confirmPassword" id="confirmPassword" class="form-control" >
+          </div>
 
           <div class="mb-3">
                 <label class="form-label">Choose your Avatar</label>
+                  <div class="d-flex gap-2 flex-wrap justify-content-center">
+                    <div>
+                      <input type="radio" class="btn-check" name="avatarName" id="avatar-bison" value="bison" checked />
+                      <label class="btn btn-outline-primary p-1" for="avatar-bison">
+                        <img src="/images/bison.png" alt="Bison" style=width:64px;height:64px;object-fit:contain
+                      </label>
+                    </div>
 
-                <input type="radio" class="btn-check" name="options-base" id="option5" autocomplete="off" checked>
-                <label class="btn" for="option5">Checked</label>
+                    <div>
+                      <input type="radio" class="btn-check" name="avatarName" id="avatar-deer" value="deer" />
+                      <label class="btn btn-outline-primary p-1" for="avatar-deer">
+                        <img src="/images/deer.png" alt="Deer" style=width:64px;height:64px;object-fit:contain
+                      </label>
+                    </div>
 
-                <input type="radio" class="btn-check" name="options-base" id="option6" autocomplete="off">
-                <label class="btn" for="option6">Radio</label>
+                    <div>
+                      <input type="radio" class="btn-check" name="avatarName" id="avatar-elephant" value="elephant" />
+                      <label class="btn btn-outline-primary p-1" for="avatar-elephant">
+                        <img src="/images/elephant.png" alt="Elephant" style=width:64px;height:64px;object-fit:contain
+                      </label>
+                    </div>
 
-                <input type="radio" class="btn-check" name="options-base" id="option7" autocomplete="off">
-                <label class="btn" for="option7">Radio</label>
+                    <div>
+                      <input type="radio" class="btn-check" name="avatarName" id="avatar-monkey" value="monkey" />
+                      <label class="btn btn-outline-primary p-1" for="avatar-monkey">
+                        <img src="/images/monkey.png" alt="Monkey" style=width:64px;height:64px;object-fit:contain
+                      </label>
+                    </div>
 
-                <input type="radio" class="btn-check" name="options-base" id="option8" autocomplete="off">
-                <label class="btn" for="option8">Radio</label>
+                    <div>
+                      <input type="radio" class="btn-check" name="avatarName" id="avatar-squirrel" value="squirrel" />
+                      <label class="btn btn-outline-primary p-1" for="avatar-squirrel">
+                        <img src="/images/squirrel.png" alt="Squirrel" style=width:64px;height:64px;object-fit:contain
+                      </label>
+                    </div>
+
+                    <div>
+                      <input type="radio" class="btn-check" name="avatarName" id="avatar-tiger" value="tiger" />
+                      <label class="btn btn-outline-primary p-1" for="avatar-tiger">
+                        <img src="/images/tiger.png" alt="Tiger" style=width:64px;height:64px;object-fit:contain
+                      </label>
+                    </div>
+                  </div>
           </div>
 
           <div id="registerMessage" class="mb-3"></div>
-          <input class="btn btn-primary" type="submit" id="submit" value="Register">
+          <button type="submit" class="btn btn-primary w-100" type="submit" id="submit">Register</button>
           </form>
           <p class="mt-3 text-center">Already have an account? <a href="/login">Log in!</a></p>
     </div>
     `;
 
 
-    const form = document.getElementById("register");
-    form.addEventListener("submit", async (event) => {
+      document.querySelector("#register").addEventListener("submit", async (event) => {
       event.preventDefault();
-
-      // Obtain fields from the form
+        // Obtain fields from the form
       const gamerTag = document.querySelector("#gamerTag").value;
       const email = document.querySelector("#email").value.trim();
       const password = document.querySelector("#password").value;
       const confirmPassword = document.querySelector("#confirmPassword").value;
+      const profilePicture = document.querySelector("input[name='avatarName']:checked").value;
       const message = document.querySelector("#registerMessage");
 
       // validation before going to the API
-      const validationError = validate(gamerTag, email, password, confirmPass, avatarId);
+      const validationError = validate(gamerTag, email, password, confirmPassword);
         if (validationError) {
             message.className = 'alert alert-danger';
             message.textContent = validationError;
             return;
         }
     
-      const user = await register(email, password, confirmPassword, gamerTag, profilePicture)
+      const user = await register(email, password, gamerTag, profilePicture)
     
-      
-
-
-    })
+      // if no user is returned from register in user-servie.js
+      if (!user) {
+        message.className = "alert alert-danger";
+        message.textContent = "Registration failed. Please try again.";
+      } else if (user.emailTaken) { // if user email is already taken
+        message.className = "alert alert-danger";
+        message.textContent = "Error: that email is already taken!";
+      } else { // set localstorage and redirect to home page
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        window.location.href = "/";
+      }
+    });
   //return the element in case it is needed for further logic
   return element;
 };

@@ -22,7 +22,17 @@ export async function login(email, password){
     return await result.json();
 }
 
-export async function register(email, password, confirmPassword, gamerTag, profilePicture)
+/**
+ * Registers the user by checking if the email already exists, and if it doesnt, post the user
+ * passed to it from register-page to the api.
+ * @param {*} email 
+ * @param {*} password 
+ * @param {*} confirmPassword 
+ * @param {*} gamerTag 
+ * @param {*} profilePicture 
+ * @returns 
+ */
+export async function register(email, password, gamerTag, profilePicture)
 {
     // check to see if the email is already taken
     const checkResult = await fetch(`/api/users?email=${encodeURIComponent(email)}`);
@@ -30,13 +40,10 @@ export async function register(email, password, confirmPassword, gamerTag, profi
     const existing = await checkResult.json();
     if (existing.length) { return { emailTaken: true } }
 
-    //TODO
-    // Find what the highest ID is and make the new users id be incremented by one off that
-
-    // create the new user and post it to the API
+    // create the new user and post it to the API (jsonserver assigns id automaticaly)
     const result = await fetch('/api/users', {
         method: 'POST',
-        body: JSON.stringify({ id, email, password, gamerTag, profilePicture, isAdmin : 0}),
+        body: JSON.stringify({ email, password, gamerTag, profilePicture, isAdmin: 0}),
     });
     if (!result.ok) 
         { return null }

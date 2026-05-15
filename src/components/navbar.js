@@ -37,8 +37,8 @@ export default function renderNavBar(
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="/fake-route">Not Found Example</a></li>
                     </ul>
-                    <li><a class="nav-item" href="/login">Login</a></li>
-                    <li><a class="nav-item" href="/register">Register</a></li>
+                    <li><a class="nav-link" href="/login">Login</a></li>
+                    <li><a class="nav-link" href="/register">Register</a></li>
                 </li>
             </ul>
 

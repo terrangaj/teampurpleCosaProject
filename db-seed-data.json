@@ -107,10 +107,10 @@
 	],
 	"users": [
     {
-      "id": "AC1",
+		"id": "123",
       "email": "testaccount@test.ca",
       "password": "Testing1234",
-      "gamerTag": "John Doe",
+      "gamerTag": "JohnDoe",
       "profilePicture": "deer",
       "isAdmin": 1
     }
