@@ -77,13 +77,15 @@ describe('login page test', () => {
         cy.get('#login-message').should('have.text', expectedInnerText);
     })
 
-    //TODO: TESTING SHOW PASSWORD ICON
-    // it('shows password when clicking on icon', () => {
-        
-    // })gi
+    it('shows password when clicking on icon', () => {
+        cy.get('#password').type('Testing4321')
+        cy.get('#toggle-password').click()
+
+        cy.get('#password').invoke('prop', 'type').should('include', 'text')
+    })
 
     it('redirects to register page when clicking register link', () => {
-        cy.get('#registerlink').click()
+        cy.get('#registerLink').click()
 
         cy.url().should('include', '/register') 
     })
