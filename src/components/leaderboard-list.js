@@ -21,13 +21,10 @@ export default function renderLeaderboardList(
     //reduce loops through each item in the products array and outputs an HTML string for each then joins them all in several list items
     element.innerHTML = params.scores.reduce((str, p) => `
     ${str}
-    <li class="list-group-item d-flex  align-items-start">
-        
-        
-        <div class="fw-bold ms-2 me-auto  "><img  src ="${p.user.avatar}" class="icon-img">${p.user.gamerTag} <span class = "ms-2 me-auto badge bg-primary rounded pill">${p.score}</span></div>
-        
-        
-        
+    <li class="list-group-item d-flex  align-items-center">
+        <img  src ="${p.user.avatar}" class="p-2 icon-img" />
+        <div class="p-2 flex-grow-1">${p.user.gamerTag}</div>
+        <span class = "p-2 badge bg-primary rounded pill">${p.score}</span>
     </li>
     `, '');
 

@@ -22,14 +22,14 @@ export default async function renderLeaderboardPage(
     <div class="container">
         <div class="row">
             <div class="col">
-                <h1>Yahtzee Count Scores</h1>
+                <h1 class="text-center">Yahtzee Count Scores</h1>
                 <ol id= "YahtzeeCountList" class = "list-group list-group-numbered">
                 
 
                 </ol>
             </div>
             <div class="col">
-                <h1>Craps Scores</h1>
+                <h1 class="text-center">Craps Scores</h1>
                 <ol id = "CrapsList" class = "list-group list-group-numbered">
                 
                 </ol>

@@ -1,16 +1,13 @@
-let scoreId;
-let userId;
+let statId;
+let user;
 let game;
 let score;
 let dateAchieved;
-let scores;
 
-
-function score(scoreId, userId, game, score, dateAchieved, scores) {
-    this.scoreId = scoreId;
-    this.userId = userId;
+function score(statId, user, game, score, dateAchieved) {
+    this.statId = statId;
+    this.user = user;
     this.game = game;
     this.score = score;
     this.dateAchieved = dateAchieved;
-    this.scores = scores;
 }
