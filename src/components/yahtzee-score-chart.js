@@ -44,6 +44,7 @@ export default function renderYahtzeeScoreChart(
     score: 0,
     addScore: function () {
       this.score += 1;
+      return 1;
     },
     submitScore: function () {
       console.log("Score submitted!");
@@ -82,26 +83,28 @@ export default function renderYahtzeeScoreChart(
       if (pointsScored !== -1) {
         // Mark a category filled and add to the round count.
         categoriesFilled += 1;
-        document.getElementById("roundCount").innerText =
+        element.children.namedItem("roundCount").innerText =
           `Round ${categoriesFilled}/13`;
 
         // Update the category's score and update the total score.
         this.innerText += " " + pointsScored;
-        updateScore(params.score);
+        updateScore(params.score, element);
 
         // Once the game is over, run the function that determines how the score
         // should be processed.
         if (gameOver()) {
           let scoreObject = buildScoreObject(params.score);
           params.submitScore(scoreObject);
-          document.getElementById("roundCount").innerText =
+          element.children.namedItem("roundCount").innerText =
             `Round ${categoriesFilled}/13 - Game Complete!`;
         }
       }
     });
 
     // Append the new category to the element with id "categories"
-    document.getElementById("categories").appendChild(newCategory);
+    //element.appendChild(newCategory);
+    console.log(element.children.namedItem("categories"));
+    element.children.namedItem("categories").appendChild(newCategory);
   }
 
   // Return the element in case it is needed for further logic
@@ -114,8 +117,8 @@ export default function renderYahtzeeScoreChart(
  * @param {*} score The value of the score to update the score total element with.
  * @returns The initial score given.
  */
-function updateScore(score) {
-  document.getElementById("totalScore").innerText = `Current Total: ${score}`;
+function updateScore(score, elem) {
+  elem.children.namedItem("totalScore").innerText = `Current Total: ${score}`;
   return score;
 }
 
