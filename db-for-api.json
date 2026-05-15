@@ -182,6 +182,14 @@
       "profilePicture": "tiger",
       "isAdmin": 0,
       "id": "Gx2ggpESSqM"
+    },
+    {
+      "email": "ayhweuya@gmail.com",
+      "password": "Rectangle1",
+      "gamerTag": "yhweauywheu",
+      "profilePicture": "elephant",
+      "isAdmin": 0,
+      "id": "rvtTQqbyGmA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

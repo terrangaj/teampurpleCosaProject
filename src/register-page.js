@@ -25,6 +25,8 @@ function validate(gamerTag, email, password, confirmPassword)
     return "Password is required";
   if (password !== confirmPassword)
     return "Passwords must match";
+  if (password.length < 10)
+    return "Password must be at least 10 characters";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     return "Please enter a valid email address";
   if (!/[A-Z]/.test(password))

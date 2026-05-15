@@ -57,10 +57,9 @@ params = { title: 'Login' } /*default - object with title property*/
                 message.className = 'alert alert-danger';
                 message.textContent = 'Error: Incorrect email and password'
             }
-            else { // set localstorage currentUser to the stringify json of the returned user, and appropraite messages.
+            else { // set localstorage currentUser to the stringify json of the returned user, and send back to home page
                 localStorage.setItem('currentUser', JSON.stringify(user[0]));
-                message.className = 'alert alert-success';
-                message.textContent = `Welcome back, ${user[0].gamerTag}`;
+                window.location.href = "/";
             }
         });
         

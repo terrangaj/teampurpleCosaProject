@@ -8,6 +8,9 @@ export default function renderNavBar(
     element = document.createElement('nav'), /* default new nav element*/
     params = {} /* default empty object*/
 ) {
+
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
     element.setAttribute('class','navbar navbar-expand-lg bg-primary');
     element.setAttribute('data-bs-theme','dark');
     //set the content of the nav bar
@@ -37,10 +40,26 @@ export default function renderNavBar(
                         <li><hr class="dropdown-divider"></li>
                         <li><a class="dropdown-item" href="/fake-route">Not Found Example</a></li>
                     </ul>
-                    <li><a class="nav-link" href="/login">Login</a></li>
-                    <li><a class="nav-link" href="/register">Register</a></li>
                 </li>
             </ul>
+                    
+            <ul class="navbar-nav ms-auto">
+                ${currentUser ? `
+                <li class="nav-item d-flex align-items-center gap-2 px-2">
+                    <span class="navbar-text">${currentUser.gamerTag}</span>
+                    <a href="/profile"><img id=profileButton" src="/images/${currentUser.profilePicture}.png" alt="${currentUser.gamerTag}" style="width:64px;height:64px;object-fit:contain;border-radius:50%" /></a>
+                </li>
+                ` : `
+                <li class="nav-item">
+                    <a class="nav-link" href="/login">Log In</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/register">Register</a>
+                </li>
+                    `}
+            </ul>
+        </li>
+    </ul>
 
         </div>
     </div>
