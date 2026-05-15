@@ -1,0 +1,45 @@
+{
+"YahtzeeCountGlobalScores": [
+  {
+    "statId": 1,
+    "user": 
+      {"id": 1, "gamerTag": "dice_wizard", "avatar": "public/images/elephant 1.png"},
+    "game": "YahtzeeCount",
+    "score": 245,
+    "dateAchieved": "2026-05-11"
+  },
+  {
+    "statId": 2,
+    "user": 
+      {"id": "asdf", "gamerTag": "full_house_fred", "avatar": "img_file"},
+    "game": "YahtzeeCount",
+    "score": 480,
+    "dateAchieved": "2026-05-09"
+  },
+  {
+    "statId": 3,
+    "user": 
+      {"id": 9, "gamerTag": "small_straight_sal", "avatar": "public/images/elephant 1.png"},
+    "game": "YahtzeeCount",
+    "score": 330,
+    "dateAchieved": "2026-05-07"
+  },
+  {
+    "statId": 4,
+    "user": 
+      {"id": "asdf", "gamerTag": "four_kind_king", "avatar": "img_file"},
+      "game": "YahtzeeCount",
+    "score": 560,
+    "dateAchieved": "2026-05-03"
+  },
+  {
+    "statId": 5,
+    "user": 
+      {"id": "asdf", "gamerTag": "two_pair_tommy", "avatar": "public/images/elephant 1.png"},
+    
+    "game": "YahtzeeCount",
+    "score": 155,
+    "dateAchieved": "2026-04-30"
+  }
+]
+}
