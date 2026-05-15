@@ -1,6 +1,6 @@
 # UML Class Diagram for Examples
 
-```mermaid
+````mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
 "themeVariables":{"primaryColor":"#EEE","primaryTextColor":"#732181","primaryBorderColor":"#732181","lineColor":"#009ABE","noteBorderColor":"#732181","noteBkgColor":"#F38A00","activationBkgColor":"#F38A00"    }
 }}%%
@@ -8,28 +8,32 @@
 classDiagram
 %%  direction LR
 
-%% ------------------ MODELS -----------------
-
-class user{
-    id: string
+class CrapsPage{
+    +renderCrapsPage(element: HTMLElement, params: Object) HTMLElement
 }
 
-class dice-roller{
-    +roll()
-    +updateScore(roll:dice[], score:int)
+class NavBar {
+    +renderNavBar(element: HTMLElement, params: Object) HTMLElement
 }
 
-class craps-service{
-    +submit(id:string,score:int):int
+class DiceRoller {
+    +createDiceRender(element: HTMLElement, params: Object, diceArray: int[]) HTMLElement
+    -rollDie()
 }
 
-class craps-page{
-    +renderCrapsPage(element:HTMLElement, userId:string, title:string)
+class CrapsScorer{
+    +evaluateRoll(diceArray: int[], point: int) Object
+    +isNaturalWin(total: int) boolean
+    +isCrapsLoss(total: int) boolean
+    +isPointWin(total: int, point: int) boolean
 }
 
-class previous-roll{
-    rolls: dice[]
-    +storeRoll(roll:dice[])
-}
+%% Relationships
+
+NavBar <-- CrapsPage : layout
+CrapsPage --> DiceRoller: uses
+CrapsPage --> CrapsScorer : evaluates roll
+
 
     ```
+````
