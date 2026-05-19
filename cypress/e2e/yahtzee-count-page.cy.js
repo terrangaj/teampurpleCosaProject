@@ -22,6 +22,8 @@ const CATEGORIES = [
   "Yahtzee",
 ];
 
+const OFFSET = 11;
+
 describe("yahtzee count page test", () => {
   beforeEach(() => {
     // Cypress starts out with a blank slate for each test
@@ -36,8 +38,8 @@ describe("yahtzee count page test", () => {
     const EXPECTED = CATEGORIES[0] + ": " + INPUT_VAL;
 
     cy.get("input").type(`${INPUT_VAL}`);
-    cy.get("li").eq(10).click();
-    cy.get("li").eq(10).should("have.text", EXPECTED);
+    cy.get("#categories > li").eq(0).click();
+    cy.get("#categories > li").eq(0).should("have.text", EXPECTED);
     cy.get("h3").first().should("have.text", `Round 1/13`);
     cy.get("input").should("have.value", "");
   });
@@ -47,8 +49,8 @@ describe("yahtzee count page test", () => {
     const EXPECTED = CATEGORIES[0] + ": ";
 
     cy.get("input").type(`${INPUT_VAL}`);
-    cy.get("li").eq(10).click();
-    cy.get("li").eq(10).should("have.text", EXPECTED);
+    cy.get("#categories > li").eq(0).click();
+    cy.get("#categories > li").eq(0).should("have.text", EXPECTED);
     cy.get("h3").first().should("have.text", `Round 0/13`);
     cy.get("input").should("have.value", INPUT_VAL);
   });
@@ -58,8 +60,8 @@ describe("yahtzee count page test", () => {
     const EXPECTED = CATEGORIES[0] + ": ";
 
     cy.get("input").type(`${INPUT_VAL}`);
-    cy.get("li").eq(10).click();
-    cy.get("li").eq(10).should("have.text", EXPECTED);
+    cy.get("#categories > li").eq(0).click();
+    cy.get("#categories > li").eq(0).should("have.text", EXPECTED);
     cy.get("h3").first().should("have.text", `Round 0/13`);
     cy.get("input").should("have.value", INPUT_VAL);
   });
@@ -67,8 +69,8 @@ describe("yahtzee count page test", () => {
   it("User types no input and clicks on a category", () => {
     const EXPECTED = CATEGORIES[0] + ": ";
 
-    cy.get("li").eq(10).click();
-    cy.get("li").eq(10).should("have.text", EXPECTED);
+    cy.get("#categories > li").eq(0).click();
+    cy.get("#categories > li").eq(0).should("have.text", EXPECTED);
     cy.get("h3").first().should("have.text", `Round 0/13`);
     cy.get("input").should("have.value", "");
   });
@@ -78,15 +80,15 @@ describe("yahtzee count page test", () => {
     const EXPECTED = CATEGORIES[0] + ": " + inputVal;
 
     cy.get("input").type(`${inputVal}`);
-    cy.get("li").eq(10).click();
-    cy.get("li").eq(10).should("have.text", EXPECTED);
+    cy.get("#categories > li").eq(0).click();
+    cy.get("#categories > li").eq(0).should("have.text", EXPECTED);
     cy.get("h3").first().should("have.text", `Round 1/13`);
     cy.get("input").should("have.value", "");
 
     inputVal = 11;
     cy.get("input").type(`${inputVal}`);
-    cy.get("li").eq(10).click();
-    cy.get("li").eq(10).should("have.text", EXPECTED);
+    cy.get("#categories > li").eq(0).click();
+    cy.get("#categories > li").eq(0).should("have.text", EXPECTED);
     cy.get("h3").first().should("have.text", `Round 1/13`);
     cy.get("input").should("have.value", inputVal);
   });
@@ -96,11 +98,11 @@ describe("yahtzee count page test", () => {
     const EXPECTED = "Current Total: 21";
 
     cy.get("input").type(`${inputVal}`);
-    cy.get("li").eq(10).click();
+    cy.get("#categories > li").eq(0).click();
 
     inputVal = 11;
     cy.get("input").type(`${inputVal}`);
-    cy.get("li").eq(11).click();
+    cy.get("#categories > li").eq(1).click();
     cy.get("h3").first().should("have.text", `Round 2/13`);
     cy.get("h3").last().should("have.text", EXPECTED);
   });
@@ -112,9 +114,7 @@ describe("yahtzee count page test", () => {
 
     for (let i = 0; i < 13; i += 1) {
       cy.get("input").type(`${INPUT_VAL}`);
-      cy.get("li")
-        .eq(i + 10)
-        .click();
+      cy.get("#categories > li").eq(i).click();
     }
 
     cy.get("h3").first().should("have.text", EXPECTED_ROUNDS);

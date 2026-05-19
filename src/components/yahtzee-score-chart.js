@@ -105,7 +105,6 @@ export default function renderYahtzeeScoreChart(
 
     // Append the new category to the element with id "categories"
     //element.appendChild(newCategory);
-    console.log(element.children.namedItem("categories"));
     element.children.namedItem("categories").appendChild(newCategory);
   }
 
