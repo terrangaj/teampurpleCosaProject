@@ -97,7 +97,8 @@ export default function renderYahtzeeScoreChart(
           let confirmationMessage = params.submitScore(scoreObject);
           element.children.namedItem("roundCount").innerText =
             `Round ${categoriesFilled}/13 - Game Complete!`;
-            element.children.namedItem("totalScore").innerHTML += "<br/>" + confirmationMessage;
+          element.children.namedItem("totalScore").innerHTML +=
+            "<br/>" + confirmationMessage;
         }
       }
     });
