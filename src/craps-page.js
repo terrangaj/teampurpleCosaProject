@@ -31,28 +31,31 @@ export default async function renderCrapsPage(
     
   `;
 
-  let diceArray = [];
   let score = 0;
   let gameActive = true;
+
+  const sharedParams = {
+    numdice:2,
+    diceArray: [0,0]
+  };
 
   document
     .getElementById("game")
     .insertAdjacentHTML("beforeend", `<p id=score>Score: 0</p>`);
-  createDiceRender(element, { numdice: 2 }, diceArray);
+  createDiceRender(element, sharedParams);
 
   let count = 0;
-  const imgElement = document.getElementById("dice1");
   const imgElement2 = document.getElementById("dice2");
   imgElement2.addEventListener("load", () => {
     scoreCheck();
 
-    if (diceArray[0] !== 0) {
+    if (sharedParams.diceArray[0] !== 0) {
       if (document.getElementById("prevRolls").childElementCount === 7) {
         const parentDiv = document.getElementById("prevRolls");
         parentDiv.children[1].remove();
         parentDiv.children[1].remove();
-        for (let i = 0; i < diceArray.length; i++) {
-          let dice = diceArray[i];
+        for (let i = 0; i < sharedParams.diceArray.length; i++) {
+          let dice = sharedParams.diceArray[i];
           document
             .getElementById("prevRolls")
             .insertAdjacentHTML(
@@ -61,9 +64,8 @@ export default async function renderCrapsPage(
             );
         }
       } else {
-        let roll = [];
-        for (let i = 0; i < diceArray.length; i++) {
-          let dice = diceArray[i];
+        for (let i = 0; i < sharedParams.diceArray.length; i++) {
+          let dice = sharedParams.diceArray[i];
           document
             .getElementById("prevRolls")
             .insertAdjacentHTML(
@@ -94,36 +96,33 @@ export default async function renderCrapsPage(
   function scoreCheck() {
     if (count === 1) {
       gameActive = true;
-      firstRoll = diceArray[0] + diceArray[1];
+      firstRoll = sharedParams.diceArray[0] + sharedParams.diceArray[1];
       if (
-        diceArray[0] + diceArray[1] === 7 ||
-        diceArray[0] + diceArray[1] === 11
+        firstRoll === 7 ||
+        firstRoll === 11
       ) {
         gameActive = false;
         document.getElementById("Winner").classList.remove("invisible");
         score = 0;
       } else if (
-        diceArray[0] + diceArray[1] === 2 ||
-        diceArray[0] + diceArray[1] === 3 ||
-        diceArray[0] + diceArray[1] === 12
+        firstRoll === 2 ||
+        firstRoll === 3 ||
+        firstRoll=== 12
       ) {
         gameActive = false;
         document.getElementById("Craps").classList.remove("invisible");
       } else {
-        score += diceArray[0] + diceArray[1];
+        score += sharedParams.diceArray[0] + sharedParams.diceArray[1];
         document.getElementById("score").innerHTML = `<p>Score: ${score}`;
       }
     } else {
-      if (diceArray[0] + diceArray[1] === firstRoll) {
+      if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === firstRoll) {
         gameActive = false;
         document.getElementById("Winner").classList.remove("invisible");
-      } else if (diceArray[0] + diceArray[1] === 7) {
+      } else if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === 7) {
         gameActive = false;
         document.getElementById("Craps").classList.remove("invisible");
-      } else {
-        score += diceArray[0] + diceArray[1];
-        document.getElementById("score").innerHTML = `<p>Score: ${score}`;
-      }
+      } 
     }
     if (!gameActive) {
       document.getElementById("btnRoll").disabled = true;
@@ -154,6 +153,8 @@ export default async function renderCrapsPage(
   document.getElementById("btnReset").addEventListener("click", () => {
     gameActive = true;
     score = 0;
+    firstRoll = 0;
+    count =0;
     document.getElementById("score").innerHTML = `<p>Score: ${score}`;
     document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>`;
     document.getElementById("btnRoll").disabled = false;
