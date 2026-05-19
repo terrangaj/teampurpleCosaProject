@@ -24,16 +24,42 @@ params = { title: 'Login' } /*default - object with title property*/
                 <label for="email" class="form-label">Email</label>
                 <input type="email" class="form-control" id="email" placeholder="Enter your email">
             </div>
-            <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control"  id="password" placeholder="Enter your password">
+            <div class="mb-3 password-section">
+                <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control"  id="password-field" placeholder="Enter your password">
+                <span class="fa fa-eye" id="togglePassword" ></span>
             </div>
+
+            
+
+
+
+
             <div id="login-message" class="mb-3"></div>
             <input class="btn btn-primary w-100" type="submit" id="submit" value="Login">
             <p class="mt-3 text-center">No account? <a id="registerLink" href="/register">Register here!</a></p>
         </form>
     </div>
-        `;
+    `;
+
+
+
+    //  Toggle  Password Start
+    $("#togglePassword").removeClass("fa fa-eye").addClass("fa fa-eye-slash");
+    $("#togglePassword").click(function() {
+        const passwordInput = $("#password-field");
+        const type = passwordInput.attr("type");
+
+        if (type === "password") {
+            passwordInput.attr("type", "text");
+            $("#togglePassword").removeClass("fa fa-eye-slash").addClass("fa fa-eye");
+        } else {
+            passwordInput.attr("type", "password");
+            $("#togglePassword").removeClass("fa fa-eye").addClass("fa fa-eye-slash");
+        }
+    });
+    //  Toggle  Password End
+
 
 
         const form = document.getElementById("login-form");
@@ -58,6 +84,8 @@ params = { title: 'Login' } /*default - object with title property*/
                 window.location.href = "/";
             }
         });
+        
+
         
 
     //return the element in case it is needed for further logic

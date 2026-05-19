@@ -33,3 +33,23 @@
     transform: rotate3d(-1, 1, 0, 180deg);
 }
 */
+
+.password-section {
+  position: relative;
+  display: block;
+}
+
+.password-section .fa-eye {
+  position: absolute;
+  top: 72%;
+  right: 15px; /* Adjust this value to control the icon's position */
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.password-section .fa-eye-slash {
+  position: absolute;
+  top: 72%;
+  right: 15px; /* Adjust this value to control the icon's position */
+  transform: translateY(-50%);
+  cursor: pointer;
+}
