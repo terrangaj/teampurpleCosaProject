@@ -45,17 +45,17 @@ describe('Leaderboard data test', () => {
 
     it('compares the top three placed scores for Craps',() =>  {
 
-        cy.get('#YahtzeeCountList li span:nth-of-type(2)').first()
+        cy.get('#CrapsList li span:nth-of-type(2)').first()
         .invoke('text').then(parseInt)
         .then((scoreA) => {
-            cy.get('#YahtzeeCountList li:nth-of-type(2) span:nth-of-type(2)')
+            cy.get('#CrapsList li:nth-of-type(2) span:nth-of-type(2)')
             .invoke('text').then(parseInt)
             .then((scoreB) => {
-                cy.get('#YahtzeeCountList li:nth-of-type(3) span:nth-of-type(2)')
+                cy.get('#CrapsList li:nth-of-type(3) span:nth-of-type(2)')
                 .invoke('text').then(parseInt)
                 .then((scoreC)=> {
-                    expect(scoreA, 'player A has the top spot ').to.be.moreThan(scoreB)
-                    expect(scoreB,'player B is in second place').to.be.moreThan(scoreC)
+                    expect(scoreA, 'player A has the top spot ').to.be.greaterThan(scoreB)
+                    expect(scoreB,'player B is in second place').to.be.greaterThan(scoreC)
                 })
                 
             })

@@ -29,7 +29,7 @@ export default async function renderLeaderboardPage(
                 </ol>
             </div>
             <div class="col">
-                <h1 class="text-center">Craps Scores</h1>
+                <h1 class="text-center">Craps Win Streaks</h1>
                 <ol id = "CrapsList" class = "list-group list-group-numbered">
                 
                 </ol>
