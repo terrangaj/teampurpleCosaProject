@@ -158,6 +158,14 @@
       "gamerTag": "JohnDoe",
       "profilePicture": "deer",
       "isAdmin": 1
+    },
+    {
+      "email": "accnt@accnt.ca",
+      "password": "Testing1234",
+      "gamerTag": "accnt",
+      "profilePicture": "monkey",
+      "isAdmin": 0,
+      "id": "9-3-oLCfiZM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

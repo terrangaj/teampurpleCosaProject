@@ -61,26 +61,15 @@ export default function renderRegisterPage(
 
           <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-              <div class="input-group">
                 <input type="password" id="password" class="form-control" aria-describedby="passwordHelpBlock">
-                <button id="toggle-password" type="button" class="d-none"
-                    aria-label="Show password as plain text. Warning: this will display your password on the screen.">
-                    </button>
-                <div id="passwordHelpBlock" class="form-text">
-                  Your password must be at least 10 characters long, contain at least one uppercase letter, and at least one number
-                </div>
-              </div>
+                  <div id="passwordHelpBlock" class="form-text">
+                    Your password must be at least 10 characters long, contain at least one uppercase letter, and at least one number
+                  </div>
           </div>
           
-
           <div class "mb-3">
             <label for="confirmPassword" class="form-label">Confirm Password</label>
-              <div class="input-group">
                 <input type="password" id="confirmPassword" class="form-control" aria-describedby="passwordHelpBlock">
-                <button id="toggle-password2" type="button" class="d-none"
-                    aria-label="Show password as plain text. Warning: this will display your password on the screen.">
-              </button>
-              </div>
           </div>
 
           <div class="mb-3">
@@ -171,67 +160,7 @@ export default function renderRegisterPage(
       }
     });
 
-  /*!
- * Bootstrap Show Password Toggle v1.4.1
- * Copyright 2020-2023 C.Oliff
- * Licensed under MIT (https://github.com/coliff/bootstrap-show-password-toggle/blob/main/LICENSE)
- * 
- * Show password toggle for the password field only
- */
-let ShowPasswordToggle = document.querySelector("[type='password']");
-ShowPasswordToggle.onclick = function () {
-  document.querySelector("[type='password']").classList.add("input-password");
-  document.getElementById("toggle-password").classList.remove("d-none");
 
-  const passwordInput = document.querySelector("[type='password']");
-  const togglePasswordButton = document.getElementById("toggle-password");
-
-  togglePasswordButton.addEventListener("click", togglePassword);
-  function togglePassword() {
-    if (passwordInput.type === "password") {
-      passwordInput.type = "text";
-      togglePasswordButton.setAttribute("aria-label", "Hide password.");
-    } else {
-      passwordInput.type = "password";
-      togglePasswordButton.setAttribute(
-        "aria-label",
-        "Show password as plain text. " +
-          "Warning: this will display your password on the screen."
-      );
-    }
-  }
-};
-
-/*!
- * Bootstrap Show Password Toggle v1.4.1
- * Copyright 2020-2023 C.Oliff
- * Licensed under MIT (https://github.com/coliff/bootstrap-show-password-toggle/blob/main/LICENSE)
- * 
- * Show password for the confirm toggle button only
- */
-let ShowConfirmPasswordToggle = document.getElementById("confirmPassword");
-ShowConfirmPasswordToggle.onclick = function () {
-  document.getElementById("confirmPassword").classList.add("input-password");
-  document.getElementById("toggle-password2").classList.remove("d-none");
-
-  const passwordInput = document.getElementById("confirmPassword");
-  const togglePasswordButton = document.getElementById("toggle-password2");
-
-  togglePasswordButton.addEventListener("click", togglePassword);
-  function togglePassword() {
-    if (passwordInput.type === "password") {
-      passwordInput.type = "text";
-      togglePasswordButton.setAttribute("aria-label", "Hide password.");
-    } else {
-      passwordInput.type = "password";
-      togglePasswordButton.setAttribute(
-        "aria-label",
-        "Show password as plain text. " +
-          "Warning: this will display your password on the screen."
-      );
-    }
-  }
-};
 
 
   //return the element in case it is needed for further logic
