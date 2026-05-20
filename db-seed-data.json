@@ -1,85 +1,74 @@
 {
  "CrapsGlobalScores": [
     {
-      "statId": 1,
+      "id": 1,
       "user": 
         {"id": 1, "gamerTag": "sigma_rizzler", "avatar": "bison"},
-      "game": "Craps",
       "score": 200,
       "dateAchieved": "2026-05-11"
     },
     {
-      "statId": 2,
+      "id": 2,
       "user": 
         {"id": 5, "gamerTag": "dice_demon", "avatar": "elephant"},
-      "game": "Craps",
       "score": 450,
       "dateAchieved": "2026-05-09"
     },
     {
-      "statId": 3,
+      "id": 3,
       "user": 
         {"id": 9, "gamerTag": "neon_shooter", "avatar": "squirrel"},
-      
-      "game": "Craps",
       "score": 310,
       "dateAchieved": "2026-05-07"
     },
     {
-      "statId": 4,
+      "id": 4,
       "user": 
         {"id": 13, "gamerTag": "snake_eyes_sam", "avatar": "elephant"},
-      "game": "Craps",
       "score": 575,
       "dateAchieved": "2026-05-03"
     },
     {
-      "statId": 5,
+      "id": 5,
       "user": 
         {"id": 17, "gamerTag": "double_down_dan", "avatar": "tiger"},
-      "game": "Craps",
       "score": 130,
       "dateAchieved": "2026-04-30"
     }
   ],
 "YahtzeeCountGlobalScores": [
   {
-    "statId": 1,
+    "id": 1,
     "user": 
       {"id": 1, "gamerTag": "dice_wizard", "avatar": "elephant"},
-    "game": "YahtzeeCount",
     "score": 24,
     "dateAchieved": "2026-05-11"
   },
   {
-    "statId": 2,
+    "id": 2,
     "user": 
       {"id": 5, "gamerTag": "full_house_fred", "avatar": "tiger"},
-    "game": "YahtzeeCount",
     "score": 48,
     "dateAchieved": "2026-05-09"
   },
   {
-    "statId": 3,
+    "id": 3,
     "user": 
       {"id": 9, "gamerTag": "small_straight_sal", "avatar": "squirrel"},
-    "game": "YahtzeeCount",
     "score": 33,
     "dateAchieved": "2026-05-07"
   },
   {
-    "statId": 4,
+    "id": 4,
     "user": 
       {"id": 13, "gamerTag": "four_kind_king", "avatar": "tiger"},
-     "game": "YahtzeeCount",
     "score": 56,
     "dateAchieved": "2026-05-03"
   },
   {
-    "statId": 5,
+    "id": 5,
     "user": 
       {"id": 17, "gamerTag": "two_pair_tommy", "avatar": "tiger"},
-    "game": "YahtzeeCount",
     "score": 15,
     "dateAchieved": "2026-04-30"
   }

@@ -18,11 +18,11 @@ export default function renderHomePage(
         <div class="row">
             <div class="col">
                 <h2>Craps</h2>
-                <a href="localhost:5173/craps"><img src="/images/craps.png" /></a>
+                <a href="/craps"><img src="/images/craps.png" /></a>
             </div>
             <div class="col">
                 <h2>Yahtzee Count</h2>
-                <a href="localhost:5173/yahtzeecountcheat"><img src="/images/yahtzee-count.png" /></a>
+                <a href="/yahtzeecountcheat"><img src="/images/yahtzee-count.png" /></a>
             </div>
         </div>
     </div>
