@@ -26,7 +26,6 @@ export default function renderNavBar(
                     <a class="nav-link" href="/">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/profile">Profile Page</a>
                     <a class="nav-link" href="/yahtzeecountcheat">Yahtzee Count Cheat</a>
                 </li>
                 <li class="nav-item dropdown">

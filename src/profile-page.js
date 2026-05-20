@@ -6,7 +6,7 @@
  * Purpose: Allows user to view and interact with the profile page
  */
 
-import renderPersonalLb from "./components/personal-leaderboard"
+import renderPersonalLeaderboard from "./components/personal-leaderboard"
 
 import { getUser } from "./lib/user-service";
 import { getPersonal } from "./lib/user-service";
@@ -64,8 +64,10 @@ export default async function renderProfilePage(
     const yahtzeeScores = await getPersonal("YahtzeeCountGlobalScores");
     const crapsScores = await getPersonal("CrapsGlobalScores");
 
-    renderPersonalLb(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
-    renderPersonalLb(document.querySelector('#CrapsList'), { scores: crapsScores});
+    console.log(yahtzeeScores);
+
+    renderPersonalLeaderboard(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
+    renderPersonalLeaderboard(document.querySelector('#CrapsList'), { scores: crapsScores});
 
     document.getElementById("btnLogout").addEventListener("click", logoutUser);
 }

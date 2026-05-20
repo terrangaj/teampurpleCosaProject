@@ -6,9 +6,32 @@
 erDiagram
     yahtzee_count_score {
         int statId PK
-        Object user
+        String userId FK
         String game
         int score
         Date dateAchieved
     }
+
+    CrapsGlobalScores {
+        int statId PK
+        string userId FK
+        int score
+        date dateAchieved
+    }
+
+    YahtzeeCountGlobalScores {
+        int statId PK
+        string userId FK
+        int score
+        date dateAchieved
+    }
+
+    User {
+    %% The full user data for the profile page is taken from the local storage
+    %% that is made when after user login
+        string userId PK
+    }
+
+    User ||--o{ CrapsGlobalScores: has
+    User ||--o{ YahtzeeCountGlobalScores: has
 ```
