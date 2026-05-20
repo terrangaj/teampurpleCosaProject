@@ -16,9 +16,8 @@ erDiagram
     }
 
     YahtzeeCountScore {
-        int statId PK
-        Object user
-        String game
+        int id PK
+        int userId FK
         int score
         Date dateAchieved
     }
