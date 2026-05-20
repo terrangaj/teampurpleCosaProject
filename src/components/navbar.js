@@ -5,16 +5,16 @@
  * @param {*} params - optional values, objects or functions needed to render on the page
  */
 export default function renderNavBar(
-    element = document.createElement('nav'), /* default new nav element*/
-    params = {} /* default empty object*/
+  element = document.createElement("nav") /* default new nav element*/,
+  params = {} /* default empty object*/,
 ) {
 
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-    element.setAttribute('class','navbar navbar-expand-lg bg-primary');
-    element.setAttribute('data-bs-theme','dark');
-    //set the content of the nav bar
-    element.innerHTML = `
+  element.setAttribute("class", "navbar navbar-expand-lg bg-primary");
+  element.setAttribute("data-bs-theme", "dark");
+  //set the content of the nav bar
+  element.innerHTML = `
     <div class="container-fluid">
         <a class="navbar-brand" href="/">
             <img src="/favicon.jpg" class="logo vanilla" alt="Saskpolytech logo" />
@@ -27,6 +27,9 @@ export default function renderNavBar(
             <ul class="navbar-nav">
                 <li class="nav-item">
                     <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/yahtzeecountcheat">Yahtzee Count Cheat</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Games</a>
@@ -59,6 +62,6 @@ export default function renderNavBar(
     </div>
     `;
 
-    //return the element in case it is need for further logic
-    return element;
+  //return the element in case it is need for further logic
+  return element;
 }

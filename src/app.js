@@ -1,6 +1,7 @@
 //import Navigo from 'navigo';  //Documentation: https://github.com/krasimir/navigo/blob/master/DOCUMENTATION.md
 import renderHomePage from './home-page.js';
 import renderProductPage from './examples/product-page.js';
+import renderYahtzeeCountPage from './yahtzee-count-page.js';
 import renderContactPage from './examples/counter-page.js';
 import renderMemoryPage from './examples/memory-page.js';
 import renderNavBar from './components/navbar.js';
@@ -34,5 +35,6 @@ router
   .on('/memory', (url) => renderMemoryPage(appElement,{title:'Memory Game'}))
   .on('/login', (url) => renderLoginPage(appElement, {title: 'Login'}))
   .on('/register', (url) => renderRegisterPage(appElement, {title: 'Register'}))
+  .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))
   .on(() => renderHomePage(appElement,{title:'Dice Games'}))
   .resolve();// execute the JS module to render the page

@@ -6,7 +6,7 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 erDiagram
-    user {
+    User {
         int id PK
         int isAdmin
         int avatarId 
@@ -15,6 +15,14 @@ erDiagram
         string password
     }
 
+    YahtzeeCountScore {
+        int statId PK
+        Object user
+        String game
+        int score
+        Date dateAchieved
+    }
+
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%    
 ```
-NOTE:  
+

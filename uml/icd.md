@@ -34,11 +34,31 @@ classDiagram
          +renderRegisterPage(element:HTMLElement,title:string):HTMLElement
          +validate(password:String, confirmPassword:string) boolean
     }
+
+    class YahtzeeCountPage {
+        +renderYahtzeeCountPage(element:HTMLElement, title:String):HTMLElement
+    }
+
+    class YahtzeeScoreChart {
+        +categories: String[]
+        +categoriesFilled: int
+        +renderYahtzeeScoreChart(element:HTMLElement, score:int, addScore:Function, submitScore:Function):HTMLElement
+        -updateScore(score: int):int
+        -gameOver(): boolean
+        -createCategory(category: String): HTMLElement
+        -buildScoreObject(score: int): Object
+    }
+
+    class ScoreService {
+        +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
+    }
     
     LoginPage --> UserService : uses
     RegisterPage --> UserService : uses
     UserService --> dbAPI : calls
     dbAPI ->> User : returns
+    YahtzeeCountPage --> YahtzeeScoreChart : uses
+    YahtzeeCountPage --> ScoreService : uses
 
     
 
