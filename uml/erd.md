@@ -20,18 +20,14 @@ erDiagram
       date dateAchieved
     }
 
-
-    users {
+    Users {
       int id PK
       String gamerTag
       String avatar
     }
 
     %% Relationships
-    users ||--o{ CrapsGlobalScores: "has"
-    users ||--o{ YahtzeeCountGlobalScores: "has"
+    Users ||--o{ CrapsGlobalScores: "has"
+    Users ||--o{ YahtzeeCountGlobalScores: "has"
 
-
-
-%%----------------------- MERMAID MARKUP ABOVE --------------------%%    
 ```

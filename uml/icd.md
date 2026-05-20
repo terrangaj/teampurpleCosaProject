@@ -21,39 +21,26 @@ classDiagram
         +getGlobalThree(game:String,params:params[]):score[]
     }
 
-    class db-for-api{
-        -CrapsGlobalScores:scores[]
-        -YahtzeeCountGlobalScores;scores[]
+    class YahtzeeCountPage {
+        +renderYahtzeeCountPage(element:HTMLElement, title:String):HTMLElement
     }
 
-    class score{
-        -scoreid:int
-        -user:user
-        -game:String
-        -score:int
-        -dateAchieved
-
-        +score(scoreId:int,user:user,game:string,score:int,dateAchieved:date)   
-
-
+    class YahtzeeScoreChart {
+        +categories: String[]
+        +categoriesFilled: int
+        +renderYahtzeeScoreChart(element:HTMLElement, score:int, addScore:Function, submitScore:Function):HTMLElement
+        -updateScore(score: int):int
+        -gameOver(): boolean
+        -createCategory(category: String): HTMLElement
+        -buildScoreObject(score: int): Object
     }
 
-    
-
-
-
+    class ScoreService {
+        +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
+    }
 
 %% Relationships
 leaderboard-page --> leaderboard-list : implements 
 leaderboard-page --> scores-service: uses
-scores-service --> db-for-api: fetches
-db-for-api --> score: uses
-
-
-    
-    
-
-
-
-%%----------------------- MERMAID MARKUP ABOVE --------------------%%    
-```
+YahtzeeCountPage --> YahtzeeScoreChart : uses
+YahtzeeCountPage --> ScoreService : uses
