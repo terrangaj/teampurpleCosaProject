@@ -1,12 +1,30 @@
-# UML Class Diagram for story1_user_views_profile_page
+# UML Class Diagram for Team Purple
 
 ```mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
-"themeVariables":{"primaryColor":"#EEE","primaryTextColor":"#009ABE","primaryBorderColor":"#732181","lineColor":"#009ABE","noteBorderColor":"#732181","noteBkgColor":"#F38A00","activationBkgColor":"#F38A00"    }
+"themeVariables":{"primaryColor":"#EEE","primaryTextColor":"#732181","primaryBorderColor":"#732181","lineColor":"#009ABE","noteBorderColor":"#732181","noteBkgColor":"#F38A00","activationBkgColor":"#F38A00"    }
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
+classDiagram
+%%  direction LR
 
-classDiagram 
+    class YahtzeeCountPage {
+        +renderYahtzeeCountPage(element:HTMLElement, title:String):HTMLElement
+    }
+
+    class YahtzeeScoreChart {
+        +categories: String[]
+        +categoriesFilled: int
+        +renderYahtzeeScoreChart(element:HTMLElement, score:int, addScore:Function, submitScore:Function):HTMLElement
+        -updateScore(score: int):int
+        -gameOver(): boolean
+        -createCategory(category: String): HTMLElement
+        -buildScoreObject(score: int): Object
+    }
+
+    class ScoreService {
+        +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
+    }
 
     class ProfilePage {
         <<view>>
@@ -48,3 +66,6 @@ classDiagram
 
     ProfilePage --> UserService: fetches data
     UserService --> User: uses
+
+    YahtzeeCountPage --> YahtzeeScoreChart : uses
+    YahtzeeCountPage --> ScoreService : uses
