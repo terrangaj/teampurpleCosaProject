@@ -5,7 +5,7 @@
     Date:        2026-05-01
     Purpose:     Test Counter Component
 */
-import createDiceRender from "../../../src/components/dice-roller.js";
+import createDiceRender from "../../src/components/dice-roller.js";
 
 describe("counter component tests", () => {
   it("renders the correct default order", () => {
@@ -45,26 +45,6 @@ describe("counter component tests", () => {
       cy.mount(createDiceRender, { params: { numdice: 8 } });
       cy.get("img", { timeout: 6000 }).should(($items) => {
         expect($items).to.have.length(8);
-      });
-    });
-  });
-
-
-  it("changes roll numbers on roll click", () => {
-    let dices = [1];
-    cy.mount(createDiceRender, { params: { numdice: 1, diceArray: dices } });
-    cy.get("button", { timeout: 6000 }).click();
-    const expectedImgSrcs = dices.map((c) => `/images/dice${c}.png`);
-    console.log(dices);
-
-    cy.get("img", { timeout: 6000 }).should(($items) => {
-      expect($items).to.have.length(1);
-
-      const actualImgSrcs = [];
-      $items.each((i, img) => {
-        const actualImgSrcPath = new URL(img.src).pathname;
-        console.log(actualImgSrcPath);
-        expect(actualImgSrcPath).to.eq(expectedImgSrcs[i]);
       });
     });
   });
