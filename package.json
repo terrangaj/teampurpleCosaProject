@@ -20,5 +20,8 @@
     "cypress": "^15.14.2",
     "json-server": "^1.0.0-beta.15",
     "vite": "^8.0.10"
+  },
+  "dependencies": {
+    "bootstrap-show-password-toggle": "^1.4.1"
   }
 }
