@@ -1,5 +1,6 @@
 # Dice Games Project
 
+
 This project is a web application built using Vite. It features a modular structure with dedicated sections for components, library logic, and example implementations
 
 ## Team Memebers
@@ -13,6 +14,7 @@ Ernesto Basoalto - supervisor
 
 
 ## Folder Structure
+
 
 ```
 dice-games/
@@ -57,6 +59,7 @@ Open terminal in **teampurple2026** directory and run the following:
 npm install
 ```
 
+
 ## Run the application
 
 
@@ -70,13 +73,16 @@ npm start
 ```
 
 ## Run Cypres Tests
-Open terminal in **teampurple2026** directory and run the following: 
+
+Open terminal in **teampurple2026** directory and run the following:
+
 ```termimal
 npm run seed-db     ## GOOD PRACTICE, to RESET the db before testing
 npm run test
 ```
 
 # GIT Reference
+
 
 ## Hourly Commit
 
@@ -94,7 +100,9 @@ git push
 
 ## Setup GIT
 
+
 Open GitBASH in any directory and run the following:
+
 
 ```termimal
 git config --global push.default simple
@@ -126,6 +134,7 @@ Open GitBASH in **teampurple2026** directory and run the following:
 
 ```termimal
 git reset --hard
+git reset --hard
 git checkout <branchname>
 git pull
 ```
@@ -140,6 +149,7 @@ Open GitBASH in **teampurple2026** directory and run the following:
 
 ```termimal
 git reset --hard
+git reset --hard
 git pull
 ```
 
@@ -152,6 +162,7 @@ Open GitBASH ensure you are in **dice-games** directory and run the following:
 Open GitBASH in **teampurple2026** directory and run the following: 
 
 ```termimal
+git reset --hard
 git reset --hard
 git checkout main
 git pull
