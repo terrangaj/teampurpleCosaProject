@@ -24,16 +24,13 @@ params = { title: 'Login' } /*default - object with title property*/
                 <label for="email" class="form-label">Email</label>
                 <input type="email" class="form-control" id="email" placeholder="Enter your email">
             </div>
-            <div class="mb-3 password-section">
+            <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control"  id="password-field" placeholder="Enter your password">
-                <span class="fa fa-eye" id="togglePassword" ></span>
+                <div class="input-group">
+                    <input type="password" class="form-control"  id="password" placeholder="Enter your password">
+                    <span class="input-group-text" id="togglePassword" style="cursor:pointer"><i class="fa fa-eye-slash"></i></span>
+                </div>
             </div>
-
-            
-
-
-
 
             <div id="login-message" class="mb-3"></div>
             <input class="btn btn-primary w-100" type="submit" id="submit" value="Login">
@@ -44,21 +41,19 @@ params = { title: 'Login' } /*default - object with title property*/
 
 
 
-    //  Toggle  Password Start
-    $("#togglePassword").removeClass("fa fa-eye").addClass("fa fa-eye-slash");
+    //  Toggle Password JS Start
     $("#togglePassword").click(function() {
-        const passwordInput = $("#password-field");
+        const passwordInput = $("#password");
         const type = passwordInput.attr("type");
-
         if (type === "password") {
             passwordInput.attr("type", "text");
-            $("#togglePassword").removeClass("fa fa-eye-slash").addClass("fa fa-eye");
+            $("#togglePassword i").removeClass("fa-eye-slash").addClass("fa-eye");
         } else {
             passwordInput.attr("type", "password");
-            $("#togglePassword").removeClass("fa fa-eye").addClass("fa fa-eye-slash");
+            $("#togglePassword i").removeClass("fa-eye").addClass("fa-eye-slash");
         }
     });
-    //  Toggle  Password End
+    //  Toggle Password JS End
 
 
 

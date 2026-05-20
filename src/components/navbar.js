@@ -25,18 +25,15 @@ export default function renderNavBar(
         </button>
         <div class="collapse navbar-collapse" id="navContent">
             <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link" href="/">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/yahtzeecountcheat">Yahtzee Count Cheat</a>
-                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Games</a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="/craps">Craps Game</a></li>
                         <li><a class="dropdown-item" href="/yahtzeecountcheat">Yahtzee Count</a></li>
                     </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/leaderboard">Leaderboard</a>
                 </li>
             </ul>
                     

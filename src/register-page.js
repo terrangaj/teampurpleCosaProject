@@ -61,7 +61,10 @@ export default function renderRegisterPage(
 
           <div class="mb-3">
             <label for="password" class="form-label">Password</label>
+            <div class="input-group">
                 <input type="password" id="password" class="form-control" aria-describedby="passwordHelpBlock">
+                <span class="input-group-text" id="togglePassword" style="cursor:pointer"><i class="fa fa-eye-slash"></i></span>
+            </div>
                   <div id="passwordHelpBlock" class="form-text">
                     Your password must be at least 10 characters long, contain at least one uppercase letter, and at least one number
                   </div>
@@ -69,7 +72,11 @@ export default function renderRegisterPage(
           
           <div class "mb-3">
             <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <div class="input-group">
                 <input type="password" id="confirmPassword" class="form-control" aria-describedby="passwordHelpBlock">
+                <span class="input-group-text" id="toggleConfirmPassword" style="cursor:pointer"><i class="fa fa-eye-slash"></i></span>
+            </div>
+
           </div>
 
           <div class="mb-3">
@@ -126,6 +133,32 @@ export default function renderRegisterPage(
     </div>
     `;
 
+    //  Toggle Password JS Start
+    $("#togglePassword").click(function() {
+        const passwordInput = $("#password");
+        const type = passwordInput.attr("type");
+        if (type === "password") {
+            passwordInput.attr("type", "text");
+            $("#togglePassword i").removeClass("fa-eye-slash").addClass("fa-eye");
+        } else {
+            passwordInput.attr("type", "password");
+            $("#togglePassword i").removeClass("fa-eye").addClass("fa-eye-slash");
+        }
+    });
+
+    $("#toggleConfirmPassword").click(function() {
+        const passwordInput = $("#confirmPassword");
+        const type = passwordInput.attr("type");
+        if (type === "password") {
+            passwordInput.attr("type", "text");
+            $("#toggleConfirmPassword i").removeClass("fa-eye-slash").addClass("fa-eye");
+        } else {
+            passwordInput.attr("type", "password");
+            $("#toggleConfirmPassword i").removeClass("fa-eye").addClass("fa-eye-slash");
+        }
+    });
+    //  Toggle Password JS End
+
 
       document.querySelector("#register").addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -159,10 +192,7 @@ export default function renderRegisterPage(
         window.location.href = "/";
       }
     });
-
-
-
-
+    
   //return the element in case it is needed for further logic
   return element;
 };

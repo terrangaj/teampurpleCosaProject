@@ -34,22 +34,41 @@
 }
 */
 
-.password-section {
-  position: relative;
-  display: block;
+:root {
+  --bs-primary: #6f42c1;
+  --bs-primary-rgb: 111, 66, 193;
+  --bs-link-color: #6f42c1;
+  --bs-link-color-rgb: 111, 66, 193;
+  --bs-link-hover-color: #59359a;
 }
 
-.password-section .fa-eye {
-  position: absolute;
-  top: 72%;
-  right: 15px; /* Adjust this value to control the icon's position */
-  transform: translateY(-50%);
-  cursor: pointer;
+.btn-primary {
+  --bs-btn-bg: #6f42c1;
+  --bs-btn-border-color: #6f42c1;
+  --bs-btn-hover-bg: #59359a;
+  --bs-btn-hover-border-color: #533299;
+  --bs-btn-active-bg: #59359a;
+  --bs-btn-active-border-color: #4e2f90;
 }
-.password-section .fa-eye-slash {
-  position: absolute;
-  top: 72%;
-  right: 15px; /* Adjust this value to control the icon's position */
-  transform: translateY(-50%);
-  cursor: pointer;
+
+.btn-outline-primary {
+  --bs-btn-color: #6f42c1;
+  --bs-btn-border-color: #6f42c1;
+  --bs-btn-hover-bg: #6f42c1;
+  --bs-btn-hover-border-color: #6f42c1;
+  --bs-btn-active-bg: #6f42c1;
+  --bs-btn-active-border-color: #6f42c1;
+  --bs-btn-active-color: #fff;
+}
+
+.bg-primary {
+  background-color: #701da0 !important;
+}
+
+.text-primary {
+  color: #6f42c1 !important;
+}
+
+.border-primary {
+  border-color: #6f42c1 !important;
 }
