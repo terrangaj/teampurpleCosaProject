@@ -198,5 +198,23 @@
     "score": 155,
     "dateAchieved": "2026-04-30"
   }
-]
+],
+  "users": [
+    {
+      "id": "123",
+      "email": "testaccount@test.ca",
+      "password": "Testing1234",
+      "gamerTag": "JohnDoe",
+      "profilePicture": "deer",
+      "isAdmin": 1
+    },
+    {
+      "email": "accnt@accnt.ca",
+      "password": "Testing1234",
+      "gamerTag": "accnt",
+      "profilePicture": "monkey",
+      "isAdmin": 0,
+      "id": "9-3-oLCfiZM"
+    }
+  ]
 }
