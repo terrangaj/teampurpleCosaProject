@@ -42,14 +42,15 @@ export default async function renderProfilePage(
         </div>
     </div>
     <hr width="100%" size="5" color="purple">
+    <h3 class="text-center">Personal Best Scores</h3>
     <div id='score_board'>
         <div class="row">
             <div class="col">
-                <h4 class="text-center">Yahtzee Count Scores</h4>
+                <h4 class="text-center">Yahtzee Count</h4>
                 <ol id= "YahtzeeCountList" class = "list-group list-group-numbered"></ol>
             </div>
             <div class="col">
-                <h4 class="text-center">Craps Scores</h4>
+                <h4 class="text-center">Craps</h4>
                 <ol id = "CrapsList" class = "list-group list-group-numbered"></ol>
             </div>
         </div>
