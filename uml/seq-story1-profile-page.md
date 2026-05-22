@@ -27,7 +27,7 @@ title: User Views Profile Page
     loop for each game
         p ->> u: getPersonal(game)
     
-        u -->> p: Returns up to the top 5 games: []
+        u -->> p: Returns up to the top 3 games: []
         deactivate u
 
         Note over p, c: The params is the array returned from the<br>getPersonalThree function

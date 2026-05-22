@@ -6,16 +6,10 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 erDiagram
-    yahtzee_count_score {
-        int statId PK
-        String userId FK
-        String game
-    }
-    
     User {
         string id PK
         int isAdmin
-        int avatarId 
+        string profilePicture
         string gamerTag
         string email
         string password

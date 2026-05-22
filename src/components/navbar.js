@@ -61,7 +61,8 @@ export default function renderNavBar(
         </div>
     </div>
     `;
-    
+
+    //Checks if the logout button exists and adds function if it does
     var logout = document.getElementById("btnLogout");
     if (logout !== null) {
         document.getElementById("btnLogout").addEventListener("click", logoutUser);
