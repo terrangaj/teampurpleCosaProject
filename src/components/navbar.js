@@ -1,3 +1,5 @@
+import { logoutUser } from "../lib/user-service";
+
 /**
  * NavBar Component - a reuseable component that can be injected many times on the different "Pages"
  * Render function to inject content into an HTML element
@@ -42,6 +44,7 @@ export default function renderNavBar(
                 <li class="nav-item d-flex align-items-center gap-2 px-2">
                     <span id="gamerTag" class="navbar-text">${currentUser.gamerTag}</span>
                     <a href="/profile"><img id="profileButton" src="/images/${currentUser.profilePicture}.png" alt="${currentUser.gamerTag}" style="width:64px;height:64px;object-fit:contain;border-radius:50%" /></a>
+                    <button id="btnLogout" type="button" class="btn btn-danger">Logout</Button>
                 </li>
                 ` : `
                 <li class="nav-item">
@@ -59,6 +62,10 @@ export default function renderNavBar(
     </div>
     `;
 
+    
+
   //return the element in case it is need for further logic
   return element;
 }
+
+

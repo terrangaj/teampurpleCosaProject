@@ -13,7 +13,7 @@ erDiagram
     }
     
     User {
-        int id PK
+        string id PK
         int isAdmin
         int avatarId 
         string gamerTag
@@ -23,7 +23,7 @@ erDiagram
 
     YahtzeeCountScore {
         int id PK
-        int userId FK
+        string userId FK
         int score
         Date dateAchieved
     }

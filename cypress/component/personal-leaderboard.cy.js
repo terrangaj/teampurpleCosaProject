@@ -38,22 +38,21 @@ describe("personalLeaderboardList component test", () => {
       },
     ];
 
-    cy.mount(
-      renderPersonalLeaderboard, {scores: fakeScore});
+    cy.mount(renderPersonalLeaderboard, { params: { scores: fakeScore } });
 
-    const expectedLeaderboardHTMLs = fakeScore.map(
-      (p) => `
-        <li class="list-group-item d-flex  align-items-center">
-            <div class="p-2 flex-grow-1 text-center">${p.dateAchieved}</div>
-            <span class = "p-2 badge bg-primary rounded pill">${p.score}</span>
-        </li>
-        `,
+    const expectedLeaderboardHTMLs = fakeScore.map((p) =>
+      `
+        <div class="p-2 flex-grow-1 text-center">${p.dateAchieved}</div>
+        <span class = "p-2 badge bg-primary rounded pill">${p.score}</span>
+
+        `.replace(/\s+/g, ""),
     );
+    cy.get("li", { timeout: 3000 }).should(($items) => {
+      expect($items).to.have.length(3);
 
-    cy.get("ol", { timeout: 3000 }).should(($items) => {
-      expect($items).to.have.length(1);
-
-      const actualLeaderboardHTMLs = $items.map((i, li) => li.innerHTML).get();
+      const actualLeaderboardHTMLs = $items
+        .map((i, li) => li.innerHTML.replace(/\s+/g, ""))
+        .get();
 
       expect(actualLeaderboardHTMLs).to.deep.eq(expectedLeaderboardHTMLs);
     });

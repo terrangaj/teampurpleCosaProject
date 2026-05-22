@@ -16,6 +16,7 @@ Filename:    user-service.js
 
 let userID;
 
+
 /**
  * This function grabs the user JSON object in the
  * from the local storage and returns it
@@ -25,18 +26,6 @@ export async function getUser() {
 
     // "http://localhost:8000/users/{id number}"
 
-    // below is just a test of grabbing an object from local storage
-    let user = {
-        "id": "asdf",
-        "email": "example@gmail.com",
-        "password": "****",
-        "gamerTag": "John Doe",
-        "profilePicture": "deer",
-        "isAdmin": 1
-    }
-    localStorage.setItem("currentUser", JSON.stringify(user));
-    //----------------------------------------------------
-
     //parse the JSON data
     let data = JSON.parse(localStorage.getItem("currentUser"));
 
@@ -45,6 +34,7 @@ export async function getUser() {
 
     return data;
 }
+
 
 
 /**
@@ -90,7 +80,7 @@ export async function getGlobal(game, params={}){
  * This function gets the data scores of the game and then filters it
  * based on the userID variable set in the getUser function
  * @param {String} game The name of the game
- * @returns Array of the top 5 personal scores
+ * @returns Array of the top 3 personal scores
  */
 export async function getPersonal(game) {
     let gameScores;
@@ -103,7 +93,7 @@ export async function getPersonal(game) {
 
     let personalGame = [];
     for (let personal of gameScores) {
-        if (personal.user.id === userID && personalGame.length < 5) {
+        if (personal.user.id === userID && personalGame.length < 3) {
             personalGame.push(personal);
         }
     }

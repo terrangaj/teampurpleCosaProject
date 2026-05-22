@@ -31,10 +31,6 @@ export default async function renderProfilePage(
     <div>
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech Logo" />
         ${params.title}</h1>
-
-        <div class="d-flex flex-row-reverse">
-          <button id="btnLogout" type="button" class="btn btn-danger">Logout</Button>
-        </div>
     </div>
 
     <div id='profile' class="d-flex justify-content-center align-items-center">
@@ -70,4 +66,6 @@ export default async function renderProfilePage(
     renderPersonalLeaderboard(document.querySelector('#CrapsList'), { scores: crapsScores});
 
     document.getElementById("btnLogout").addEventListener("click", logoutUser);
+
+    return element;
 }
