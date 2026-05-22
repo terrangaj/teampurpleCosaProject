@@ -7,9 +7,9 @@
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 erDiagram
     User {
-        int id PK
+        string id PK
         int isAdmin
-        int avatarId 
+        string profilePicture
         string gamerTag
         string email
         string password
@@ -17,11 +17,26 @@ erDiagram
 
     YahtzeeCountScore {
         int id PK
-        int userId FK
+        string userId FK
         int score
         Date dateAchieved
     }
 
-%%----------------------- MERMAID MARKUP ABOVE --------------------%%    
+    CrapsGlobalScores {
+        int statId PK
+        string userId FK
+        int score
+        date dateAchieved
+    }
+
+    YahtzeeCountGlobalScores {
+        int statId PK
+        string userId FK
+        int score
+        date dateAchieved
+    }
+
+    User ||--o{ CrapsGlobalScores: has
+    User ||--o{ YahtzeeCountGlobalScores: has
 ```
 

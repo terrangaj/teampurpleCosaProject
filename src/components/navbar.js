@@ -1,3 +1,5 @@
+import { logoutUser } from "../lib/user-service";
+
 /**
  * NavBar Component - a reuseable component that can be injected many times on the different "Pages"
  * Render function to inject content into an HTML element
@@ -11,10 +13,10 @@ export default function renderNavBar(
 
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-  element.setAttribute("class", "navbar navbar-expand-lg bg-primary");
-  element.setAttribute("data-bs-theme", "dark");
+    element.setAttribute("class", "navbar navbar-expand-lg bg-primary");
+    element.setAttribute("data-bs-theme", "dark");
   //set the content of the nav bar
-  element.innerHTML = `
+    element.innerHTML = `
     <div class="container-fluid">
         <a class="navbar-brand" href="/">
             <img src="/favicon.jpg" class="logo vanilla" alt="Saskpolytech logo" />
@@ -42,6 +44,7 @@ export default function renderNavBar(
                 <li class="nav-item d-flex align-items-center gap-2 px-2">
                     <span id="gamerTag" class="navbar-text">${currentUser.gamerTag}</span>
                     <a href="/profile"><img id="profileButton" src="/images/${currentUser.profilePicture}.png" alt="${currentUser.gamerTag}" style="width:64px;height:64px;object-fit:contain;border-radius:50%" /></a>
+                    <button id="btnLogout" type="button" class="btn btn-danger">Logout</Button>
                 </li>
                 ` : `
                 <li class="nav-item">
@@ -59,6 +62,15 @@ export default function renderNavBar(
     </div>
     `;
 
+    //Checks if the logout button exists and adds function if it does
+    var logout = document.getElementById("btnLogout");
+    if (logout !== null) {
+        document.getElementById("btnLogout").addEventListener("click", logoutUser);
+    }
+    
+
   //return the element in case it is need for further logic
   return element;
 }
+
+

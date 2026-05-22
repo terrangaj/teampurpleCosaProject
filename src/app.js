@@ -5,6 +5,7 @@ import renderYahtzeeCountPage from './yahtzee-count-page.js';
 import renderContactPage from './examples/counter-page.js';
 import renderMemoryPage from './examples/memory-page.js';
 import renderNavBar from './components/navbar.js';
+import renderProfilePage from './profile-page.js';
 import renderLoginPage from './login-page.js';
 import renderRegisterPage from './register-page.js';
 
@@ -33,6 +34,7 @@ router
   .on('/product/page/:pageNum', (url) => { console.log(url); renderProductPage(appElement,{title:'Product List',pageNum:url.data.pageNum})})
   .on('/counter', (url) => renderContactPage(appElement,{title:'Shared Counter'}))
   .on('/memory', (url) => renderMemoryPage(appElement,{title:'Memory Game'}))
+  .on('/profile', (url) => renderProfilePage(appElement, {title: 'User Profile'}))
   .on('/login', (url) => renderLoginPage(appElement, {title: 'Login'}))
   .on('/register', (url) => renderRegisterPage(appElement, {title: 'Register'}))
   .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))

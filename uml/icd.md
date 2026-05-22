@@ -52,15 +52,58 @@ classDiagram
     class ScoreService {
         +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
     }
+
+    class ProfilePage {
+        <<view>>
+        +renderProfilePage(element:HTMLElement,title:string):HTMLElement
+    }
+
+    class NavBar {
+        <<component>>
+        +renderNavBar(element:HTMLElement, paramsObject):HTMLElement
+    }
+
+    class PersonalLeaderboard {
+        <<component>>
+        +renderPersonalLbList(element, params):HTMLElement
+    }
+
+
+    class User {
+        <<model>>
+        id: string
+        email: string
+        password: string
+        gamerTag: string
+        profilePicture: String
+        isAdmin: int
+    }
+
+    class UserService {
+        <<service>>
+        +getUser(): JSON data
+        +logoutUser():
+        +getGlobal(game, params): JSON data
+        +getPersonal(game): Array[]
+    }
+
+    %% Relationships
+    NavBar <-- ProfilePage: layout
+    PersonalLeaderboard <-- ProfilePage: layout
+
+    ProfilePage --> UserService: fetches data
+    UserService --> User: uses
+
+    YahtzeeCountPage --> YahtzeeScoreChart : uses
+    YahtzeeCountPage --> ScoreService : uses
     
     LoginPage --> UserService : uses
     RegisterPage --> UserService : uses
     UserService --> dbAPI : calls
-    dbAPI ->> User : returns
+    dbAPI --> User : returns
+    
     YahtzeeCountPage --> YahtzeeScoreChart : uses
     YahtzeeCountPage --> ScoreService : uses
-
-    
 
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%    
 ```

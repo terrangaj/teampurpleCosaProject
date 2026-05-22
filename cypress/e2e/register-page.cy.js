@@ -106,8 +106,8 @@ describe('login page test', () => {
     it('shows password when clicking on icon', () => {
         cy.get('#password').type('Testing4321')
         cy.get('#confirmPassword').type('Testing4321')
-        cy.get('#toggle-password').click()
-        cy.get('#toggle-password2').click()
+        cy.get('#togglePassword').click()
+        cy.get('#toggleConfirmPassword').click()
 
         cy.get('#password').invoke('prop', 'type').should('include', 'text')
         cy.get('#confirmPassword').invoke('prop', 'type').should('include', 'text')
