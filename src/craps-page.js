@@ -12,12 +12,12 @@ export default async function renderCrapsPage(
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}</h1>
         <div></div>
     </div>
-    
+   
 
     <div class="position-relative invisible z-100" id="imgDiv">
       <img src="/images/craps-table.png" class="position-absolute z-100"  id="imgTable"/>
     </div>
-    
+   
     <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
       <h1 id="Winner" class="invisible position-absolute z-10 border border-2 border-dark bg-light p-3 text-success">YOU WIN!</h1>
 
@@ -30,7 +30,7 @@ export default async function renderCrapsPage(
         <p id="streak">Current Win Streak: 0</p>
       </div>
     </div>
-    
+   
 
     <div id="prevRolls" class="border border-2 border-dark bg-primary: grey fixed-bottom mb-5 ms-5 text-center" style="width:250px">
       <h2>Rolls:</h2>
@@ -88,7 +88,7 @@ export default async function renderCrapsPage(
     numdice:2,
     diceArray: [0,0]
   };
-  
+ 
 
   document
     .getElementById("diceGame")
@@ -138,7 +138,7 @@ export default async function renderCrapsPage(
   );
 
   element.insertAdjacentHTML(
-    'beforeend', 
+    'beforeend',
     `
       <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
@@ -164,9 +164,7 @@ export default async function renderCrapsPage(
   document.getElementById("buttons").classList.add("ms-2");
   document.getElementById("buttons").classList.add("mt-5");
 
-  document.getElementById("btnTable").onclick = () => {
-    document.getElementById("imgDiv").classList.remove("invisible");
-  };
+ 
 
   document.getElementById("imgDiv").onclick = () => {
     document.getElementById("imgDiv").classList.add("invisible");
@@ -186,9 +184,9 @@ export default async function renderCrapsPage(
       ) {
         gameActive = false;
         winStreak++;
-        evaluateStreak();
+        evaluateStreak;
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalWin();
+        modalWin;
 
       } else if (
         firstRoll === 2 ||
@@ -197,9 +195,9 @@ export default async function renderCrapsPage(
       ) {
         gameActive = false;
         winStreak = 0;
-        evaluateStreak();
+        evaluateStreak;
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalLose();
+        modalLose;
       } else {
         document.getElementById("score").innerHTML = `<p>Score: ${score}`;
       }
@@ -207,16 +205,16 @@ export default async function renderCrapsPage(
       if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === firstRoll) {
         gameActive = false;
         winStreak++;
-        evaluateStreak();
+        evaluateStreak;
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalWin();
+        modalWin;
       } else if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === 7) {
         gameActive = false;
         winStreak = 0;
-        evaluateStreak();
+        evaluateStreak;
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalLose();
-      } 
+        modalLose;
+      }
     }
     if (!gameActive) {
       document.getElementById("btnRoll").disabled = true;
@@ -273,7 +271,7 @@ export default async function renderCrapsPage(
     document.getElementById("loser").click();
   }
 
-  
+ 
   }
 
   //call to render the product-list component in the list-group ol element, pass the products to render in the params
@@ -281,6 +279,3 @@ export default async function renderCrapsPage(
   //return the element in case it is needed for further logic
   return element;
 }
-
-
-
