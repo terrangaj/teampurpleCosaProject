@@ -14,20 +14,26 @@ erDiagram
     }
 
     YahtzeeCountGlobalScores {
-      int statId PK
+      int id PK
       int userId FK
       int score
       date dateAchieved
     }
 
-    Users {
-      int id PK
-      String gamerTag
-      String avatar
+    User {
+        int id PK
+        int isAdmin
+        int avatarId 
+        string gamerTag
+        string email
+        string password
     }
-
+    
     %% Relationships
-    Users ||--o{ CrapsGlobalScores: "has"
-    Users ||--o{ YahtzeeCountGlobalScores: "has"
+    User ||--o{ CrapsGlobalScores: "has"
+    User ||--o{ YahtzeeCountGlobalScores: "has"
 
+
+%%----------------------- MERMAID MARKUP ABOVE --------------------%%    
 ```
+

@@ -6,7 +6,29 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 classDiagram
-%%  direction LR
+    direction LR
+
+    class UserService {
+        +login(email:string, password:string)
+        +register(user:User[])
+        +getCurrentUser() User
+        +logoutUser() void
+    }
+
+    class UserList {
+        +registerUser(User[]:user)
+        +checkUser(email:string, password:string)
+    }
+
+    class LoginPage {
+        +renderLoginPage(element:HTMLElement, title:String, pageNum:int)
+        :HTMLElement
+    }
+
+    class RegisterPage {
+         +renderRegisterPage(element:HTMLElement,title:string):HTMLElement
+         +validate(password:String, confirmPassword:string) boolean
+    }
 
     class leaderboard-page{
         +renderLeaderboard(element:HTMLElement,params:params[]):HTMLElement
@@ -42,5 +64,9 @@ classDiagram
 %% Relationships
 leaderboard-page --> leaderboard-list : implements 
 leaderboard-page --> scores-service: uses
+LoginPage --> UserService : uses
+RegisterPage --> UserService : uses
 YahtzeeCountPage --> YahtzeeScoreChart : uses
 YahtzeeCountPage --> ScoreService : uses
+%%----------------------- MERMAID MARKUP ABOVE --------------------%%
+```
