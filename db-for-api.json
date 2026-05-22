@@ -1,73 +1,73 @@
 {
   "products": [
     {
-      "id": 1,
+      "id": "1",
       "title": "👁❤U Shampoo",
       "size": "600ml",
       "price": 8.99
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "👁❤U Conditioner",
       "size": "600ml",
       "price": 9.99
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "👁❤U Conditioner",
       "size": "1.5L",
       "price": 15.99
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "👁❤U Shampoo",
       "size": "1.5L",
       "price": 14.99
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "👁❤U Shampoo",
       "size": "4L",
       "price": 23.9
     },
     {
-      "id": 6,
+      "id": "6",
       "title": "👁❤U Conditioner",
       "size": "4L",
       "price": 27.98
     },
     {
-      "id": 7,
+      "id": "7",
       "title": "👁❤U Body Wash",
       "size": "950ml",
       "price": 12.99
     },
     {
-      "id": 8,
+      "id": "8",
       "title": "👁❤U Body Wash",
       "size": "600ml",
       "price": 10.99
     },
     {
-      "id": 9,
+      "id": "9",
       "title": "👁❤U Body Wash",
       "size": "4L",
       "price": 35.99
     },
     {
-      "id": 10,
+      "id": "10",
       "title": "👁❤U Tooth Polish",
       "size": "350ml",
       "price": 6.99
     },
     {
-      "id": 11,
+      "id": "11",
       "title": "👁❤U Tooth Polish",
       "size": "150ml",
       "price": 3.99
     },
     {
-      "id": 12,
+      "id": "12",
       "title": "👁❤U Tooth Polish",
       "size": "500ml",
       "price": 9.99
@@ -75,130 +75,217 @@
   ],
   "orders": [
     {
-      "id": 1,
+      "id": "1",
       "purchaseDate": "2026-05-01",
       "customerId": 1,
       "product_orders": [
-        { "id": 1, "orderId": 1, "productId": 1, "quantity": 2 },
-        { "id": 2, "orderId": 1, "productId": 4, "quantity": 1 },
-        { "id": 3, "orderId": 1, "productId": 9, "quantity": 3 },
-        { "id": 4, "orderId": 1, "productId": 10, "quantity": 1 }
+        {
+          "id": 1,
+          "orderId": 1,
+          "productId": 1,
+          "quantity": 2
+        },
+        {
+          "id": 2,
+          "orderId": 1,
+          "productId": 4,
+          "quantity": 1
+        },
+        {
+          "id": 3,
+          "orderId": 1,
+          "productId": 9,
+          "quantity": 3
+        },
+        {
+          "id": 4,
+          "orderId": 1,
+          "productId": 10,
+          "quantity": 1
+        }
       ]
     },
     {
-      "id": 2,
+      "id": "2",
       "purchaseDate": "2026-05-02",
       "customerId": 1,
       "product_orders": [
-        { "id": 5, "orderId": 2, "productId": 3, "quantity": 2 },
-        { "id": 6, "orderId": 2, "productId": 7, "quantity": 4 },
-        { "id": 7, "orderId": 2, "productId": 12, "quantity": 4 }
+        {
+          "id": 5,
+          "orderId": 2,
+          "productId": 3,
+          "quantity": 2
+        },
+        {
+          "id": 6,
+          "orderId": 2,
+          "productId": 7,
+          "quantity": 4
+        },
+        {
+          "id": 7,
+          "orderId": 2,
+          "productId": 12,
+          "quantity": 4
+        }
       ]
     },
     {
-      "id": 3,
+      "id": "3",
       "purchaseDate": "2026-05-03",
       "customerId": 1,
       "product_orders": [
-        { "id": 8, "orderId": 3, "productId": 2, "quantity": 5 },
-        { "id": 9, "orderId": 3, "productId": 11, "quantity": 5 }
+        {
+          "id": 8,
+          "orderId": 3,
+          "productId": 2,
+          "quantity": 5
+        },
+        {
+          "id": 9,
+          "orderId": 3,
+          "productId": 11,
+          "quantity": 5
+        }
       ]
     }
   ],
   "CrapsGlobalScores": [
     {
       "statId": 1,
-      "user": 
-        {"id": "123", "gamerTag": "sigma_rizzler", "avatar": "img_file"},
+      "user": {
+        "id": "123",
+        "gamerTag": "sigma_rizzler",
+        "avatar": "img_file"
+      },
       "game": "Craps",
       "score": 200,
-      "dateAchieved": "2026-05-11"
+      "dateAchieved": "2026-05-11",
+      "id": "tF1WCbBG0xk"
     },
     {
       "statId": 2,
-      "user": 
-        {"id": "123", "gamerTag": "dice_demon", "avatar": "public/images/elephant 1.png"},
+      "user": {
+        "id": "123",
+        "gamerTag": "dice_demon",
+        "avatar": "public/images/elephant 1.png"
+      },
       "game": "Craps",
       "score": 450,
-      "dateAchieved": "2026-05-09"
+      "dateAchieved": "2026-05-09",
+      "id": "iImVPReE4xw"
     },
     {
       "statId": 3,
-      "user": 
-        {"id": "123", "gamerTag": "neon_shooter", "avatar": "public/images/elephant 1.png"},
-      
+      "user": {
+        "id": "123",
+        "gamerTag": "neon_shooter",
+        "avatar": "public/images/elephant 1.png"
+      },
       "game": "Craps",
       "score": 310,
-      "dateAchieved": "2026-05-07"
+      "dateAchieved": "2026-05-07",
+      "id": "4iXc7rqU9G0"
     },
     {
       "statId": 4,
-      "user": 
-        {"id": "9-3-oLCfiZM", "gamerTag": "snake_eyes_sam", "avatar": "public/images/elephant 1.png"},
+      "user": {
+        "id": "9-3-oLCfiZM",
+        "gamerTag": "snake_eyes_sam",
+        "avatar": "public/images/elephant 1.png"
+      },
       "game": "Craps",
       "score": 575,
-      "dateAchieved": "2026-05-03"
+      "dateAchieved": "2026-05-03",
+      "id": "p_d55PJl95g"
     },
     {
       "statId": 5,
-      "user": 
-        {"id": "9-3-oLCfiZM", "gamerTag": "double_down_dan", "avatar": "img_file"},
+      "user": {
+        "id": "9-3-oLCfiZM",
+        "gamerTag": "double_down_dan",
+        "avatar": "img_file"
+      },
       "game": "Craps",
       "score": 130,
-      "dateAchieved": "2026-04-30"
+      "dateAchieved": "2026-04-30",
+      "id": "vfUmSP3Rwa4"
     },
     {
       "statId": 6,
-      "user": 
-        {"id": "afr", "gamerTag": "double_down_dan", "avatar": "img_file"},
+      "user": {
+        "id": "afr",
+        "gamerTag": "double_down_dan",
+        "avatar": "img_file"
+      },
       "game": "Craps",
       "score": 230,
-      "dateAchieved": "2026-04-30"
+      "dateAchieved": "2026-04-30",
+      "id": "le8xOIV5pTY"
     }
   ],
-"YahtzeeCountGlobalScores": [
-  {
-    "statId": 1,
-    "user": 
-      {"id": "1", "gamerTag": "dice_wizard", "avatar": "public/images/elephant 1.png"},
-    "game": "YahtzeeCount",
-    "score": 245,
-    "dateAchieved": "2026-05-11"
-  },
-  {
-    "statId": 2,
-    "user": 
-      {"id": "asdf", "gamerTag": "full_house_fred", "avatar": "img_file"},
-    "game": "YahtzeeCount",
-    "score": 480,
-    "dateAchieved": "2026-05-09"
-  },
-  {
-    "statId": 3,
-    "user": 
-      {"id": "123", "gamerTag": "small_straight_sal", "avatar": "public/images/elephant 1.png"},
-    "game": "YahtzeeCount",
-    "score": 330,
-    "dateAchieved": "2026-05-07"
-  },
-  {
-    "statId": 4,
-    "user": 
-      {"id": "9-3-oLCfiZM", "gamerTag": "four_kind_king", "avatar": "img_file"},
+  "YahtzeeCountGlobalScores": [
+    {
+      "statId": 1,
+      "user": {
+        "id": "1",
+        "gamerTag": "dice_wizard",
+        "avatar": "public/images/elephant 1.png"
+      },
       "game": "YahtzeeCount",
-    "score": 560,
-    "dateAchieved": "2026-05-03"
-  },
-  {
-    "statId": 5,
-    "user": 
-      {"id": "9-3-oLCfiZM", "gamerTag": "two_pair_tommy", "avatar": "public/images/elephant 1.png"},
-    
-    "game": "YahtzeeCount",
-    "score": 155,
-    "dateAchieved": "2026-04-30"
-  }
-],
+      "score": 245,
+      "dateAchieved": "2026-05-11",
+      "id": "kUKdbTfEYeM"
+    },
+    {
+      "statId": 2,
+      "user": {
+        "id": "asdf",
+        "gamerTag": "full_house_fred",
+        "avatar": "img_file"
+      },
+      "game": "YahtzeeCount",
+      "score": 480,
+      "dateAchieved": "2026-05-09",
+      "id": "YYd6TjjeylI"
+    },
+    {
+      "statId": 3,
+      "user": {
+        "id": "123",
+        "gamerTag": "small_straight_sal",
+        "avatar": "public/images/elephant 1.png"
+      },
+      "game": "YahtzeeCount",
+      "score": 330,
+      "dateAchieved": "2026-05-07",
+      "id": "SVT52bYs1sw"
+    },
+    {
+      "statId": 4,
+      "user": {
+        "id": "9-3-oLCfiZM",
+        "gamerTag": "four_kind_king",
+        "avatar": "img_file"
+      },
+      "game": "YahtzeeCount",
+      "score": 560,
+      "dateAchieved": "2026-05-03",
+      "id": "rUUwc5FTwFw"
+    },
+    {
+      "statId": 5,
+      "user": {
+        "id": "9-3-oLCfiZM",
+        "gamerTag": "two_pair_tommy",
+        "avatar": "public/images/elephant 1.png"
+      },
+      "game": "YahtzeeCount",
+      "score": 155,
+      "dateAchieved": "2026-04-30",
+      "id": "5m3-TzodfvI"
+    }
+  ],
   "users": [
     {
       "id": "123",
@@ -215,6 +302,14 @@
       "profilePicture": "monkey",
       "isAdmin": 0,
       "id": "9-3-oLCfiZM"
+    },
+    {
+      "email": "newaccount2@test.ca",
+      "password": "Testing4321",
+      "gamerTag": "New Account",
+      "profilePicture": "elephant",
+      "isAdmin": 0,
+      "id": "B5IXEtocgRM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

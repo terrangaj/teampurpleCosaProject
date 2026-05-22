@@ -79,7 +79,7 @@ describe('login page test', () => {
 
     it('shows password when clicking on icon', () => {
         cy.get('#password').type('Testing4321')
-        cy.get('#toggle-password').click()
+        cy.get('#togglePassword').click()
 
         cy.get('#password').invoke('prop', 'type').should('include', 'text')
     })
