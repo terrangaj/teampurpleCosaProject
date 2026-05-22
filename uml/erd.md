@@ -23,7 +23,25 @@ erDiagram
         int total
     }
 
+
+
+    User {
+        int id PK
+        int isAdmin
+        int avatarId
+        string gamerTag
+        string email
+        string password
+    }
+
+    YahtzeeCountScore {
+        int id PK
+        int userId FK
+        int score
+        Date dateAchieved
+    }
     %%Relationships
     rounds ||--o{rolls : "has"
 
+%%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```

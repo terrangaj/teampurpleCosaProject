@@ -6,7 +6,8 @@
  */
 export default function renderCounter(
   element = document.createElement('button'), /*default - new button element*/
-  params = { count: 0, incr: function () { this.count++; } } /* default - object with: count property , incr() function */
+  params = { count: 0, incr: function () { this.count++; } } 
+    /* default - object with: count property , incr() function */
 ) {
   //display the count within the button
   element.innerHTML = `count is ${params.count}`;
