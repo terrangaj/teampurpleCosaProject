@@ -7,14 +7,14 @@
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 erDiagram
 
-    rounds {
+    Rounds {
         int id PK
         int roundNumber
         int point
         string outcome
     }
 
-    rolls {
+    Rolls {
         int id PK
         int roundID FK
         int rollNumber
