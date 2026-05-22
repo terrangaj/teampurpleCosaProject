@@ -3,7 +3,7 @@
     {
       "id": 1,
       "user": 
-        {"id": 1, "gamerTag": "sigma_rizzler", "profilePicture": "bison"},
+        {"id": "5m3-TzodfvI", "gamerTag": "sigma_rizzler", "profilePicture": "bison"},
       "score": 200,
       "dateAchieved": "2026-05-11"
     },
@@ -17,21 +17,21 @@
     {
       "id": 3,
       "user": 
-        {"id": 9, "gamerTag": "neon_shooter", "profilePicture": "squirrel"},
+        {"id": "rUUwc5FTwFw", "gamerTag": "neon_shooter", "profilePicture": "squirrel"},
       "score": 310,
       "dateAchieved": "2026-05-07"
     },
     {
       "id": 4,
       "user": 
-        {"id": 13, "gamerTag": "snake_eyes_sam", "profilePicture": "elephant"},
+        {"id": "SVT52bYs1sw", "gamerTag": "snake_eyes_sam", "profilePicture": "elephant"},
       "score": 575,
       "dateAchieved": "2026-05-03"
     },
     {
       "id": 5,
       "user": 
-        {"id": 17, "gamerTag": "double_down_dan", "profilePicture": "tiger"},
+        {"id": "YYd6TjjeylI", "gamerTag": "double_down_dan", "profilePicture": "tiger"},
       "score": 130,
       "dateAchieved": "2026-04-30"
     }
@@ -40,37 +40,64 @@
   {
     "id": 1,
     "user": 
-      {"id": 1, "gamerTag": "dice_wizard", "profilePicture": "elephant"},
+      {"id": "YYd6TjjeylI", "gamerTag": "dice_wizard", "profilePicture": "elephant"},
     "score": 24,
     "dateAchieved": "2026-05-11"
   },
   {
     "id": 2,
     "user": 
-      {"id": 5, "gamerTag": "full_house_fred", "profilePicture": "tiger"},
+      {"id": "SVT52bYs1sw", "gamerTag": "full_house_fred", "profilePicture": "tiger"},
     "score": 48,
     "dateAchieved": "2026-05-09"
   },
   {
     "id": 3,
     "user": 
-      {"id": 9, "gamerTag": "small_straight_sal", "profilePicture": "squirrel"},
+      {"id": "rUUwc5FTwFw", "gamerTag": "small_straight_sal", "profilePicture": "squirrel"},
     "score": 33,
     "dateAchieved": "2026-05-07"
   },
   {
     "id": 4,
     "user": 
-      {"id": 13, "gamerTag": "four_kind_king", "profilePicture": "tiger"},
+      {"id": "5m3-TzodfvI", "gamerTag": "four_kind_king", "profilePicture": "tiger"},
     "score": 56,
     "dateAchieved": "2026-05-03"
   },
   {
     "id": 5,
     "user": 
-      {"id": 17, "gamerTag": "two_pair_tommy", "profilePicture": "tiger"},
+      {"id": "kUKdbTfEYeM", "gamerTag": "two_pair_tommy", "profilePicture": "tiger"},
     "score": 15,
     "dateAchieved": "2026-04-30"
   }
-]
+],
+  "users": [
+    {
+      "id": "123",
+      "email": "testaccount@test.ca",
+      "password": "Testing1234",
+      "gamerTag": "JohnDoe",
+      "profilePicture": "deer",
+      "isAdmin": 1
+    },
+    {
+      "email": "accnt@accnt.ca",
+      "password": "Testing1234",
+      "gamerTag": "accnt",
+      "profilePicture": "monkey",
+      "isAdmin": 0,
+      "id": "9-3-oLCfiZM"
+    },
+    {
+      "email": "newaccount2@test.ca",
+      "password": "Testing4321",
+      "gamerTag": "New Account",
+      "profilePicture": "elephant",
+      "isAdmin": 0,
+      "id": "B5IXEtocgRM"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

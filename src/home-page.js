@@ -27,7 +27,6 @@ export default function renderHomePage(
         </div>
     </div>
     `;
-
   //return the element in case it is needed for further logic
   return element;
 };

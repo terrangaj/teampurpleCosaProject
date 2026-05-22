@@ -6,6 +6,7 @@ import renderContactPage from './examples/counter-page.js';
 import renderMemoryPage from './examples/memory-page.js';
 import renderNavBar from './components/navbar.js';
 import renderLeaderboardPage from './leaderboard-page.js';
+import renderProfilePage from './profile-page.js';
 import renderLoginPage from './login-page.js';
 import renderRegisterPage from './register-page.js';
 
@@ -35,6 +36,7 @@ router
   .on('/counter', (url) => renderContactPage(appElement,{title:'Shared Counter'}))
   .on('/memory', (url) => renderMemoryPage(appElement,{title:'Memory Game'}))
   .on('/leaderboard', (url) => renderLeaderboardPage(appElement, {title:'Global Leaderboard'}))
+  .on('/profile', (url) => renderProfilePage(appElement, {title: 'User Profile'}))
   .on('/login', (url) => renderLoginPage(appElement, {title: 'Login'}))
   .on('/register', (url) => renderRegisterPage(appElement, {title: 'Register'}))
   .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))

@@ -8,7 +8,7 @@
 erDiagram
     CrapsGlobalScores {
       int statId PK
-      int userId FK
+      string userId FK
       int score
       date dateAchieved
     }
@@ -32,8 +32,5 @@ erDiagram
     %% Relationships
     User ||--o{ CrapsGlobalScores: "has"
     User ||--o{ YahtzeeCountGlobalScores: "has"
-
-
-%%----------------------- MERMAID MARKUP ABOVE --------------------%%    
 ```
 

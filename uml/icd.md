@@ -9,15 +9,28 @@ classDiagram
     direction LR
 
     class UserService {
+        <<service>>
         +login(email:string, password:string)
         +register(user:User[])
-        +getCurrentUser() User
         +logoutUser() void
+        +getUser(): JSON data
+        +getGlobal(game, params): JSON data
+        +getPersonal(game): Array[]
     }
 
     class UserList {
         +registerUser(User[]:user)
         +checkUser(email:string, password:string)
+    }
+
+    class User {
+        <<model>>
+        id: string
+        email: string
+        password: string
+        gamerTag: string
+        profilePicture: String
+        isAdmin: int
     }
 
     class LoginPage {
@@ -30,16 +43,16 @@ classDiagram
          +validate(password:String, confirmPassword:string) boolean
     }
 
-    class leaderboard-page{
+    class LeaderboardPage{
         +renderLeaderboard(element:HTMLElement,params:params[]):HTMLElement
         
     }
 
-    class leaderboard-list{
+    class LeaderboardList{
         +renderLeaderboardList(element:HTMLElement,params:params[]):HTMLElement
     }
 
-    class scores-service{
+    class ScoresService{
         +getGlobalThree(game:String,params:params[]):score[]
     }
 
@@ -61,6 +74,21 @@ classDiagram
         +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
     }
 
+    class ProfilePage {
+        <<view>>
+        +renderProfilePage(element:HTMLElement,title:string):HTMLElement
+    }
+
+    class NavBar {
+        <<component>>
+        +renderNavBar(element:HTMLElement, paramsObject):HTMLElement
+    }
+
+    class PersonalLeaderboard {
+        <<component>>
+        +renderPersonalLbList(element, params):HTMLElement
+    }
+
 %% Relationships
 leaderboard-page --> leaderboard-list : implements 
 leaderboard-page --> scores-service: uses
@@ -68,5 +96,9 @@ LoginPage --> UserService : uses
 RegisterPage --> UserService : uses
 YahtzeeCountPage --> YahtzeeScoreChart : uses
 YahtzeeCountPage --> ScoreService : uses
+NavBar <-- ProfilePage: layout
+PersonalLeaderboard <-- ProfilePage: layout
+ProfilePage --> UserService: fetches data
+UserService --> User: uses
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```

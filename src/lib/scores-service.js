@@ -38,3 +38,17 @@ export async function getGlobalThree(game, params={}){
     // when using pagingQuery the products are in the "data" attribute, otherwise dataFromAPI is the product array
     return dataFromAPI.data || dataFromAPI
 }
+
+/**
+ * This function will receive a score object and make the necessary changes to
+ * make it specific to a Yahtzee Count score. This then uploads the score
+ * to the database.
+ * @param {*} scoreObject
+ * @returns
+ */
+export function uploadYahtzeeCountScore(scoreObject) {
+  scoreObject.game = "Yahtzee Count";
+  // For now, the scoreObject just gets printed.
+  console.log(scoreObject);
+  return "Your score has been submitted";
+}
