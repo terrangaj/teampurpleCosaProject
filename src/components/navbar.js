@@ -13,10 +13,10 @@ export default function renderNavBar(
 
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-  element.setAttribute("class", "navbar navbar-expand-lg bg-primary");
-  element.setAttribute("data-bs-theme", "dark");
+    element.setAttribute("class", "navbar navbar-expand-lg bg-primary");
+    element.setAttribute("data-bs-theme", "dark");
   //set the content of the nav bar
-  element.innerHTML = `
+    element.innerHTML = `
     <div class="container-fluid">
         <a class="navbar-brand" href="/">
             <img src="/favicon.jpg" class="logo vanilla" alt="Saskpolytech logo" />
@@ -61,7 +61,11 @@ export default function renderNavBar(
         </div>
     </div>
     `;
-
+    
+    var logout = document.getElementById("btnLogout");
+    if (logout !== null) {
+        document.getElementById("btnLogout").addEventListener("click", logoutUser);
+    }
     
 
   //return the element in case it is need for further logic

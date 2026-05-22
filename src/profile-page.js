@@ -10,7 +10,6 @@ import renderPersonalLeaderboard from "./components/personal-leaderboard"
 
 import { getUser } from "./lib/user-service";
 import { getPersonal } from "./lib/user-service";
-import { logoutUser } from "./lib/user-service";
 
 
 /**
@@ -65,8 +64,6 @@ export default async function renderProfilePage(
 
     renderPersonalLeaderboard(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
     renderPersonalLeaderboard(document.querySelector('#CrapsList'), { scores: crapsScores});
-
-    document.getElementById("btnLogout").addEventListener("click", logoutUser);
 
     return element;
 }
