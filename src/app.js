@@ -12,9 +12,15 @@ const appElement = document.querySelector('#app');
 const navElement = document.querySelector('.navbar');
 
 renderNavBar(navElement);
+
+// !FOOTER ADDITION
+import renderFooter from './components/footer.js'
+const footerElement = document.querySelector('.footer');
+renderFooter(footerElement);
+
+
 // Creat an instance of the Navigo library used to route to different "Pages"
 const router = new Navigo("/", { linksSelector: "a" });
-
 
 
 router.notFound(() => { // this is like the default case statement in a switch statement

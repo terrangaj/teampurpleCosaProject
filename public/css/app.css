@@ -72,3 +72,22 @@
 .border-primary {
   border-color: #6f42c1 !important;
 }
+
+/* ADDED TO CSS */
+
+.bg-nav {
+  background-image: url("../images/nav-bar.png");
+  background-position: 0%;
+}
+
+.bg-footer {
+  background-image: url("../images/footer-bar.png");
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.link {
+  background-color: white;
+}
+
+
