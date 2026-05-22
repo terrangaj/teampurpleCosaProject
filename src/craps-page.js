@@ -2,6 +2,7 @@
 
 import createDiceRender from "./components/dice-roller.js";
 import renderDiceBox from "./components/dice-roller.js";
+import uploadCrapsScore from "./lib/score-service.js";
 
 export default async function renderCrapsPage(
   element = document.createElement("div") /*default - new div element*/,
