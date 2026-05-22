@@ -13,8 +13,9 @@ export default function renderNavBar(
 
     const currentUser = JSON.parse(localStorage.getItem("currentUser"));
 
-    element.setAttribute("class", "navbar navbar-expand-lg bg-primary");
-    element.setAttribute("data-bs-theme", "dark");
+// !EDITED: added bg-nav class to navbar (for img)
+  element.setAttribute("class", "navbar navbar-expand-lg bg-primary bg-nav");
+  element.setAttribute("data-bs-theme", "dark");
   //set the content of the nav bar
     element.innerHTML = `
     <div class="container-fluid">
