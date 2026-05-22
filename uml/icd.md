@@ -9,6 +9,8 @@ classDiagram
 
     class CrapsPage{
         +renderCrapsPage(element: HTMLElement, params: Object) HTMLElement
+        +evalStreak()
+        +scoreCheck()
     }
 
     class NavBar {
@@ -17,13 +19,6 @@ classDiagram
 
     class DiceRoller{
         +createDiceRender(element: HTMLElement, params: Object, diceArray: int[]) HTMLElement
-    }
-
-    class CrapsScorer {
-        +evaluateRoll(diceArray: int[], point: int) Object
-        +isNaturalWin(total: int) bool
-        +isCrapsLoss(total: int) bool
-        +isPointWin(total: int: point: int) bool
     }
 
     class UserService {
@@ -74,7 +69,6 @@ classDiagram
     %% Relationships
     NavBar <-- CrapsPage : layout
     CrapsPage --> DiceRoller : uses
-    CrapsPage --> CrapsScorer : evaluates roll
     LoginPage --> UserService : uses
     RegisterPage --> UserService : uses
     UserService --> dbAPI : calls

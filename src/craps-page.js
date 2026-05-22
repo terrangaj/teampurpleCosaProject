@@ -25,19 +25,64 @@ export default async function renderCrapsPage(
       <button id="btnReset" class="invisible position-absolute">Reset</button>
       <div id="diceGame" class="border border-2 border-dark bg-light" style="width:550px">
       </div>
+      <div id="stats" class="float-end border border-2 border-dark bg-light ms-5 text-center " style="width:250px">
+        <h2 class="fw-bold">Stats:</h2>
+        <p id="streak">Current Win Streak: 0</p>
+      </div>
     </div>
+    
 
     <div id="prevRolls" class="border border-2 border-dark bg-primary: grey fixed-bottom mb-5 ms-5 text-center" style="width:250px">
       <h2>Rolls:</h2>
     </div>
 
-    
+    <div class="invisible">
+      <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="winner"></button>
+      <button type="button" data-bs-toggle="modal" data-bs-target="#modalLose" id="loser"></button>
+    </div>
 
-    
+
+    <div class="modal fade" id="modalLose" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <h1>WINNER!</h1>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="modalWin" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <h1>Craps! You lose!</h1>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
   `;
 
   let score = 0;
   let gameActive = true;
+  let winStreak = 0;
+  let allTimeStreak = 0;
+
+  document.getElementById("stats").insertAdjacentHTML("beforeend", `<p id="allTime">All Time Win Streak: ${allTimeStreak}</p>`);
 
   const sharedParams = {
     numdice:2,
@@ -87,8 +132,33 @@ export default async function renderCrapsPage(
   document.getElementById("buttons").insertAdjacentHTML(
     "beforeend",
     `
-  <button id="btnTable" data-toggle="modal" data-target="#exampleModalCenter">Rolls Table</button>`
+  <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  Rolls Table
+</button>`
   );
+
+  element.insertAdjacentHTML(
+    'beforeend', 
+    `
+      <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <img src="/images/craps-table.png" class="img-fluid"  id="imgTable"/>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>`
+  );
+
+
 
   document.getElementById("diceGame").classList.add("text-center");
   document.getElementById("buttons").classList.add("ms-2");
@@ -102,7 +172,7 @@ export default async function renderCrapsPage(
     document.getElementById("imgDiv").classList.add("invisible");
   };
 
-  
+  const streak = document.getElementById("streak");
 
   let firstRoll;
   function scoreCheck() {
@@ -115,7 +185,10 @@ export default async function renderCrapsPage(
         firstRoll === 11
       ) {
         gameActive = false;
-        document.getElementById("Winner").classList.remove("invisible");
+        winStreak++;
+        evaluateStreak();
+        streak.innerHTML = `Current Win Streak: ${winStreak}`;
+        modalWin();
 
       } else if (
         firstRoll === 2 ||
@@ -123,18 +196,26 @@ export default async function renderCrapsPage(
         firstRoll=== 12
       ) {
         gameActive = false;
-        document.getElementById("Craps").classList.remove("invisible");
+        winStreak = 0;
+        evaluateStreak();
+        streak.innerHTML = `Current Win Streak: ${winStreak}`;
+        modalLose();
       } else {
-        
         document.getElementById("score").innerHTML = `<p>Score: ${score}`;
       }
     } else {
       if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === firstRoll) {
         gameActive = false;
-        document.getElementById("Winner").classList.remove("invisible");
+        winStreak++;
+        evaluateStreak();
+        streak.innerHTML = `Current Win Streak: ${winStreak}`;
+        modalWin();
       } else if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === 7) {
         gameActive = false;
-        document.getElementById("Craps").classList.remove("invisible");
+        winStreak = 0;
+        evaluateStreak();
+        streak.innerHTML = `Current Win Streak: ${winStreak}`;
+        modalLose();
       } 
     }
     if (!gameActive) {
@@ -176,8 +257,30 @@ export default async function renderCrapsPage(
     document.getElementById("Craps").classList.add("invisible");
   });
 
+  function evaluateStreak(){
+    if (winStreak >= allTimeStreak){
+    allTimeStreak = winStreak;
+
+    document.getElementById("allTime").innerHTML = `All Time Win Streak: ${allTimeStreak}`;
+  }
+
+
+  function modalWin(){
+    document.getElementById("winner").click();
+  }
+
+  function modalLose(){
+    document.getElementById("loser").click();
+  }
+
+  
+  }
+
   //call to render the product-list component in the list-group ol element, pass the products to render in the params
 
   //return the element in case it is needed for further logic
   return element;
 }
+
+
+

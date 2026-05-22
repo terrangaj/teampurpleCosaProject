@@ -13,7 +13,6 @@ title: User plays basic craps
     actor u as Player
     participant p as CrapsPage<br><<component>>
     participant d as DiceRoller<br><<component>>
-    participant sc as CrapsScorer<br><<service>>
 
     u->>p: navigates to page
     activate p
@@ -38,10 +37,10 @@ title: User plays basic craps
     d-->>p: diceArray updated
     deactivate d
 
-    p->>sc: evaluateRoll(diceArray, point)
-    activate sc
-    sc-->>p: result: "Win" | "Loss" | "Point set to N"
-    deactivate sc
+    p->>p: scoreCheck()
+    activate p
+    p-->>p: result: "Win" | "Loss" | "Point set to N"
+    deactivate p
 
     p-->>u: Displays roll result
     deactivate p
