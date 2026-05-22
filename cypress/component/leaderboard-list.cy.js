@@ -1,7 +1,7 @@
 import renderLeaderboardList from "../../src/components/leaderboard-list";
 import testLeaderboard from "../fixtures/test-leaderboard.json";
-describe('productList component tests ', () => {
-    it('displays the products accurately when loaded', () => {
+describe('leaderboardList component tests ', () => {
+    it('displays the leaderboard accurately when loaded', () => {
           let badgeColour = ["warning", "secondary", "danger"];
         //render the component by itself in the /support/component-index.html using the fixtures test-products.json
         cy.mount(renderLeaderboardList, {params: {scores: testLeaderboard}});
