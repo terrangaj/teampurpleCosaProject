@@ -72,3 +72,8 @@
 .border-primary {
   border-color: #6f42c1 !important;
 }
+
+.profile-picture {
+    width: 100px;
+    height: 100px;
+}

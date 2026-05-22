@@ -25,9 +25,9 @@ export default function renderLeaderboardList(
         ${str}
         <li class="list-group-item d-flex  align-items-center">
             <span class="p-3 m-2 badge bg-${badgeColour[i]} rounded pill">  </span>
-            <img src="images/${p.user.avatar}.png" class="p-2 icon-img" />
-            <div class="p-2 flex-grow-1 " id="gamerTag">${p.user.gamerTag}</div>
-            <span class="p-2 badge bg-primary rounded pill" id="score">${p.score}</span>
+            <img src="images/${p.user.profilePicture}.png" class="p-2 icon-img profile-picture" />
+            <div class="p-2 flex-grow-1 fw-bold fs-4" id="gamerTag">${p.user.gamerTag}</div>
+            <span class="p-2 badge bg-primary rounded pill fs-3" id="score">${p.score}</span>
         </li>
         `,
       "",
