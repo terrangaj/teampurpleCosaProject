@@ -21,9 +21,9 @@ erDiagram
     }
 
     User {
-        int id PK
+        String id PK
         int isAdmin
-        int avatarId 
+        String avatar 
         string gamerTag
         string email
         string password
