@@ -6,20 +6,26 @@ Date: 2026-05-15
 Purpose: End to end test profile page 
 */
 describe("contact page test", () => {
-  const testUser = JSON.parse(localStorage.getItem("currentUser"));
-
   beforeEach(() => {
     //Make sure cypress can reach the page
-    cy.visit(`http://localhost:5173/profile`);
+    cy.visit(`http://localhost:5173/login`);
+    cy.get("#email").type("testaccount@test.ca");
+    cy.get("#password").type("Testing1234");
+    cy.get("#submit").click();
+    cy.get("#profileButton").click();
+
+    //cy.visit(`http://localhost:5173/profile`);
   });
 
   it("displays username", () => {
-    //Checks if username is john doe
+    //Checks if username is johnDoe
+    const testUser = JSON.parse(localStorage.getItem("currentUser"));
     cy.get("h2").should("have.text", testUser.gamerTag);
   });
 
   //Checks admin, email, craps and yahtzee titless
   it("displays admin , email and scores", () => {
+    const testUser = JSON.parse(localStorage.getItem("currentUser"));
     cy.get("h4").as("h4s").should("have.length", 4);
     cy.get("@h4s")
       .first()
@@ -28,8 +34,8 @@ describe("contact page test", () => {
         parseInt(testUser.isAdmin) === 1 ? "Administrator Account" : "",
       );
     cy.get("@h4s").eq(1).should("have.text", testUser.email);
-    cy.get("@h4s").eq(2).should("have.text", "Yahtzee Count Scores");
-    cy.get("@h4s").last().should("have.text", "Craps Scores");
+    cy.get("@h4s").eq(2).should("have.text", "Yahtzee Count");
+    cy.get("@h4s").last().should("have.text", "Craps");
   });
 
   //Makes sure theres profile image
