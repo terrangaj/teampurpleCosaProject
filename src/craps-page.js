@@ -97,13 +97,13 @@ export default async function renderCrapsPage(
     if (count === 1) {
       gameActive = true;
       firstRoll = sharedParams.diceArray[0] + sharedParams.diceArray[1];
+      score += firstRoll;
       if (
         firstRoll === 7 ||
         firstRoll === 11
       ) {
         gameActive = false;
         document.getElementById("Winner").classList.remove("invisible");
-        score = 0;
       } else if (
         firstRoll === 2 ||
         firstRoll === 3 ||
@@ -112,7 +112,7 @@ export default async function renderCrapsPage(
         gameActive = false;
         document.getElementById("Craps").classList.remove("invisible");
       } else {
-        score += sharedParams.diceArray[0] + sharedParams.diceArray[1];
+        
         document.getElementById("score").innerHTML = `<p>Score: ${score}`;
       }
     } else {
@@ -153,8 +153,8 @@ export default async function renderCrapsPage(
   document.getElementById("btnReset").addEventListener("click", () => {
     gameActive = true;
     score = 0;
-    firstRoll = 0;
-    count =0;
+    firstRoll = null;
+    count = 1;
     document.getElementById("score").innerHTML = `<p>Score: ${score}`;
     document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>`;
     document.getElementById("btnRoll").disabled = false;
