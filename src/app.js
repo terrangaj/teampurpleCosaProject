@@ -6,6 +6,8 @@ import renderContactPage from "./examples/counter-page.js";
 import renderMemoryPage from "./examples/memory-page.js";
 import renderNavBar from "./components/navbar.js";
 import renderCrapsPage from "./craps-page.js";
+import renderLoginPage from './login-page.js';
+import renderRegisterPage from './register-page.js';
 
 const appElement = document.querySelector("#app");
 const navElement = document.querySelector(".navbar");
@@ -48,6 +50,8 @@ router
     renderMemoryPage(appElement, { title: "Memory Game" }),
   )
   .on("/craps", (url) => renderCrapsPage(appElement, { title: "Craps" }))
+  .on('/login', (url) => renderLoginPage(appElement, {title: 'Login'}))
+  .on('/register', (url) => renderRegisterPage(appElement, {title: 'Register'}))
   .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))
   .on(() => renderHomePage(appElement, { title: "Dice Games" }))
   .resolve(); // execute the JS module to render the page

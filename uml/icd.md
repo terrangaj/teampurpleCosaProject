@@ -1,4 +1,4 @@
-# UML Class Diagram for Team Purple
+# UML Class Diagram for Examples
 
 ```mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
@@ -6,7 +6,34 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 classDiagram
-%%  direction LR
+    direction LR
+
+    class UserService {
+        +login(email:string, password:string)
+        +register(user:User[])
+        +getCurrentUser() User
+        +logoutUser() void
+    }
+
+    class dbAPI {
+        +GET /users?email,password User[]
+        +GET /users?email User[]
+        +POST /users(user:User) User
+    }
+    class UserList {
+        +registerUser(User[]:user)
+        +checkUser(email:string, password:string)
+    }
+
+    class LoginPage {
+        +renderLoginPage(element:HTMLElement, title:String, pageNum:int)
+        :HTMLElement
+    }
+
+    class RegisterPage {
+         +renderRegisterPage(element:HTMLElement,title:string):HTMLElement
+         +validate(password:String, confirmPassword:string) boolean
+    }
 
     class YahtzeeCountPage {
         +renderYahtzeeCountPage(element:HTMLElement, title:String):HTMLElement
@@ -36,10 +63,17 @@ classDiagram
         +renderNavBar(element: HTMLElement, params: Object) HTMLElement
     }
 
-%%Relationships
+ %%Relationships
     NavBar <-- CrapsPage : layout
     CrapsPage --> ScoreService : reads and writes score
     CrapsPage --> ScoreDisplay : renders score
+    LoginPage --> UserService : uses
+    RegisterPage --> UserService : uses
+    UserService --> dbAPI : calls
+    dbAPI --> User : returns
     YahtzeeCountPage --> YahtzeeScoreChart : uses
     YahtzeeCountPage --> ScoreService : uses
+    
+
+%%----------------------- MERMAID MARKUP ABOVE --------------------%%    
 ```
