@@ -14,19 +14,24 @@ export default async function renderCrapsPage(
     </div>
     
 
-    <div class="position-relative invisible" id="imgDiv">
-      <img src="/images/craps-table.png" class="position-absolute z-10 id="imgTable"/>
+    <div class="position-relative invisible z-100" id="imgDiv">
+      <img src="/images/craps-table.png" class="position-absolute z-100"  id="imgTable"/>
     </div>
-    <div class="position-relative" id="game">
+    
+    <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
       <h1 id="Winner" class="invisible position-absolute z-10 border border-2 border-dark bg-light p-3 text-success">YOU WIN!</h1>
+
       <h1 id="Craps" class="invisible z-10 position-absolute border border-2 border-dark bg-light p-3 text-danger">Craps<br>You lose!</h1>
       <button id="btnReset" class="invisible position-absolute">Reset</button>
-
+      <div id="diceGame" class="border border-2 border-dark bg-light" style="width:550px">
+      </div>
     </div>
 
-    <div id="prevRolls" class="border border-2 border-dark bg-primary: grey fixed-bottom" style="width:350px">
+    <div id="prevRolls" class="border border-2 border-dark bg-primary: grey fixed-bottom mb-5 ms-5 text-center" style="width:250px">
       <h2>Rolls:</h2>
     </div>
+
+    
 
     
   `;
@@ -38,11 +43,12 @@ export default async function renderCrapsPage(
     numdice:2,
     diceArray: [0,0]
   };
+  
 
   document
-    .getElementById("game")
-    .insertAdjacentHTML("beforeend", `<p id=score>Score: 0</p>`);
-  createDiceRender(element, sharedParams);
+    .getElementById("diceGame")
+    .insertAdjacentHTML("afterbegin", `<p id=score>Score: 0</p>`);
+  createDiceRender(document.getElementById("diceGame"), sharedParams);
 
   let count = 0;
   const imgElement2 = document.getElementById("dice2");
@@ -60,7 +66,7 @@ export default async function renderCrapsPage(
             .getElementById("prevRolls")
             .insertAdjacentHTML(
               "beforeend",
-              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:140px"/>`,
+              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="mb-3"/>`,
             );
         }
       } else {
@@ -70,7 +76,7 @@ export default async function renderCrapsPage(
             .getElementById("prevRolls")
             .insertAdjacentHTML(
               "beforeend",
-              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:140px"/>`,
+              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px"/>`,
             );
         }
       }
@@ -78,11 +84,15 @@ export default async function renderCrapsPage(
     count++;
   });
 
-  element.insertAdjacentHTML(
+  document.getElementById("buttons").insertAdjacentHTML(
     "beforeend",
     `
-  <button id="btnTable">Rolls Table</button>`,
+  <button id="btnTable" data-toggle="modal" data-target="#exampleModalCenter">Rolls Table</button>`
   );
+
+  document.getElementById("diceGame").classList.add("text-center");
+  document.getElementById("buttons").classList.add("ms-2");
+  document.getElementById("buttons").classList.add("mt-5");
 
   document.getElementById("btnTable").onclick = () => {
     document.getElementById("imgDiv").classList.remove("invisible");
@@ -91,6 +101,8 @@ export default async function renderCrapsPage(
   document.getElementById("imgDiv").onclick = () => {
     document.getElementById("imgDiv").classList.add("invisible");
   };
+
+  
 
   let firstRoll;
   function scoreCheck() {
@@ -104,6 +116,7 @@ export default async function renderCrapsPage(
       ) {
         gameActive = false;
         document.getElementById("Winner").classList.remove("invisible");
+
       } else if (
         firstRoll === 2 ||
         firstRoll === 3 ||
