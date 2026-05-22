@@ -20,6 +20,7 @@ classDiagram
         +GET /users?email User[]
         +POST /users(user:User) User
     }
+    
     class UserList {
         +registerUser(User[]:user)
         +checkUser(email:string, password:string)
