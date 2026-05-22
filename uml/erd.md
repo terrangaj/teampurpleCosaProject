@@ -15,15 +15,15 @@ erDiagram
 
     YahtzeeCountGlobalScores {
       int id PK
-      int userId FK
+      string userId FK
       int score
       date dateAchieved
     }
 
     User {
-        String id PK
+        string id PK
         int isAdmin
-        String avatar 
+        string profilePicture
         string gamerTag
         string email
         string password
