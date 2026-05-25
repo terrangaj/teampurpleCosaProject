@@ -45,7 +45,7 @@ export default function renderNavBar(
             <ul class="navbar-nav ms-auto">
                 ${currentUser ? `
                 <li class="nav-item d-flex align-items-center gap-2 px-2">
-                    <span id="gamerTag" class="navbar-text">${currentUser.gamerTag}</span>
+                    <span id="gamerTagLabel" class="navbar-text">${currentUser.gamerTag}</span>
                     <a href="/profile"><img id="profileButton" src="/images/${currentUser.profilePicture}.png" alt="${currentUser.gamerTag}" style="width:64px;height:64px;object-fit:contain;border-radius:50%" /></a>
                     <button id="btnLogout" type="button" class="btn btn-danger">Logout</Button>
                 </li>

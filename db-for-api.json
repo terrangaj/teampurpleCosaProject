@@ -1,78 +1,108 @@
 {
- "CrapsGlobalScores": [
+  "craps-global-scores": [
     {
-      "id": 1,
-      "user": 
-        {"id": "5m3-TzodfvI", "gamerTag": "sigma_rizzler", "profilePicture": "bison"},
+      "id": "1",
+      "user": {
+        "id": "5m3-TzodfvI",
+        "gamerTag": "sigma_rizzler",
+        "profilePicture": "bison"
+      },
       "score": 200,
       "dateAchieved": "2026-05-11"
     },
     {
-      "id": 2,
-      "user": 
-        {"id": 5, "gamerTag": "dice_demon", "profilePicture": "elephant"},
+      "id": "2",
+      "user": {
+        "id": 5,
+        "gamerTag": "dice_demon",
+        "profilePicture": "elephant"
+      },
       "score": 450,
       "dateAchieved": "2026-05-09"
     },
     {
-      "id": 3,
-      "user": 
-        {"id": "rUUwc5FTwFw", "gamerTag": "neon_shooter", "profilePicture": "squirrel"},
+      "id": "3",
+      "user": {
+        "id": "rUUwc5FTwFw",
+        "gamerTag": "neon_shooter",
+        "profilePicture": "squirrel"
+      },
       "score": 310,
       "dateAchieved": "2026-05-07"
     },
     {
-      "id": 4,
-      "user": 
-        {"id": "SVT52bYs1sw", "gamerTag": "snake_eyes_sam", "profilePicture": "elephant"},
+      "id": "4",
+      "user": {
+        "id": "SVT52bYs1sw",
+        "gamerTag": "snake_eyes_sam",
+        "profilePicture": "elephant"
+      },
       "score": 575,
       "dateAchieved": "2026-05-03"
     },
     {
-      "id": 5,
-      "user": 
-        {"id": "YYd6TjjeylI", "gamerTag": "double_down_dan", "profilePicture": "tiger"},
+      "id": "5",
+      "user": {
+        "id": "YYd6TjjeylI",
+        "gamerTag": "double_down_dan",
+        "profilePicture": "tiger"
+      },
       "score": 130,
       "dateAchieved": "2026-04-30"
     }
   ],
-"YahtzeeCountGlobalScores": [
-  {
-    "id": 1,
-    "user": 
-      {"id": "YYd6TjjeylI", "gamerTag": "dice_wizard", "profilePicture": "elephant"},
-    "score": 24,
-    "dateAchieved": "2026-05-11"
-  },
-  {
-    "id": 2,
-    "user": 
-      {"id": "SVT52bYs1sw", "gamerTag": "full_house_fred", "profilePicture": "tiger"},
-    "score": 48,
-    "dateAchieved": "2026-05-09"
-  },
-  {
-    "id": 3,
-    "user": 
-      {"id": "rUUwc5FTwFw", "gamerTag": "small_straight_sal", "profilePicture": "squirrel"},
-    "score": 33,
-    "dateAchieved": "2026-05-07"
-  },
-  {
-    "id": 4,
-    "user": 
-      {"id": "5m3-TzodfvI", "gamerTag": "four_kind_king", "profilePicture": "tiger"},
-    "score": 56,
-    "dateAchieved": "2026-05-03"
-  },
-  {
-    "id": 5,
-    "user": 
-      {"id": "kUKdbTfEYeM", "gamerTag": "two_pair_tommy", "profilePicture": "tiger"},
-    "score": 15,
-    "dateAchieved": "2026-04-30"
-  }
-],
+  "yahtzee-count-global-scores": [
+    {
+      "id": "1",
+      "user": {
+        "id": "YYd6TjjeylI",
+        "gamerTag": "dice_wizard",
+        "profilePicture": "elephant"
+      },
+      "score": 24,
+      "dateAchieved": "2026-05-11"
+    },
+    {
+      "id": "2",
+      "user": {
+        "id": "SVT52bYs1sw",
+        "gamerTag": "full_house_fred",
+        "profilePicture": "tiger"
+      },
+      "score": 48,
+      "dateAchieved": "2026-05-09"
+    },
+    {
+      "id": "3",
+      "user": {
+        "id": "rUUwc5FTwFw",
+        "gamerTag": "small_straight_sal",
+        "profilePicture": "squirrel"
+      },
+      "score": 33,
+      "dateAchieved": "2026-05-07"
+    },
+    {
+      "id": "4",
+      "user": {
+        "id": "5m3-TzodfvI",
+        "gamerTag": "four_kind_king",
+        "profilePicture": "tiger"
+      },
+      "score": 56,
+      "dateAchieved": "2026-05-03"
+    },
+    {
+      "id": "5",
+      "user": {
+        "id": "kUKdbTfEYeM",
+        "gamerTag": "two_pair_tommy",
+        "profilePicture": "tiger"
+      },
+      "score": 15,
+      "dateAchieved": "2026-04-30"
+    }
+  ],
   "users": [
     {
       "id": "123",
@@ -96,7 +126,7 @@
       "gamerTag": "New Account",
       "profilePicture": "elephant",
       "isAdmin": 0,
-      "id": "B5IXEtocgRM"
+      "id": "s-gaYQIwQsA"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
