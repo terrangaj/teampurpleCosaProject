@@ -1,12 +1,28 @@
-# UML Class Diagram for Examples
+# Simplified Sequence Diagram : Shopper views a list of products
 
 ```mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
-"themeVariables":{"primaryColor":"#EEE","primaryTextColor":"#732181","primaryBorderColor":"#732181","lineColor":"#009ABE","noteBorderColor":"#732181","noteBkgColor":"#F38A00","activationBkgColor":"#F38A00"    }
+"themeVariables":{"primaryColor":"#EEE","primaryTextColor":"#009ABE","primaryBorderColor":"#732181","lineColor":"#009ABE","noteBorderColor":"#732181","noteBkgColor":"#F38A00","activationBkgColor":"#F38A00"    }
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 classDiagram
-    direction LR
+
+    class CrapsPage{
+        +renderCrapsPage(element: HTMLElement, params: Object) HTMLElement
+        +scoreCheck()
+        +resetGame()
+        +evaluateStreak()
+        +modalWin()
+        +modalLose()
+    }
+
+    class NavBar {
+        +renderNavBar(element: HTMLElement, params: Object) HTMLElement
+    }
+
+    class DiceRoller{
+        +createDiceRender(element: HTMLElement, params: Object, diceArray: int[]) HTMLElement
+    }
 
     class UserService {
         <<service>>
@@ -90,8 +106,8 @@ classDiagram
     }
 
 %% Relationships
-leaderboard-page --> leaderboard-list : implements 
-leaderboard-page --> scores-service: uses
+Leaderboard-page --> leaderboard-list : implements 
+Leaderboard-page --> scores-service: uses
 LoginPage --> UserService : uses
 RegisterPage --> UserService : uses
 YahtzeeCountPage --> YahtzeeScoreChart : uses
