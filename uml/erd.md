@@ -6,6 +6,20 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 erDiagram
+    CrapsGlobalScores {
+      int statId PK
+      string userId FK
+      int score
+      date dateAchieved
+    }
+
+    YahtzeeCountGlobalScores {
+      int id PK
+      string userId FK
+      int score
+      date dateAchieved
+    }
+
 
     Rounds {
         int id PK
@@ -26,22 +40,15 @@ erDiagram
 
 
     User {
-        int id PK
+        string id PK
         int isAdmin
-        int avatarId
+        string profilePicture
         string gamerTag
         string email
         string password
     }
-
-    YahtzeeCountScore {
-        int id PK
-        int userId FK
-        int score
-        Date dateAchieved
-    }
-    %%Relationships
-    rounds ||--o{rolls : "has"
-
-%%----------------------- MERMAID MARKUP ABOVE --------------------%%
+    
+    %% Relationships
+    User ||--o{ CrapsGlobalScores: "has"
+    User ||--o{ YahtzeeCountGlobalScores: "has"
 ```
