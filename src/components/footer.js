@@ -18,7 +18,7 @@ export default function renderFooter(
   <div class="py-5 bg-white extra-space"></div>
   <footer class="fixed-bottom">
     <div class="container-fluid py-5 bg-primary bg-footer position-relative">
-        <div class="pt-2 pb-2 px-4 link rounded-3 position-absolute top-50 start-50 translate-middle">
+        <div class="pt-2 pb-2 px-4 bg-white rounded-3 position-absolute top-50 start-50 translate-middle">
           <a class="text-primary 
           link-offset-2 link-offset-3-hover link-underline link-underline-opacity-0 link-underline-opacity-100-hover" 
           href="https://saskpolytech.ca" target="_blank" >

@@ -44,7 +44,7 @@ export default function renderRegisterPage(
   element.innerHTML = `
     <div class=container mt-4" style="max-width:540px">
         <div>
-            <h1 class=mt-3><img src="/sp.jpg" class="img-thumbnail" alt="Saskpolytech Logo" />
+            <h1 class=mt-3><img src="/sp.jpg" class="img-thumbnail border-0" alt="Saskpolytech Logo" />
             ${params.title}</h1>
         </div>
         <form id="register" novalidate>
