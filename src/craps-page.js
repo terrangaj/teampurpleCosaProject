@@ -42,7 +42,7 @@ export default async function renderCrapsPage(
     </div>
 
 
-    <div class="modal fade" id="modalLose" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="modalWin" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-sm">
           <div class="modal-content">
             <div class="modal-header">
@@ -53,13 +53,13 @@ export default async function renderCrapsPage(
               <h1>WINNER!</h1>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Reset</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="modal fade" id="modalWin" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal fade" id="modalLose" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-sm">
           <div class="modal-content">
             <div class="modal-header">
@@ -70,7 +70,7 @@ export default async function renderCrapsPage(
               <h1>Craps! You lose!</h1>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Reset</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetLose">Reset</button>
             </div>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default async function renderCrapsPage(
 
   const sharedParams = {
     numdice:2,
-    diceArray: [0,0]
+    diceArray: [1,2]
   };
  
 
@@ -111,7 +111,7 @@ export default async function renderCrapsPage(
             .getElementById("prevRolls")
             .insertAdjacentHTML(
               "beforeend",
-              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="mb-3"/>`,
+              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="p-1"/>`,
             );
         }
       } else {
@@ -121,7 +121,7 @@ export default async function renderCrapsPage(
             .getElementById("prevRolls")
             .insertAdjacentHTML(
               "beforeend",
-              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px"/>`,
+              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="p-1"/>`,
             );
         }
       }
@@ -132,7 +132,7 @@ export default async function renderCrapsPage(
   document.getElementById("buttons").insertAdjacentHTML(
     "beforeend",
     `
-  <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" id="btnTable">
   Rolls Table
 </button>`
   );
@@ -151,7 +151,7 @@ export default async function renderCrapsPage(
               <img src="/images/craps-table.png" class="img-fluid"  id="imgTable"/>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnClose">Close</button>
             </div>
           </div>
         </div>
@@ -241,19 +241,17 @@ export default async function renderCrapsPage(
       button.classList.add("invisible");
     }
   }
-
-  document.getElementById("btnReset").addEventListener("click", () => {
+  function resetGame(){
     gameActive = true;
     score = 0;
     firstRoll = null;
-    count = 1;
-    document.getElementById("score").innerHTML = `<p>Score: ${score}`;
+    count=1;
+    document.getElementById("score").innerHTML = `Score: ${score}`;
     document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>`;
     document.getElementById("btnRoll").disabled = false;
-    document.getElementById("Winner").classList.add("invisible");
-    document.getElementById("btnReset").classList.add("invisible");
-    document.getElementById("Craps").classList.add("invisible");
-  });
+  }
+  document.getElementById("resetWin").addEventListener("click",resetGame);
+  document.getElementById("resetLose").addEventListener("click",resetGame);
 
   function evaluateStreak(){
     if (winStreak >= allTimeStreak){
@@ -262,7 +260,7 @@ export default async function renderCrapsPage(
     document.getElementById("allTime").innerHTML = `All Time Win Streak: ${allTimeStreak}`;
   }
 
-
+  }
   function modalWin(){
     document.getElementById("winner").click();
   }
@@ -272,7 +270,7 @@ export default async function renderCrapsPage(
   }
 
  
-  }
+  
 
   //call to render the product-list component in the list-group ol element, pass the products to render in the params
 

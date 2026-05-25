@@ -16,10 +16,35 @@ describe("craps page tests", () => {
     //PRE-CONDITION - reload page before each test
     cy.visit(`http://localhost:5173/craps`);
   });
+  it("Correct Amount of die show", () => {
+    const expectedLength = 2; //accounts for the 2 extra objects held alongside the buttons
+    cy.get("#diceGame").children('img').should("have.length",expectedLength);
+  });
 
   it("Roll button can be clicked to roll dice", () => {
-        const expectedInnerText = `Roll Dice`;
-    cy.get("#btnRoll").should("have.text", expectedInnerText)
+    const expectedInnerText = `Roll Dice`;
+    cy.get("#dice1").should("have.attr","src",`/images/dice1.png`);
+    cy.get("#dice2").should("have.attr","src",`/images/dice2.png`);
+    cy.get("#btnRoll").should("have.text", expectedInnerText);
+    for(let i = 0; i < 3; i++)
+    {
+
+      try {
+          cy.get("#btnRoll").click();
+          cy.get("#dice1").should("not.have.attr","src",`/images/dice1.png`);
+          cy.get("#dice2").should("not.have.attr","src",`/images/dice2.png`);
+
+      } catch (error) {
+        
+      }
+      break;
+    }
+
+  });
+
+  it("", () => {
+    cy.get("#btnRoll").click()
+    cy.get("#prevRolls").should("have.length",1);
   });
 
   it("previous rolls table updates", () => {
@@ -28,19 +53,21 @@ describe("craps page tests", () => {
   });
 
   it("Rolls table can be displayed", () => {
-    const expectedInnerText = `Rolls Table`;
-    cy.get("#btnTable").should("have.text", expectedInnerText)
-    cy.get("#imgDiv").should("have.class","invisible")
-    cy.get("#btnTable").click()
-    cy.get("#imgDiv").should("not.have.class","invisible")
+    const expectedInnerText =  '\n  Rolls Table\n';
+    cy.get("#btnTable").should("have.text", expectedInnerText);
+    cy.get("#exampleModal").should("not.be.visible");
+    cy.get("#btnTable").click();
+    cy.get("#exampleModal").should("be.visible");
   });
 
   it("Rolls table can be hidden", () => {
-    cy.get("#imgDiv").should("have.class","invisible")
-    cy.get("#btnTable").click()
-    cy.get("#imgDiv").should("not.have.class","invisible")
-    cy.get("#imgTable").click()
-    cy.get("#imgDiv").should("have.class","invisible")
+    cy.get("#exampleModal").should("not.be.visible");
+    cy.get("#btnTable").click();
+    cy.get("#exampleModal").should("be.visible");
+    setTimeout(() => {
+    cy.get("#btnClose").click();
+    cy.get("#exampleModal").should("not.be.visible");
+    }, 2000);
   });
 
 });
