@@ -57,8 +57,8 @@ export default async function renderProfilePage(
     `;
 
     //Loading user scores and rendering them onto the profile page
-    const yahtzeeScores = await getPersonal("YahtzeeCountGlobalScores");
-    const crapsScores = await getPersonal("CrapsGlobalScores");
+    const yahtzeeScores = await getPersonal("yahtzee-count-global-scores");
+    const crapsScores = await getPersonal("craps-global-scores");
 
     console.log(yahtzeeScores);
 

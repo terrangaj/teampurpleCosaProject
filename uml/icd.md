@@ -9,20 +9,28 @@ classDiagram
     direction LR
 
     class UserService {
+        <<service>>
         +login(email:string, password:string)
         +register(user:User[])
-        +getCurrentUser() User
         +logoutUser() void
+        +getUser(): JSON data
+        +getGlobal(game, params): JSON data
+        +getPersonal(game): Array[]
     }
 
-    class dbAPI {
-        +GET /users?email,password User[]
-        +GET /users?email User[]
-        +POST /users(user:User) User
-    }
     class UserList {
         +registerUser(User[]:user)
         +checkUser(email:string, password:string)
+    }
+
+    class User {
+        <<model>>
+        id: string
+        email: string
+        password: string
+        gamerTag: string
+        profilePicture: String
+        isAdmin: int
     }
 
     class LoginPage {
@@ -33,6 +41,19 @@ classDiagram
     class RegisterPage {
          +renderRegisterPage(element:HTMLElement,title:string):HTMLElement
          +validate(password:String, confirmPassword:string) boolean
+    }
+
+    class LeaderboardPage{
+        +renderLeaderboard(element:HTMLElement,params:params[]):HTMLElement
+        
+    }
+
+    class LeaderboardList{
+        +renderLeaderboardList(element:HTMLElement,params:params[]):HTMLElement
+    }
+
+    class ScoresService{
+        +getGlobalThree(game:String,params:params[]):score[]
     }
 
     class YahtzeeCountPage {
@@ -68,42 +89,16 @@ classDiagram
         +renderPersonalLbList(element, params):HTMLElement
     }
 
-
-    class User {
-        <<model>>
-        id: string
-        email: string
-        password: string
-        gamerTag: string
-        profilePicture: String
-        isAdmin: int
-    }
-
-    class UserService {
-        <<service>>
-        +getUser(): JSON data
-        +logoutUser():
-        +getGlobal(game, params): JSON data
-        +getPersonal(game): Array[]
-    }
-
-    %% Relationships
-    NavBar <-- ProfilePage: layout
-    PersonalLeaderboard <-- ProfilePage: layout
-
-    ProfilePage --> UserService: fetches data
-    UserService --> User: uses
-
-    YahtzeeCountPage --> YahtzeeScoreChart : uses
-    YahtzeeCountPage --> ScoreService : uses
-    
-    LoginPage --> UserService : uses
-    RegisterPage --> UserService : uses
-    UserService --> dbAPI : calls
-    dbAPI --> User : returns
-    
-    YahtzeeCountPage --> YahtzeeScoreChart : uses
-    YahtzeeCountPage --> ScoreService : uses
-
-%%----------------------- MERMAID MARKUP ABOVE --------------------%%    
+%% Relationships
+leaderboard-page --> leaderboard-list : implements 
+leaderboard-page --> scores-service: uses
+LoginPage --> UserService : uses
+RegisterPage --> UserService : uses
+YahtzeeCountPage --> YahtzeeScoreChart : uses
+YahtzeeCountPage --> ScoreService : uses
+NavBar <-- ProfilePage: layout
+PersonalLeaderboard <-- ProfilePage: layout
+ProfilePage --> UserService: fetches data
+UserService --> User: uses
+%%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```

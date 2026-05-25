@@ -27,6 +27,9 @@ export default function renderNavBar(
         </button>
         <div class="collapse navbar-collapse" id="navContent">
             <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Games</a>
                     <ul class="dropdown-menu">
@@ -42,7 +45,7 @@ export default function renderNavBar(
             <ul class="navbar-nav ms-auto">
                 ${currentUser ? `
                 <li class="nav-item d-flex align-items-center gap-2 px-2">
-                    <span id="gamerTag" class="navbar-text">${currentUser.gamerTag}</span>
+                    <span id="gamerTagLabel" class="navbar-text">${currentUser.gamerTag}</span>
                     <a href="/profile"><img id="profileButton" src="/images/${currentUser.profilePicture}.png" alt="${currentUser.gamerTag}" style="width:64px;height:64px;object-fit:contain;border-radius:50%" /></a>
                     <button id="btnLogout" type="button" class="btn btn-danger">Logout</Button>
                 </li>
