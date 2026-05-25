@@ -25,7 +25,7 @@ export default function createDiceRender(
 
   element.innerHTML += `
             <div id="buttons">
-              <button id="btnRoll" class="rollButton">Roll Dice</button>
+              <button id="btnRoll" class="rollButton text-white bg-primary">Roll Dice</button>
             </div>
       `;
   

@@ -19,10 +19,6 @@ export default async function renderCrapsPage(
     </div>
    
     <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
-      <h1 id="Winner" class="invisible position-absolute z-10 border border-2 border-dark bg-light p-3 text-success">YOU WIN!</h1>
-
-      <h1 id="Craps" class="invisible z-10 position-absolute border border-2 border-dark bg-light p-3 text-danger">Craps<br>You lose!</h1>
-      <button id="btnReset" class="invisible position-absolute">Reset</button>
       <div id="diceGame" class="border border-2 border-dark bg-light" style="width:550px">
       </div>
       <div id="stats" class="float-end border border-2 border-dark bg-light ms-5 text-center " style="width:250px">
@@ -132,7 +128,7 @@ export default async function renderCrapsPage(
   document.getElementById("buttons").insertAdjacentHTML(
     "beforeend",
     `
-  <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" id="btnTable">
+  <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white bg-primary" id="btnTable">
   Rolls Table
 </button>`
   );
@@ -184,9 +180,9 @@ export default async function renderCrapsPage(
       ) {
         gameActive = false;
         winStreak++;
-        evaluateStreak;
+        evaluateStreak();
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalWin;
+        modalWin();
 
       } else if (
         firstRoll === 2 ||
@@ -195,9 +191,9 @@ export default async function renderCrapsPage(
       ) {
         gameActive = false;
         winStreak = 0;
-        evaluateStreak;
+        evaluateStreak();
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalLose;
+        modalLose();
       } else {
         document.getElementById("score").innerHTML = `<p>Score: ${score}`;
       }
@@ -205,62 +201,58 @@ export default async function renderCrapsPage(
       if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === firstRoll) {
         gameActive = false;
         winStreak++;
-        evaluateStreak;
+        evaluateStreak();
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalWin;
+        modalWin();
       } else if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === 7) {
         gameActive = false;
         winStreak = 0;
-        evaluateStreak;
+        evaluateStreak();
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalLose;
+        modalLose();
       }
     }
-    if (!gameActive) {
-      document.getElementById("btnRoll").disabled = true;
-      const button = document.getElementById("btnReset");
-      button.classList.remove("invisible");
+    // if (!gameActive) {
+    //   document.getElementById("btnRoll").disabled = true;
 
-      button.style.top = "50%";
-      button.style.left = "50%";
-      button.style.transform = "translate(-50%, -50%)";
-      button.style.zIndex = "9";
+    //   const win = document.getElementById("Winner");
+    //   const craps = document.getElementById("Craps");
 
-      const win = document.getElementById("Winner");
-      const craps = document.getElementById("Craps");
-
-      win.style.top = "50%";
-      win.style.left = "50%";
-      win.style.transform = "translate(-50, 300%)";
-      craps.style.top = "50%";
-      craps.style.left = "50%";
-      craps.style.transform = "translate(-50, 300%)";
-    } else {
-      document.getElementById("btnRoll").disabled = false;
-      const button = document.getElementById("btnReset");
-      button.classList.add("invisible");
-    }
+    //   win.style.top = "50%";
+    //   win.style.left = "50%";
+    //   win.style.transform = "translate(-50, 300%)";
+    //   craps.style.top = "50%";
+    //   craps.style.left = "50%";
+    //   craps.style.transform = "translate(-50, 300%)";
+    // } else {
+    //   document.getElementById("btnRoll").disabled = false;
+    // }
   }
+
   function resetGame(){
     gameActive = true;
     score = 0;
     firstRoll = null;
-    count=1;
-    document.getElementById("score").innerHTML = `Score: ${score}`;
+    count = 1;
+
+    document.getElementById("score").innerHTML = `Score : ${score}`;
     document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>`;
     document.getElementById("btnRoll").disabled = false;
+
   }
-  document.getElementById("resetWin").addEventListener("click",resetGame);
-  document.getElementById("resetLose").addEventListener("click",resetGame);
+
+  document.getElementById("resetWin").addEventListener("click", resetGame);
+  document.getElementById("resetLose").addEventListener("click", resetGame);
 
   function evaluateStreak(){
     if (winStreak >= allTimeStreak){
     allTimeStreak = winStreak;
 
     document.getElementById("allTime").innerHTML = `All Time Win Streak: ${allTimeStreak}`;
+    }
+ 
   }
 
-  }
   function modalWin(){
     document.getElementById("winner").click();
   }
@@ -268,9 +260,6 @@ export default async function renderCrapsPage(
   function modalLose(){
     document.getElementById("loser").click();
   }
-
- 
-  
 
   //call to render the product-list component in the list-group ol element, pass the products to render in the params
 

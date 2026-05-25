@@ -9,8 +9,11 @@ classDiagram
 
     class CrapsPage{
         +renderCrapsPage(element: HTMLElement, params: Object) HTMLElement
-        +evalStreak()
         +scoreCheck()
+        +resetGame()
+        +evaluateStreak()
+        +modalWin()
+        +modalLose()
     }
 
     class NavBar {
