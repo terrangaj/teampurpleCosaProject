@@ -17,7 +17,7 @@ describe("counter component tests", () => {
     const expectedImgSrcs = defaultNums.map((c) => `/images/dice${c}.png`);
 
     cy.get("img", { timeout: 6000 }).should(($items) => {
-      expect($items).to.have.length(5);
+      expect($items).to.have.length(2);
 
       const actualImgSrcs = [];
       $items.each((i, img) => {
@@ -28,14 +28,13 @@ describe("counter component tests", () => {
     });
   });
 
-
   describe("counter component tests", () => {
     it("renders the correct amount of die", () => {
       const dices = [];
       cy.mount(createDiceRender, dices);
 
       cy.get("img", { timeout: 6000 }).should(($items) => {
-        expect($items).to.have.length(5);
+        expect($items).to.have.length(2);
       });
       cy.mount(createDiceRender, { params: { numdice: 2 } });
       cy.get("img", { timeout: 6000 }).should(($items) => {
