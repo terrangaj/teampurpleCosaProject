@@ -1,0 +1,31 @@
+[
+
+    {
+    "id": 4,
+    "user": 
+      {"id": 13, "gamerTag": "four_kind_king", "profilePicture": "tiger"},
+    "score": 56,
+    "dateAchieved": "2026-05-03"
+  },
+
+  {
+    "id": 2,
+    "user": 
+      {"id": 5, "gamerTag": "full_house_fred", "profilePicture": "tiger"},
+    "score": 48,
+    "dateAchieved": "2026-05-09"
+  },
+
+  {
+    "id": 3,
+    "user": 
+      {"id": 9, "gamerTag": "small_straight_sal", "profilePicture": "squirrel"},
+    "score": 33,
+    "dateAchieved": "2026-05-07"
+  }
+
+
+
+
+
+]
