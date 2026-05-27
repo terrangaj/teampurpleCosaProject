@@ -1,3 +1,5 @@
+import { logoutUser } from "../lib/user-service";
+
 /**
  * NavBar Component - a reuseable component that can be injected many times on the different "Pages"
  * Render function to inject content into an HTML element
@@ -15,7 +17,7 @@ export default function renderNavBar(
   element.setAttribute("class", "navbar navbar-expand-lg bg-primary bg-nav");
   element.setAttribute("data-bs-theme", "dark");
   //set the content of the nav bar
-  element.innerHTML = `
+    element.innerHTML = `
     <div class="container-fluid">
         <a class="navbar-brand" href="/">
             <img src="/favicon.jpg" class="logo vanilla" alt="Saskpolytech logo" />
@@ -26,6 +28,9 @@ export default function renderNavBar(
         </button>
         <div class="collapse navbar-collapse" id="navContent">
             <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
                 <li class="nav-item dropdown">
                     <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Games</a>
                     <ul class="dropdown-menu">
@@ -41,8 +46,9 @@ export default function renderNavBar(
             <ul class="navbar-nav ms-auto">
                 ${currentUser ? `
                 <li class="nav-item d-flex align-items-center gap-2 px-2">
-                    <span id="gamerTag" class="navbar-text">${currentUser.gamerTag}</span>
+                    <span id="gamerTagLabel" class="navbar-text">${currentUser.gamerTag}</span>
                     <a href="/profile"><img id="profileButton" src="/images/${currentUser.profilePicture}.png" alt="${currentUser.gamerTag}" style="width:64px;height:64px;object-fit:contain;border-radius:50%" /></a>
+                    <button id="btnLogout" type="button" class="btn btn-danger">Logout</Button>
                 </li>
                 ` : `
                 <li class="nav-item">
@@ -60,6 +66,15 @@ export default function renderNavBar(
     </div>
     `;
 
+    //Checks if the logout button exists and adds function if it does
+    var logout = document.getElementById("btnLogout");
+    if (logout !== null) {
+        document.getElementById("btnLogout").addEventListener("click", logoutUser);
+    }
+    
+
   //return the element in case it is need for further logic
   return element;
 }
+
+

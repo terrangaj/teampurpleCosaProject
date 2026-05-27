@@ -7,7 +7,7 @@ Purpose:     Displays and allows the user to play a game of Yahtzee Count.
 */
 
 import renderYahtzeeScoreChart from "./components/yahtzee-score-chart.js";
-import { uploadYahtzeeCountScore } from "./lib/score-service.js";
+import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
 
 /**
  * YahtzeeCountPage Component - Acts like a "Page" and can be used in the router in main.js

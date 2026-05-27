@@ -1,15 +1,20 @@
 # Dice Games Project
 
+
 This project is a web application built using Vite. It features a modular structure with dedicated sections for components, library logic, and example implementations
 
 ## Team Memebers
 
-| Name     | Name         | Name        | Name        | Name      |
-| -------- | ------------ | ----------- | ----------- | --------- |
-| Aidan T. | Alexander H. | Carter M.   | Cole A.     | Damien M. |
-| Gavin O. | Hudson G.    | Nicholas G. | Roseanne A. | Terran G. |
+Ernesto Basoalto - supervisor
+=======
+|Name|Name|Name|Name|Name|
+|---|---|---|---|---|
+|Aidan T.|Alexander H.|Carter M.|Cole A.|Damien M.|
+|Gavin O.|Hudson G.|Nicholas G.|Roseanne A.|Terran G.|
+
 
 ## Folder Structure
+
 
 ```
 dice-games/
@@ -44,16 +49,24 @@ dice-games/
 
 ## Install Dependencies (create node_modules folder)
 
-Open terminal in **teampurple2026** directory and run the following:
+
+Open terminal ensure you are in **dice-games** directory and run the following:
+
+=======
+Open terminal in **teampurple2026** directory and run the following: 
 
 ```termimal
 npm install
 ```
 
+
 ## Run the application
 
-Open terminal in **teampurple2026** directory and run the following:
 
+Open terminal ensure you are in **dice-games** directory and run the following:
+
+=======
+Open terminal in **teampurple2026** directory and run the following: 
 ```termimal
 npm run seed-db     ## OPTIONAL unless to RESET the db
 npm start
@@ -70,10 +83,14 @@ npm run test
 
 # GIT Reference
 
+
 ## Hourly Commit
 
-Open GitBASH in **teampurple2026** directory and run the following:
 
+Open GitBASH ensure you are in **dice-games** directory and run the following:
+
+=======
+Open GitBASH in **teampurple2026** directory and run the following: 
 ```termimal
 git status
 git add -A
@@ -83,7 +100,9 @@ git push
 
 ## Setup GIT
 
+
 Open GitBASH in any directory and run the following:
+
 
 ```termimal
 git config --global push.default simple
@@ -95,7 +114,11 @@ git config --global user.name "Your Name"
 
 ## Clone a Repository from BitBucket
 
-Open GitBASH ensure you are in **teampurple2026** directory and run the following:
+
+Open GitBASH ensure you are in **dice-games** directory and run the following:
+
+=======
+Open GitBASH ensure you are in **teampurple2026** directory and run the following: 
 
 ```termimal
 git clone https://bitbucket.org/cstprojects/teampurple2026.git
@@ -103,9 +126,14 @@ git clone https://bitbucket.org/cstprojects/teampurple2026.git
 
 ## Switch betwen branches Branch
 
-Open GitBASH in **teampurple2026** directory and run the following:
+
+Open GitBASH ensure you are in **dice-games** directory and run the following:
+
+=======
+Open GitBASH in **teampurple2026** directory and run the following: 
 
 ```termimal
+git reset --hard
 git reset --hard
 git checkout <branchname>
 git pull
@@ -113,18 +141,28 @@ git pull
 
 ## Get latest changes Branch
 
-Open GitBASH in **teampurple2026** directory and run the following:
+
+Open GitBASH ensure you are in **dice-games** directory and run the following:
+
+=======
+Open GitBASH in **teampurple2026** directory and run the following: 
 
 ```termimal
+git reset --hard
 git reset --hard
 git pull
 ```
 
 ## Merge from main
 
-Open GitBASH in **teampurple2026** directory and run the following:
+
+Open GitBASH ensure you are in **dice-games** directory and run the following:
+
+=======
+Open GitBASH in **teampurple2026** directory and run the following: 
 
 ```termimal
+git reset --hard
 git reset --hard
 git checkout main
 git pull
@@ -137,4 +175,8 @@ git merge main
 git add -A
 git commit -m "A descriptive commit message"
 git push
+
 ```
+=======
+```
+
