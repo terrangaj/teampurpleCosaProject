@@ -21,4 +21,3 @@ export async function getFooterMessages() {
   return await result.json();
 }
 
-// async function 
