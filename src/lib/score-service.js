@@ -16,6 +16,31 @@ Purpose:     Retrieves and uploads scores to a database
 export function uploadYahtzeeCountScore(scoreObject) {
   scoreObject.game = "Yahtzee Count";
   // For now, the scoreObject just gets printed.
-  console.log(scoreObject);
+  //console.log(scoreObject);
+  return "Your score has been submitted";
+}
+
+export async function uploadYahtzeeCountScorePost(score) {
+  // Retrieve the important user data.
+  let userInfo = JSON.parse(localStorage.getItem("currentUser"));
+  let userID = userInfo.id;
+  let userGamerTag = userInfo.gamerTag;
+  let userProfilePicture = userInfo.profilePicture;
+  let curDate = new Date();
+  let dateAchieved = `${curDate.getFullYear()}-${curDate.getMonth() + 1}-${curDate.getDate()}`;
+
+  const response = await fetch("/api/YahtzeeCountGlobalScores", {
+    method: "POST",
+    body: JSON.stringify({
+      userID,
+      userGamerTag,
+      userProfilePicture,
+      score,
+      dateAchieved,
+    }),
+  });
+  if (!response.ok) {
+    return "Score submission failed";
+  }
   return "Your score has been submitted";
 }

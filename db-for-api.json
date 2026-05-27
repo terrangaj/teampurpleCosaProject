@@ -284,6 +284,54 @@
       "score": 155,
       "dateAchieved": "2026-04-30",
       "id": "5m3-TzodfvI"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 299,
+      "dateAchieved": "2026-05-27T15:32:04.841Z",
+      "id": "Md6jcLDG7z4"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 1159,
+      "dateAchieved": "2026-05-27T15:33:10.674Z",
+      "id": "gvpkdLHTfms"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 1e58,
+      "dateAchieved": "2026-05-27T15:34:58.994Z",
+      "id": "VRoCcybFKd8"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 500034,
+      "dateAchieved": "function getFullYear() {\n    [native code]\n}-function getMonth() {\n    [native code]\n}1-function getDate() {\n    [native code]\n}",
+      "id": "ukdzb5-bmVw"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 339,
+      "dateAchieved": "function getFullYear() {\n    [native code]\n}-function getMonth() {\n    [native code]\n}1-function getDate() {\n    [native code]\n}",
+      "id": "2kjYwawgwdo"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 6500,
+      "dateAchieved": "2026-5-27",
+      "id": "fCFgHgvXZ98"
     }
   ],
   "users": [
