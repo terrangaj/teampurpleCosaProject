@@ -15,7 +15,6 @@ export default function renderHomePage(
         ${params.title}</h1>
     </div>
     `;
-
   //return the element in case it is needed for further logic
   return element;
 };
