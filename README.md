@@ -1,5 +1,6 @@
 # Dice Games Project
 
+
 This project is a web application built using Vite. It features a modular structure with dedicated sections for components, library logic, and example implementations
 
 ## Team Memebers
@@ -8,6 +9,7 @@ This project is a web application built using Vite. It features a modular struct
 | -------- | ------------ | ----------- | ----------- | --------- |
 | Aidan T. | Alexander H. | Carter M.   | Cole A.     | Damien M. |
 | Gavin O. | Hudson G.    | Nicholas G. | Roseanne A. | Terran G. |
+
 
 ## Folder Structure
 
@@ -44,7 +46,11 @@ dice-games/
 
 ## Install Dependencies (create node_modules folder)
 
-Open terminal in **teampurple2026** directory and run the following:
+
+Open terminal ensure you are in **teampurple2026** directory and run the following:
+
+=======
+Open terminal in **teampurple2026** directory and run the following: 
 
 ```termimal
 npm install
