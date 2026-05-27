@@ -30,7 +30,6 @@ describe('productList component tests ', () => {
                     //ensure each item is NOT visible (face down)
                     expect(img).to.not.be.visible;
                     const actualImgSrcPath = (new URL(img.src)).pathname
-                    console.log(actualImgSrcPath)
                     expect(actualImgSrcPath).to.eq(expectedImgSrcs[i]);
                 });
             });
