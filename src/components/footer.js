@@ -17,9 +17,9 @@ export default async function renderFooter(
   //call api fetch to grab messages to cycle through (done only once when footer is rendered)
   let messages = await getFooterMessages();
 
-  let messageText = messages[0].message;
-  let link = messages[0].link;
   let messageNum = 0;
+  let messageText = messages[messageNum].message;
+  let link = messages[messageNum].link;
 
   element.setAttribute("class", "footer footer-clear bg-primary");
   element.setAttribute("data-bs-theme", "dark");
@@ -46,7 +46,8 @@ export default async function renderFooter(
     let interval = setInterval(getMessage, messageInterval);
 
     const textBox = document.getElementById("textBox");
-    
+    //Assign event listener
+    assignEvent();
 
     /**
      * Get a Randomized message for the footer message
@@ -73,8 +74,6 @@ export default async function renderFooter(
         console.log(messageNum);
         assignEvent();
     }
-
-      assignEvent();
     
     /**
      * Cycle through messages with arrows
@@ -88,16 +87,15 @@ export default async function renderFooter(
         } else {
           messageNum = messageNum - 1;
         }
-        showMessage();
-        pauseInterval();
       } else {
         console.log("Clicked right");
         messageNum = (messageNum + 1) % messages.length;
-        showMessage();
-        pauseInterval();
       }
       messageText = messages[messageNum].message;
       link = messages[messageNum].link;
+
+      showMessage();
+      pauseInterval();
       console.log(messageNum);
     }
 
