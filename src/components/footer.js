@@ -112,7 +112,7 @@ export default async function renderFooter(
     /**
      * Assigns event listeners to the arrow image elements
      * Event listeners have to be reassigned every time textbox is updated
-     * (Refactoring Code: Could also just have the actual text be updated so event listeners don't have to be re-added, just lazy)
+     * TODO: Refactoring Code: Could also just have the actual text be updated in showMessage() so event listeners don't have to be re-added
      */
     function assignEvent() {
       //LEFT ARROW
