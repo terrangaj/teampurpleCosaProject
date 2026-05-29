@@ -3,6 +3,8 @@ import { getFooterMessages } from "../lib/footer-service";
 //CHANGE TIME INTERVAL HERE
 let messageInterval = 10000;
 
+// TODO: Can change to Bootstrap Carousel for better UX? Textbox changes size which is incovenient when you're cycling through messages fast
+
 /**
  * Footer Component - a reuseable component that can be injected many times on the different "Pages"
  * Render function to inject content into an HTML element
