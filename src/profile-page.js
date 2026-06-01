@@ -6,25 +6,22 @@
  * Purpose: Allows user to view and interact with the profile page
  */
 
-import renderPersonalLeaderboard from "./components/personal-leaderboard"
+import renderQuestionBox from "./components/component-funtime";
+import renderPersonalLeaderboard from "./components/personal-leaderboard";
 
 import { getUser } from "./lib/user-service";
 import { getPersonal } from "./lib/user-service";
 
-
 /**
  * This function renders the entire profile page for the user
- * @param {*} element 
- * @param {*} params 
+ * @param {*} element
+ * @param {*} params
  */
 export default async function renderProfilePage(
   element = document.createElement("div") /*default - new div element*/,
   params = { title: "User Profile" } /*default - object with title property*/,
 ) {
-
-
   const user = await getUser();
-
 
   element.innerHTML = `
     <div>
@@ -54,16 +51,25 @@ export default async function renderProfilePage(
             </div>
         </div>
     </div>
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+    Launch static backdrop modal
+    </button>
     `;
 
-    //Loading user scores and rendering them onto the profile page
-    const yahtzeeScores = await getPersonal("yahtzee-count-global-scores");
-    const crapsScores = await getPersonal("craps-global-scores");
+  //Loading user scores and rendering them onto the profile page
+  const yahtzeeScores = await getPersonal("yahtzee-count-global-scores");
+  const crapsScores = await getPersonal("craps-global-scores");
 
-    console.log(yahtzeeScores);
+  console.log(yahtzeeScores);
 
-    renderPersonalLeaderboard(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
-    renderPersonalLeaderboard(document.querySelector('#CrapsList'), { scores: crapsScores});
+  renderPersonalLeaderboard(document.querySelector("#YahtzeeCountList"), {
+    scores: yahtzeeScores,
+  });
+  renderPersonalLeaderboard(document.querySelector("#CrapsList"), {
+    scores: crapsScores,
+  });
 
-    return element;
+  renderQuestionBox(document.querySelector("#profile"), ("Lemon", "Jockey"));
+
+  return element;
 }
