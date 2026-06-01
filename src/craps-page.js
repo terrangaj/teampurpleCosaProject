@@ -19,8 +19,7 @@ export default async function renderCrapsPage(
     </div>
    
     <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
-      <div id="diceGame" class="border border-2 border-dark bg-light" style="width:550px">
-      </div>
+
       <div id="stats" class="float-end border border-2 border-dark bg-light ms-5 text-center " style="width:250px">
         <h2 class="fw-bold">Stats:</h2>
         <p id="streak">Current Win Streak: 0</p>
@@ -30,6 +29,7 @@ export default async function renderCrapsPage(
 
     <div id="prevRolls" class="border border-2 border-dark bg-primary: grey fixed-bottom mb-5 ms-5 text-center" style="width:250px">
       <h2>Rolls:</h2>
+      <p id="score">Point Value: 0</p>
     </div>
 
     <div class="invisible">
@@ -84,12 +84,7 @@ export default async function renderCrapsPage(
     numdice:2,
     diceArray: [1,2]
   };
- 
-
-  document
-    .getElementById("diceGame")
-    .insertAdjacentHTML("afterbegin", `<p id=score>Score: 0</p>`);
-  createDiceRender(document.getElementById("diceGame"), sharedParams);
+  createDiceRender(document.getElementById("game"), sharedParams);
 
   let count = 0;
   const imgElement2 = document.getElementById("dice2");
@@ -97,10 +92,10 @@ export default async function renderCrapsPage(
     scoreCheck();
 
     if (sharedParams.diceArray[0] !== 0) {
-      if (document.getElementById("prevRolls").childElementCount === 7) {
+      if (document.getElementById("prevRolls").childElementCount === 8) {
         const parentDiv = document.getElementById("prevRolls");
-        parentDiv.children[1].remove();
-        parentDiv.children[1].remove();
+        parentDiv.children[2].remove();
+        parentDiv.children[2].remove();
         for (let i = 0; i < sharedParams.diceArray.length; i++) {
           let dice = sharedParams.diceArray[i];
           document
@@ -125,7 +120,7 @@ export default async function renderCrapsPage(
     count++;
   });
 
-  document.getElementById("buttons").insertAdjacentHTML(
+  document.getElementById("game").insertAdjacentHTML(
     "beforeend",
     `
   <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white bg-primary" id="btnTable">
@@ -195,7 +190,7 @@ export default async function renderCrapsPage(
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
         modalLose();
       } else {
-        document.getElementById("score").innerHTML = `<p>Score: ${score}`;
+        document.getElementById("score").innerHTML = `<p id="score">Point Value: ${score}</p>`;
       }
     } else {
       if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === firstRoll) {
@@ -235,8 +230,9 @@ export default async function renderCrapsPage(
     firstRoll = null;
     count = 1;
 
-    document.getElementById("score").innerHTML = `Score : ${score}`;
-    document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>`;
+    document.getElementById("score").innerHTML = `Point Value: ${score}`;
+    document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>
+    <p id="score">Point Value: ${score}</p>`;
     document.getElementById("btnRoll").disabled = false;
 
   }

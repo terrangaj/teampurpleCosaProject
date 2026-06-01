@@ -16,14 +16,16 @@ export default function createDiceRender(
   element = document.createElement("div"),
   params = { numdice: 2, diceArray: [0,0] }
 ) {
+  element.innerHTML +=
+  `<div id="diceGame" class="border border-2 border-dark bg-light text-center" style="width:550px"></div>`
   let diceNum = 1;
   for (let i = 1; i <= params.numdice; i++) {
-    element.innerHTML += `
-            <img src="/images/dice${i}.png" alt="dice#${i}" id="dice${diceNum++}">
+    document.getElementById("diceGame").innerHTML += `
+            <img src="/images/dice${i}.png" alt="dice#${i}" id="dice${diceNum++}" >
       `;
   }
 
-  element.innerHTML += `
+  document.getElementById("diceGame").innerHTML += `
             <div id="buttons">
               <button id="btnRoll" class="rollButton text-white bg-primary">Roll Dice</button>
             </div>

@@ -55,7 +55,18 @@ title: User plays craps
         q-->>p: renderQuestion(element, params)
         deactivate q
         p-->>u: Display a question
-        u->>p: 
+        u->>p: Select an answer
+        p->>q: checkAnswer(value)
+        alt Answer is true
+            p->>p: submitScore(score)
+            p-->>u: Display success message
+        else Answer is False
+            p-->>u: Display failure message
+        end
+    else User wins the game
+        p->>p: evaluateStreak()
+    end
+
 
     deactivate p
 
