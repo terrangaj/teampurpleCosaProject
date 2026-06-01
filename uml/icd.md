@@ -1,4 +1,4 @@
-# Simplified Sequence Diagram : Shopper views a list of products
+# UML Class Diagram for Release 2
 
 ```mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
@@ -61,7 +61,7 @@ classDiagram
 
     class LeaderboardPage{
         +renderLeaderboard(element:HTMLElement,params:params[]):HTMLElement
-        
+
     }
 
     class LeaderboardList{
@@ -105,8 +105,25 @@ classDiagram
         +renderPersonalLbList(element, params):HTMLElement
     }
 
+    class SkillTestingQuestion {
+        <<component>>
+        +renderSkillTestingQuestion(element:HTMLElement, params):HTMLElement
+
+    }
+
+    class Fact{
+        <<component>>
+        +renderFact(element:HTMLElement, params):HTMLElement
+        +updateFact():String
+    }
+
+    class FactService{
+        <<service>>
+        +getFacts(category:String):Object
+    }
+
 %% Relationships
-Leaderboard-page --> leaderboard-list : implements 
+Leaderboard-page --> leaderboard-list : implements
 Leaderboard-page --> scores-service: uses
 LoginPage --> UserService : uses
 RegisterPage --> UserService : uses
