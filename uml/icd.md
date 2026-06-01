@@ -121,6 +121,19 @@ classDiagram
         +getFooterMessages():messages[]
     }
 
+    class profileEdit{
+        <<component>>
+        +changeProfilePicture(gamertag:String,imagePath:String)
+        +changeGamertag(oldGamertag:String,newGamertag:String)
+        +validateGamerTag(newGamertag:String): boolean
+    }
+
+    class ProfileEditService{
+        <<service>>
+        +modifyProfilePicture(gamertag:String,imagePath:String): boolean
+        +modifyGamertag(oldGamertag:String,newGamertag:String): boolean
+    }
+
 %% Relationships
 Leaderboard-page --> leaderboard-list : implements 
 Leaderboard-page --> scores-service: uses
