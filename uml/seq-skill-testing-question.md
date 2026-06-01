@@ -1,4 +1,4 @@
-# Simplified Sequence Diagram : User gets a fact and answers a skill testing question on Craps
+# Simplified Sequence Diagram : User views a fact and answers a skill testing question on Craps
 
 ```mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
@@ -10,7 +10,7 @@ title: User gets a fact and answers a skill testing question on Craps
 
     actor u as Player
     participant craps as CrapsPage<br><<view>>
-    participant f as Fact<br><<component>>
+    participant f as FactDisplay<br><<component>>
     participant stq as SkillTestingQuestion<br><<component>>
     participant fs as FactService<br><<service>>
     autonumber
@@ -43,7 +43,21 @@ title: User gets a fact and answers a skill testing question on Craps
 
     %% User completes the game and is prepared to submit score
     u->>craps: User gets new personal best
+    craps->>stq: showSkillTestingQuestion()
+    stq->>stq: getRandomQuestion()
+    stq-->>stq: questionObject:Object
 
+    u->>stq: User selects answer
+    stq->>stq: validateAnswer(answer)
+    stq-->>stq: correct:boolean
+    %% This is what showSkillTestingQuestion will return
+    stq-->>craps: correct:boolean
+    alt User selects correct answer
+        craps->>craps: Submits score
+    end
+    alt User selects incorrect answer
+        craps->>craps: Doesn't submit score
+    end
 
     deactivate stq
     deactivate craps

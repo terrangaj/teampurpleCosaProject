@@ -8,6 +8,7 @@ Purpose:     Displays and allows the user to play a game of Yahtzee Count.
 
 import renderYahtzeeScoreChart from "./components/yahtzee-score-chart.js";
 import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
+import renderSkillTestingQuestion from "./components/skill-testing-question.js";
 
 /**
  * YahtzeeCountPage Component - Acts like a "Page" and can be used in the router in main.js
@@ -24,12 +25,15 @@ export default function renderYahtzeeCountPage(
   // set the content of the element
   element.innerHTML = `
     <div>
+        <div id="skilltestingquestion">
+        </div>
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
         ${params.title}</h1>
         <input id="scoreInput" type="text" placeholder="Enter Score Here"/>
         <div id="scoreChart" class="">
         
         </div>
+        
     </div>
     `;
 
@@ -56,6 +60,10 @@ export default function renderYahtzeeCountPage(
   };
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
+  renderSkillTestingQuestion(document.getElementById("skilltestingquestion"));
+
+  const myModal = new bootstrap.Modal("#staticBackdrop");
+  myModal.show();
 
   //return the element in case it is needed for further logic
   return element;

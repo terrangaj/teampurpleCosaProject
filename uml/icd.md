@@ -108,10 +108,13 @@ classDiagram
     class SkillTestingQuestion {
         <<component>>
         +renderSkillTestingQuestion(element:HTMLElement, params):HTMLElement
+        +showSkillTestingQuestion():boolean
+        -getRandomQuestion(questions:Object):Object
+        -validateAnswer(answer:int):boolean
 
     }
 
-    class Fact{
+    class FactDisplay{
         <<component>>
         +renderFact(element:HTMLElement, params):HTMLElement
         +updateFact():String
