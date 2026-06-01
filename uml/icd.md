@@ -34,11 +34,6 @@ classDiagram
         +getPersonal(game): Array[]
     }
 
-    class UserList {
-        +registerUser(User[]:user)
-        +checkUser(email:string, password:string)
-    }
-
     class User {
         <<model>>
         id: string
@@ -68,10 +63,6 @@ classDiagram
         +renderLeaderboardList(element:HTMLElement,params:params[]):HTMLElement
     }
 
-    class ScoresService{
-        +getGlobalThree(game:String,params:params[]):score[]
-    }
-
     class YahtzeeCountPage {
         +renderYahtzeeCountPage(element:HTMLElement, title:String):HTMLElement
     }
@@ -86,12 +77,8 @@ classDiagram
         -buildScoreObject(score: int): Object
     }
 
-    class ScoreService {
+    class ScoresService {
         +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
-    }
-
-    class ProfilePage {
-        <<view>>
         +renderProfilePage(element:HTMLElement,title:string):HTMLElement
     }
 
@@ -109,6 +96,7 @@ classDiagram
     class PigPage {
         <<view>>
         +renderPigPage(element:HTMLElement, params:Object) HTMLElement
+        +
     }
 
     class BigPigPage {
@@ -117,15 +105,16 @@ classDiagram
     }
     
 %% Relationships
-Leaderboard-page --> leaderboard-list : implements 
-Leaderboard-page --> scores-service: uses
+LeaderboardPage --> LeaderboardList : implements 
+LeaderboardPage --> ScoresService: uses
 LoginPage --> UserService : uses
 RegisterPage --> UserService : uses
 YahtzeeCountPage --> YahtzeeScoreChart : uses
-YahtzeeCountPage --> ScoreService : uses
+YahtzeeCountPage --> ScoresService : uses
 NavBar <-- ProfilePage: layout
 PersonalLeaderboard <-- ProfilePage: layout
 ProfilePage --> UserService: fetches data
 UserService --> User: uses
+PigPage --> ScoresService
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```

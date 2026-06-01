@@ -11,6 +11,7 @@ title: User Plays Pig
     actor u as Player
     participant p as PigPage<br><<view>>
     participant d as DiceRoller<br><<component>>
+    participant s as ScoresService<br><<service>>
 
     u->>p: navigates to page
     activate p
@@ -35,10 +36,30 @@ title: User Plays Pig
     d-->>p: diceArray updated
     deactivate d
 
-    p->>p: scoreCheck()
-    activate p
-    p-->>p: result: "Win" | "Loss" | "Point set to N"
-    deactivate p
+    p->>p: checkDice()
+    alt Rolled a 1
+        p->>p: rollbackScore()
+    end
+
+    u->>p: Clicks hold button
+    alt User holds
+        alt Score Less Than 100
+            p->>p: holdScore(currScore)
+        end
+
+        alt Score Greater Than 100
+            p->>p: holdScore(currScore)
+            p->>p: calcScore(heldScore, totalTurns, totalHolds)
+            p->>p: modalWin()
+            p->>s: uploadPigScore(score)
+
+            alt User Logged In
+                s-->p: return true
+            else User Not Logged In
+                s-->p: return false
+            end
+        end
+    end
 
     p-->>u: Displays roll result
     deactivate p
