@@ -7,7 +7,21 @@
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 erDiagram
     CrapsGlobalScores {
-      int statId PK
+      int id PK
+      string userId FK
+      int score
+      date dateAchieved
+    }
+
+    PigGlobalScores {
+      int id PK
+      string userId FK
+      int score
+      date dateAchieved
+    }
+
+    BigPigGlobalScores {
+      int id PK
       string userId FK
       int score
       date dateAchieved

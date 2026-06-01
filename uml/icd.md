@@ -105,6 +105,17 @@ classDiagram
         +renderPersonalLbList(element, params):HTMLElement
     }
 
+
+    class PigPage {
+        <<view>>
+        +renderPigPage(element:HTMLElement, params:Object) HTMLElement
+    }
+
+    class BigPigPage {
+        <<view>>
+        +renderBigPigPage(element:HTMLElement, params:Object) HTMLElement
+    }
+    
 %% Relationships
 Leaderboard-page --> leaderboard-list : implements 
 Leaderboard-page --> scores-service: uses
