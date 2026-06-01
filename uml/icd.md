@@ -105,6 +105,22 @@ classDiagram
         +renderPersonalLbList(element, params):HTMLElement
     }
 
+    class Footer{
+        <<component>>
+        +messageInterval: int
+        +renderFooter(element:HTMLElement,params:Object):HTMLElement
+        +getMessage()
+        +showMessage()
+        +nextMessage(direction:int)
+        +assignEvent()
+        +pauseInterval()
+    }
+
+    class FooterService{
+        <<service>>
+        +getFooterMessages():messages[]
+    }
+
 %% Relationships
 Leaderboard-page --> leaderboard-list : implements 
 Leaderboard-page --> scores-service: uses
