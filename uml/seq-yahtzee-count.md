@@ -11,7 +11,7 @@ sequenceDiagram
     autonumber
 
     actor u as User
-    participant ycbp as YahtzeeCountBasicPage<br><<component>>
+    participant ycp as YahtzeeCountPage<br><<component>>
     participant ysc as YahtzeeScoreChart<br><<component>>
     participant dr as DiceRoller<br><<component>>
     participant sservice as ScoreService<br><<service>>
@@ -24,17 +24,27 @@ sequenceDiagram
     ycp->>ysc: renderYahtzeeScoreChart(element, score, addScore)
     activate ysc
 
-    ycp->>dr: createDiceRender(element, numdice, diceArray)
-    activate dr
-
     loop for each score category in score chart
         ysc->>ysc: createCategory(category)
         ysc-->>ysc: returns newCategory: HTMLElement
     end
-
+    
     ysc-->>ycp: renders Yahtzee Score Chart Component
 
+
+    ycp->>dr: createDiceRender(element, numdice, diceArray)
+    activate dr
+
+    dr-->>ycp: returns diceRoller: HTMLElement
+
+    ycp-->>ycp: renders Dice Roller Component
+
+
     ycp-->>u: Displays Yahtzee Count Page
+
+    u->>ycp: User rolls dice
+    ycp->>dr: rollDie()
+
 
     u->>ysc: User enters score in textbox
     u->>ysc: User clicks on category
