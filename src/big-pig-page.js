@@ -1,6 +1,8 @@
 "use strict";
 
 import createDiceRender from "./components/dice-roller.js";
+import renderLeaderboardList from "./components/leaderboard-list.js";
+import { getGlobalThree } from "./lib/scores-service.js";
 
 export default async function renderBigPigPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -19,11 +21,13 @@ export default async function renderBigPigPage(
     </div>
    
     <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
+      <div id="leaderBoard" class="border border-3 border-secondary rounded" style="">
+      </div>
       <div id="diceGame" class="border border-2 border-dark bg-light" style="width:550px">
       </div>
-      <div id="stats" class="float-end border border-2 border-dark bg-light ms-5 text-center " style="width:250px">
-        <h2 class="fw-bold">Stats:</h2>
-        <p id="streak">Current Win Streak: 0</p>
+      <div id="stats" class="float-end border border-2 border-primary bg-light ms-5 text-center " style="width:250px">
+        <h2 class="fw-bold">Current Turn</h2>
+        <p id="streak"></p>
       </div>
     </div>
    
@@ -72,17 +76,26 @@ export default async function renderBigPigPage(
         </div>
       </div>
   `;
+  const crapsScores = await getGlobalThree("craps-global-scores", {
+    sortOrder: "-score",
+    paging: { page: params.pageNum, limit: 3 },
+  });
 
-  let score = 0;
+  renderLeaderboardList(document.getElementById("leaderBoard"), {
+    scores: crapsScores,
+  });
+
   let gameActive = true;
-  let winStreak = 0;
-  let allTimeStreak = 0;
+  let currScore = 0;
+  let heldScore = 0;
+  let totalTurns = 0;
+  let totalHolds = 0;
 
   document.getElementById("stats").insertAdjacentHTML("beforeend", `<p id="allTime">All Time Win Streak: ${allTimeStreak}</p>`);
 
   const sharedParams = {
-    numdice:2,
-    diceArray: [1,2]
+    numdice:1,
+    diceArray: [1]
   };
  
 
@@ -92,36 +105,9 @@ export default async function renderBigPigPage(
   createDiceRender(document.getElementById("diceGame"), sharedParams);
 
   let count = 0;
-  const imgElement2 = document.getElementById("dice2");
-  imgElement2.addEventListener("load", () => {
+  const imgElement1 = document.getElementById("dice2");
+  imgElement1.addEventListener("load", () => {
     scoreCheck();
-
-    if (sharedParams.diceArray[0] !== 0) {
-      if (document.getElementById("prevRolls").childElementCount === 7) {
-        const parentDiv = document.getElementById("prevRolls");
-        parentDiv.children[1].remove();
-        parentDiv.children[1].remove();
-        for (let i = 0; i < sharedParams.diceArray.length; i++) {
-          let dice = sharedParams.diceArray[i];
-          document
-            .getElementById("prevRolls")
-            .insertAdjacentHTML(
-              "beforeend",
-              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="p-1"/>`,
-            );
-        }
-      } else {
-        for (let i = 0; i < sharedParams.diceArray.length; i++) {
-          let dice = sharedParams.diceArray[i];
-          document
-            .getElementById("prevRolls")
-            .insertAdjacentHTML(
-              "beforeend",
-              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="p-1"/>`,
-            );
-        }
-      }
-    }
     count++;
   });
 
@@ -170,70 +156,14 @@ export default async function renderBigPigPage(
 
   let firstRoll;
   function scoreCheck() {
-    if (count === 1) {
-      gameActive = true;
-      firstRoll = sharedParams.diceArray[0] + sharedParams.diceArray[1];
-      score += firstRoll;
-      if (
-        firstRoll === 7 ||
-        firstRoll === 11
-      ) {
-        gameActive = false;
-        winStreak++;
-        evaluateStreak();
-        streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalWin();
-
-      } else if (
-        firstRoll === 2 ||
-        firstRoll === 3 ||
-        firstRoll=== 12
-      ) {
-        gameActive = false;
-        winStreak = 0;
-        evaluateStreak();
-        streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalLose();
-      } else {
-        document.getElementById("score").innerHTML = `<p>Score: ${score}`;
-      }
-    } else {
-      if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === firstRoll) {
-        gameActive = false;
-        winStreak++;
-        evaluateStreak();
-        streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalWin();
-      } else if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === 7) {
-        gameActive = false;
-        winStreak = 0;
-        evaluateStreak();
-        streak.innerHTML = `Current Win Streak: ${winStreak}`;
-        modalLose();
-      }
     }
-    // if (!gameActive) {
-    //   document.getElementById("btnRoll").disabled = true;
-
-    //   const win = document.getElementById("Winner");
-    //   const craps = document.getElementById("Craps");
-
-    //   win.style.top = "50%";
-    //   win.style.left = "50%";
-    //   win.style.transform = "translate(-50, 300%)";
-    //   craps.style.top = "50%";
-    //   craps.style.left = "50%";
-    //   craps.style.transform = "translate(-50, 300%)";
-    // } else {
-    //   document.getElementById("btnRoll").disabled = false;
-    // }
-  }
 
   function resetGame(){
-    gameActive = true;
-    score = 0;
-    firstRoll = null;
-    count = 1;
+  let gameActive = true;
+  let currScore = 0;
+  let heldScore = 0;
+  let totalTurns = 0;
+  let totalHolds = 0;
 
     document.getElementById("score").innerHTML = `Score : ${score}`;
     document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>`;
@@ -262,7 +192,6 @@ export default async function renderBigPigPage(
   }
 
   //call to render the product-list component in the list-group ol element, pass the products to render in the params
-
   //return the element in case it is needed for further logic
   return element;
 }

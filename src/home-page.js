@@ -14,15 +14,19 @@ export default function renderHomePage(
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech Logo" />
         ${params.title}</h1>
     </div>
-    <div  class="container">
+    <div class="container">
         <div id="games" class="row">
             <div class="col">
                 <h2>Craps</h2>
-                <a id="crapsimage" href="/craps"><img src="/images/craps.png" /></a>
+                <a id="crapsimage" href="/craps"><img class="img-thumbnail"src="/images/craps.png" /></a>
+            </div>
+            <div class="col">
+                <h2>Pig</h2>
+                <a id="pigImage" href="/onepig"><img class="img-thumbnail"src="/images/pig.png" /></a>
             </div>
             <div class="col">
                 <h2>Yahtzee Count</h2>
-                <a id="yahtzeeimage" href="/yahtzeecountcheat"><img src="/images/yahtzee-count.png" /></a>
+                <a id="yahtzeeimage" href="/yahtzeecountcheat"><img class="img-thumbnail"src="/images/yahtzee-count.png" /></a>
             </div>
         </div>
     </div>

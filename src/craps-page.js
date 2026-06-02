@@ -86,9 +86,7 @@ export default async function renderCrapsPage(
   };
  
 
-  document
-    .getElementById("diceGame")
-    .insertAdjacentHTML("afterbegin", `<p id=score>Score: 0</p>`);
+  document.getElementById("diceGame").insertAdjacentHTML("afterbegin", `<p id=score>Score: 0</p>`);
   createDiceRender(document.getElementById("diceGame"), sharedParams);
 
   let count = 0;
