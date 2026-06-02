@@ -14,13 +14,18 @@
  */
 export default function createDiceRender(
   element = document.createElement("div"),
-  params = {diceArray: [0,0], doneRoll:function(){return;} }
+  params = {
+    diceArray: [0, 0],
+    lockable:false,
+    doneRoll: function () {
+      return;
+    },
+  },
 ) {
-
   let diceHTML = `<div class="d-flex flex-row align-items-center justify-content-center 2-100 gap-2 p-3 border border-2 rounded-3 border-primary position-relative" stlye="min-width:0" id="diceGame" >`;
-  for (let i =1; i<= params.diceArray.length; i++){
+  for (let i = 1; i <= params.diceArray.length; i++) {
     diceHTML += `
-    <div class="dice bg-white d-flex align-items-center justify-content-center p-2" style="flex:1 1 0;min-width:0;max-width:150px;aspect-ratio:1/1; " data-array-index="${i-1}" >
+    <div class="dice bg-white d-flex align-items-center justify-content-center p-2" style="flex:1 1 0;min-width:0;max-width:150px;aspect-ratio:1/1; " data-array-index="${i - 1}" >
     <img src="/images/dice${i}.png" alt="dice#${i}" id="dice${i}" style="object-fit:contain;" class="pe-none h-100 w-100">
     </div>`;
   }
@@ -29,26 +34,34 @@ export default function createDiceRender(
 
   element.innerHTML += diceHTML;
 
- element.innerHTML += `
+  element.innerHTML += `
     <div id="buttons" class="text-center px-3 pb-3 ">
     <button id="btnRoll" class="rollButton btn btn-primary w-100 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto" >Roll Dice</button>
     </div>
   `;
-  element.querySelectorAll(".dice").forEach((dice) => {
-        dice.addEventListener("click", ({target: dice})=>dice.classList.toggle('.locked'));
+
+  if (params.lockable) {
+    element.querySelectorAll(".dice").forEach((dice) => {
+      dice.addEventListener("click", ({ target: dice }) =>
+        dice.classList.toggle("locked"),
+      );
     });
-
-
+  }
 
   const btn = element.querySelector(".rollButton");
   btn.addEventListener("click", rollDie);
 
-  function rollDie(){
-    let unlocked = element.querySelectorAll(".dice:not(.locked)")
-    for (let i =1; i<=params.diceArray.length;i++){
-      let currentRoll = Math.floor(Math.random()*6) + 1;
-      document.getElementById(`dice${i}`).src=`/images/dice${currentRoll}.png`;
-      params.diceArray[i-1] = currentRoll;
+  function rollDie() {
+    let unlocked = element.querySelectorAll(".dice:not(.locked)");
+    let unlockedArr = Array.from(unlocked);
+    console.log(unlockedArr);
+    for (let i = 0; i < unlockedArr.length; i++) {
+      let currentDie = unlockedArr[i];
+      console.log(currentDie);
+      let currentRoll = Math.floor(Math.random() * 6) + 1;
+      currentDie.querySelector("img").src = `/images/dice${currentRoll}.png`;
+      params.diceArray[currentDie.getAttribute("data-array-index")] =
+        currentRoll;
     }
     params.doneRoll();
   }

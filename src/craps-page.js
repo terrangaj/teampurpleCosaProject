@@ -85,7 +85,8 @@ export default async function renderCrapsPage(
     );
 
   const sharedParams = {
-    diceArray: [1, 2,3],
+    diceArray: [1, 2],
+    lockable:false,
     doneRoll: function () {
       scoreCheck();
 
@@ -117,6 +118,7 @@ export default async function renderCrapsPage(
       }
       count++;
     },
+    
   };
 
   createDiceRender(document.getElementById("game"), sharedParams);
