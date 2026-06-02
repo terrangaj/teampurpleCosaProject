@@ -59,22 +59,26 @@ export default async function renderYahtzeeCountPage(
       return -1;
     },
     submitScore: function (scoreObject) {
+      stq.toggle();
       return uploadYahtzeeCountScore(scoreObject);
     },
   };
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
-  renderSkillTestingQuestion(document.getElementById("skilltestingquestion"));
 
-  const myModal = await new bootstrap.Modal(
-    document.getElementById("#staticBackdrop"),
-    {  },
-  );
-  myModal.show();
   let facts = await getFacts("French");
+  renderSkillTestingQuestion(
+    document.getElementById("skilltestingquestion"),
+    facts,
+  );
+
+  let stq = new bootstrap.Modal("#staticBackdrop");
+ 
+
   console.log(facts);
   renderFactDisplay(document.getElementById("fact"), facts);
 
   //return the element in case it is needed for further logic
   return element;
 }
+
