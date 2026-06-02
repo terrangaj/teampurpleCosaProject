@@ -9,7 +9,8 @@ Purpose:     Displays and allows the user to play a game of Yahtzee Count.
 import renderYahtzeeScoreChart from "./components/yahtzee-score-chart.js";
 import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
 import createDiceRender from "./components/dice-roller.js";
-import renderPersonalLeaderboard from "./components/personal-leaderboard.js";
+import renderLeaderboardList from "./components/leaderboard-list.js";
+import { getGlobalThree } from "./lib/scores-service.js";
 
 /**
  * YahtzeeCountBasicPage Component - Acts like a "Page" and can be used in the router in main.js
@@ -17,7 +18,7 @@ import renderPersonalLeaderboard from "./components/personal-leaderboard.js";
  * @param {*} element - HTML element target container
  * @param {*} params - optional values, objects or functions needed to render on the page
  */
-export default function renderYahtzeeCountBasicPage(
+export default async function renderYahtzeeCountBasicPage(
   element = document.createElement("div") /*default - new div element*/,
   params = {
     title: "Yahtzee Count",
@@ -29,14 +30,24 @@ export default function renderYahtzeeCountBasicPage(
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
         ${params.title}</h1>
 
-        <div id="diceRoller">
+        <div class="row">
+          <div class="col-4">
+            <div id="leaderBoard" class="border border-3 border-secondary rounded"></div>
+          </div>
 
-        <div id="leaderboard">
+          <div class="col">
+            <div id="diceRoller"> </div>
+          </div>
 
-        <input id="scoreInput" type="text" placeholder="Enter Score Here"/>
-        <div id="scoreChart" class="">
-        
+          <div class="col-3">
+            <input id="scoreInput" type="text" placeholder="Enter Score Here"/>
+            <div id="scoreChart"> </div>
+          </div>
+
         </div>
+
+        
+        
     </div>
     `;
 
@@ -46,7 +57,10 @@ export default function renderYahtzeeCountBasicPage(
     rolls: 0,
     numdice: 5,
     diceArray: [0, 0, 0, 0, 0],
-    savedDiceArray: [],
+    lockable: true,
+    doneRoll: function() {
+      //Keeps track of how many 1s are rolled, 2s are rolled, etc.
+    },
     addScore: function () {
       const PATTERN = /^\d+$/;
       let input = document.getElementById("scoreInput").value.trim();
@@ -66,9 +80,18 @@ export default function renderYahtzeeCountBasicPage(
     },
   };
 
+  const crapsScores = await getGlobalThree("craps-global-scores", {
+  sortOrder: "-score",
+  paging: { page: params.pageNum, limit: 3 },
+});
+
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
   createDiceRender(document.getElementById("diceRoller"), sharedParams);
-  renderPersonalLeaderboard(document.getElementById("leaderboard"))
+
+  renderLeaderboardList(document.getElementById("leaderBoard"), {
+  //replace crapsScores with whatever game
+  scores: crapsScores,
+});
   //return the element in case it is needed for further logic
   return element;
 }

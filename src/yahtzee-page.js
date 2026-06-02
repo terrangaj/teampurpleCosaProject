@@ -17,12 +17,12 @@ export default function renderYahtzeePage(
     <div  class="container">
         <div id="games" class="row align-items-center">
             <div class="col">
-                    <a id="yahtzeeBasic" class="btn btn-primary p-5" href="/yahtzeecountbasic">
+                    <a id="yahtzeeBasic" class="btn btn-primary p-5 rounded-5" href="/yahtzeecountbasic">
                         <h2>Basic</h2>
                     </a>
             </div>
             <div class="col">
-                <a id="yahtzeeCheat" href="/yahtzeecountcheat"><h2>Cheat</h2></a>
+                <a id="yahtzeeCheat" class="btn btn-primary p-5 rounded-5" href="/yahtzeecountcheat"><h2>Cheat</h2></a>
             </div>
         </div>
     </div>

@@ -55,7 +55,7 @@ export default function renderYahtzeeScoreChart(
   element.classList.add("rounded-5");
   element.classList.add("bg-body-secondary");
   element.innerHTML = `
-        <h2 class="text-center">Scores & Charts</h2>
+        <h2 class="text-center text-dark">Scores & Charts</h2>
         <h3 id="roundCount" class="text-center">Round 0/13</h2>
         <ul id="categories" class="list-group list-group-flush"></ul>
         <h3 id="totalScore" class="text-center">Current Total: 0</h2>
@@ -66,6 +66,7 @@ export default function renderYahtzeeScoreChart(
     // Create the category element
     let newCategory = createCategory(category);
 
+    newCategory.classList.add("text-dark");
     // Add the click listener that contains the logic for adding score.
     newCategory.addEventListener("click", function () {
       // First, make sure the element isn't score already.
