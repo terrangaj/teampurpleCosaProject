@@ -32,5 +32,4 @@ title: User logs into the website
         p-->>u: Gamer is logged in
     end
     deactivate p
-
 ```

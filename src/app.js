@@ -10,6 +10,8 @@ import renderLeaderboardPage from './leaderboard-page.js';
 import renderProfilePage from './profile-page.js';
 import renderLoginPage from './login-page.js';
 import renderRegisterPage from './register-page.js';
+import renderBigPigPage from './big-pig-page.js';
+import renderPigPage from './pig-page.js';
 
 const appElement = document.querySelector("#app");
 const navElement = document.querySelector(".navbar");
@@ -57,5 +59,7 @@ router
   .on('/login', (url) => renderLoginPage(appElement, {title: 'Login'}))
   .on('/register', (url) => renderRegisterPage(appElement, {title: 'Register'}))
   .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))
+  .on('/onepig', (url) => renderPigPage(appElement, {title: 'One Pig'}))
+  .on('/onebigpig', (url) => renderBigPigPage(appElement,{title:'One Big Pig'}))
   .on(() => renderHomePage(appElement, { title: "Dice Games" }))
   .resolve(); // execute the JS module to render the page

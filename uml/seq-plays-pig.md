@@ -63,5 +63,4 @@ title: User Plays Pig
 
     p-->>u: Displays roll result
     deactivate p
-
 ```
