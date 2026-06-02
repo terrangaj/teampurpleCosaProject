@@ -21,8 +21,7 @@ export default async function renderCrapsPage(
     <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
 
       <div id="stats" class="float-end border border-2 border-dark bg-light ms-5 text-center " style="width:250px">
-        <h2 class="fw-bold">Stats:</h2>
-        <p id="streak">Current Win Streak: 0</p>
+        <p id="streak" class="fw-bold mt-3">Current Win Streak: 0</p>
       </div>
     </div>
    
@@ -78,58 +77,62 @@ export default async function renderCrapsPage(
   let winStreak = 0;
   let allTimeStreak = 0;
 
-  document.getElementById("stats").insertAdjacentHTML("beforeend", `<p id="allTime">All Time Win Streak: ${allTimeStreak}</p>`);
+  document
+    .getElementById("stats")
+    .insertAdjacentHTML(
+      "beforeend",
+      `<p id="allTime" class="fw-bold">Personal Best: ${allTimeStreak}</p>`,
+    );
 
   const sharedParams = {
-    numdice:2,
-    diceArray: [1,2]
+    diceArray: [1, 2,3],
+    doneRoll: function () {
+      scoreCheck();
+
+      if (sharedParams.diceArray[0] !== 0) {
+        if (document.getElementById("prevRolls").childElementCount === 8) {
+          const parentDiv = document.getElementById("prevRolls");
+          parentDiv.children[2].remove();
+          parentDiv.children[2].remove();
+          for (let i = 0; i < sharedParams.diceArray.length; i++) {
+            let dice = sharedParams.diceArray[i];
+            document
+              .getElementById("prevRolls")
+              .insertAdjacentHTML(
+                "beforeend",
+                `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="p-1"/>`,
+              );
+          }
+        } else {
+          for (let i = 0; i < sharedParams.diceArray.length; i++) {
+            let dice = sharedParams.diceArray[i];
+            document
+              .getElementById("prevRolls")
+              .insertAdjacentHTML(
+                "beforeend",
+                `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="p-1"/>`,
+              );
+          }
+        }
+      }
+      count++;
+    },
   };
+
   createDiceRender(document.getElementById("game"), sharedParams);
 
   let count = 0;
-  const imgElement2 = document.getElementById("dice2");
-  imgElement2.addEventListener("load", () => {
-    scoreCheck();
-
-    if (sharedParams.diceArray[0] !== 0) {
-      if (document.getElementById("prevRolls").childElementCount === 8) {
-        const parentDiv = document.getElementById("prevRolls");
-        parentDiv.children[2].remove();
-        parentDiv.children[2].remove();
-        for (let i = 0; i < sharedParams.diceArray.length; i++) {
-          let dice = sharedParams.diceArray[i];
-          document
-            .getElementById("prevRolls")
-            .insertAdjacentHTML(
-              "beforeend",
-              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="p-1"/>`,
-            );
-        }
-      } else {
-        for (let i = 0; i < sharedParams.diceArray.length; i++) {
-          let dice = sharedParams.diceArray[i];
-          document
-            .getElementById("prevRolls")
-            .insertAdjacentHTML(
-              "beforeend",
-              `<img src="/images/dice${dice}.png" alt="${dice}" style="width:90px" class="p-1"/>`,
-            );
-        }
-      }
-    }
-    count++;
-  });
 
   document.getElementById("game").insertAdjacentHTML(
     "beforeend",
     `
   <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white bg-primary" id="btnTable">
   Rolls Table
-</button>`
+</button>`,
   );
 
   element.insertAdjacentHTML(
-    'beforeend',
+    "beforeend",
     `
       <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
@@ -146,16 +149,12 @@ export default async function renderCrapsPage(
             </div>
           </div>
         </div>
-      </div>`
+      </div>`,
   );
-
-
 
   document.getElementById("diceGame").classList.add("text-center");
   document.getElementById("buttons").classList.add("ms-2");
   document.getElementById("buttons").classList.add("mt-5");
-
- 
 
   document.getElementById("imgDiv").onclick = () => {
     document.getElementById("imgDiv").classList.add("invisible");
@@ -169,28 +168,21 @@ export default async function renderCrapsPage(
       gameActive = true;
       firstRoll = sharedParams.diceArray[0] + sharedParams.diceArray[1];
       score += firstRoll;
-      if (
-        firstRoll === 7 ||
-        firstRoll === 11
-      ) {
+      if (firstRoll === 7 || firstRoll === 11) {
         gameActive = false;
         winStreak++;
         evaluateStreak();
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
         modalWin();
-
-      } else if (
-        firstRoll === 2 ||
-        firstRoll === 3 ||
-        firstRoll=== 12
-      ) {
+      } else if (firstRoll === 2 || firstRoll === 3 || firstRoll === 12) {
         gameActive = false;
         winStreak = 0;
         evaluateStreak();
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
         modalLose();
       } else {
-        document.getElementById("score").innerHTML = `<p id="score">Point Value: ${score}</p>`;
+        document.getElementById("score").innerHTML =
+          `<p id="score">Point Value: ${score}</p>`;
       }
     } else {
       if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === firstRoll) {
@@ -207,24 +199,9 @@ export default async function renderCrapsPage(
         modalLose();
       }
     }
-    // if (!gameActive) {
-    //   document.getElementById("btnRoll").disabled = true;
-
-    //   const win = document.getElementById("Winner");
-    //   const craps = document.getElementById("Craps");
-
-    //   win.style.top = "50%";
-    //   win.style.left = "50%";
-    //   win.style.transform = "translate(-50, 300%)";
-    //   craps.style.top = "50%";
-    //   craps.style.left = "50%";
-    //   craps.style.transform = "translate(-50, 300%)";
-    // } else {
-    //   document.getElementById("btnRoll").disabled = false;
-    // }
   }
 
-  function resetGame(){
+  function resetGame() {
     gameActive = true;
     score = 0;
     firstRoll = null;
@@ -234,26 +211,25 @@ export default async function renderCrapsPage(
     document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>
     <p id="score">Point Value: ${score}</p>`;
     document.getElementById("btnRoll").disabled = false;
-
   }
 
   document.getElementById("resetWin").addEventListener("click", resetGame);
   document.getElementById("resetLose").addEventListener("click", resetGame);
 
-  function evaluateStreak(){
-    if (winStreak >= allTimeStreak){
-    allTimeStreak = winStreak;
+  function evaluateStreak() {
+    if (winStreak >= allTimeStreak) {
+      allTimeStreak = winStreak;
 
-    document.getElementById("allTime").innerHTML = `All Time Win Streak: ${allTimeStreak}`;
+      document.getElementById("allTime").innerHTML =
+        `All Time Win Streak: ${allTimeStreak}`;
     }
- 
   }
 
-  function modalWin(){
+  function modalWin() {
     document.getElementById("winner").click();
   }
 
-  function modalLose(){
+  function modalLose() {
     document.getElementById("loser").click();
   }
 
