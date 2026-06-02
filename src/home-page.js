@@ -22,7 +22,7 @@ export default function renderHomePage(
             </div>
             <div class="col">
                 <h2>Yahtzee Count</h2>
-                <a id="yahtzeeimage" href="/yahtzeecountcheat"><img src="/images/yahtzee-count.png" /></a>
+                <a id="yahtzeeimage" href="/yahtzeecount"><img src="/images/yahtzee-count.png" /></a>
             </div>
         </div>
     </div>

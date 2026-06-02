@@ -11,6 +11,7 @@ import renderLeaderboardPage from './leaderboard-page.js';
 import renderProfilePage from './profile-page.js';
 import renderLoginPage from './login-page.js';
 import renderRegisterPage from './register-page.js';
+import renderYahtzeePage from './yahtzee-page.js';
 
 const appElement = document.querySelector("#app");
 const navElement = document.querySelector(".navbar");
@@ -58,6 +59,7 @@ router
   .on('/login', (url) => renderLoginPage(appElement, {title: 'Login'}))
   .on('/register', (url) => renderRegisterPage(appElement, {title: 'Register'}))
   .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))
-  .on('/yahtzeecount', (url) => renderYahtzeeCountBasicPage(appElement,{title:'Yahtzee Count'}))
+  .on('/yahtzeecountbasic', (url) => renderYahtzeeCountBasicPage(appElement,{title:'Yahtzee Count'}))
+  .on('/yahtzeecount', (url) => renderYahtzeePage(appElement,{title:'Yahtzee Count'}))
   .on(() => renderHomePage(appElement, { title: "Dice Games" }))
   .resolve(); // execute the JS module to render the page
