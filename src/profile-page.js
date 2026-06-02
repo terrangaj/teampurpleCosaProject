@@ -7,6 +7,7 @@
  */
 
 import renderPersonalLeaderboard from "./components/personal-leaderboard"
+import { modifyGamertag } from "./lib/profile-edit-service";
 
 import { getUser } from "./lib/user-service";
 import { getPersonal } from "./lib/user-service";
@@ -35,9 +36,29 @@ export default async function renderProfilePage(
     <div id='profile' class="d-flex justify-content-center align-items-center">
         <img src='images/${user.profilePicture}.png' class="mw-75"/>
         <div class="align-items-left"> 
-          <h4 class="text-danger">${user.isAdmin === 1 ? "Administrator Account" : ""}</h4>
-          <h2>${user.gamerTag}</h2>
-          <h4>${user.email}</h4>
+        <h4 class="text-danger">${user.isAdmin === 1 ? "Administrator Account" : ""}</h4>
+        <h2>${user.gamerTag}<img src="images/edit.png" class="btn" data-bs-toggle="modal" data-bs-target="#staticBackdrop"></img></h2>
+
+            <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Edit Gamertag</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                <label for="gamerTag"><strong>New Gamertag:</strong></label>
+                <div><input id="gamerTag" type /></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button id="editGamertag" type="button" class="btn btn-primary">Save</button>
+                </div>
+                </div>
+            </div>
+            </div>
+        <h4>${user.email}</h4>
         </div>
     </div>
     <hr width="100%" size="5" color="purple">
@@ -64,6 +85,18 @@ export default async function renderProfilePage(
 
     renderPersonalLeaderboard(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
     renderPersonalLeaderboard(document.querySelector('#CrapsList'), { scores: crapsScores});
+
+
+    const editGamertag = document.getElementById("editGamertag");
+    const gamertagInput = document.getElementById("gamerTag");
+
+    editGamertag.addEventListener("click", async () => {
+        const newTag = gamertagInput.value;
+        console.log(newTag);
+        console.log(await modifyGamertag(user.name, newTag));
+    });
+
+    
 
     return element;
 }

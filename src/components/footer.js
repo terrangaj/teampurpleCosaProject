@@ -36,12 +36,12 @@ export default async function renderFooter(
     <div class="py-5 bg-white extra-space"></div>
     <footer class="fixed-bottom">
       <div class="container-fluid py-5 bg-primary bg-footer position-relative">
-          <div id="textBox" class="pt-2 pb-2 px-4 bg-white rounded-3 position-absolute top-50 start-50 translate-middle">
+          <div class="pt-2 pb-2 px-4 bg-white rounded-3 position-absolute top-50 start-50 translate-middle">
             <img id="arrowLeft" class="pe-3" src="/images/Arrow left-circle.png" />
-              <a class="text-primary 
+              <a id="text" class="text-primary
               link-offset-2 link-offset-3-hover link-underline link-underline-opacity-0 link-underline-opacity-100-hover" 
               href="${link}" target="_blank">
-              <strong>${messageText}</strong>
+              <strong id="message">${messageText}</strong>
               </a>
             <img id="arrowRight" class="ps-3" src="/images/Arrow right-circle.png" />
           </div>
@@ -53,7 +53,8 @@ export default async function renderFooter(
   let interval = setInterval(getMessage, messageInterval);
 
   //Textbox to be updated every cycling
-  const textBox = document.getElementById("textBox");
+  const text = document.getElementById("text");
+  const msg = document.getElementById("message");
 
   //Assign event listener
   assignEvent();
@@ -77,17 +78,8 @@ export default async function renderFooter(
      */
 
   function showMessage() {
-    textBox.innerHTML = `
-          <img id="arrowLeft" class="pe-3" src="/images/Arrow left-circle.png" />
-            <a class="text-primary 
-            link-offset-2 link-offset-3-hover link-underline link-underline-opacity-0 link-underline-opacity-100-hover" 
-            href="${link}" target="_blank">
-            <strong>${messageText}</strong>
-            </a>
-          <img id="arrowRight" class="ps-3" src="/images/Arrow right-circle.png" />
-          `;
-    // console.log(messageNum);
-    assignEvent();
+    text.href = link;
+    msg.innerText = messageText;
   }
 
   /**
@@ -116,7 +108,6 @@ export default async function renderFooter(
   /**
      * Assigns event listeners to the arrow image elements
      * Event listeners have to be reassigned every time textbox is updated
-     * TODO: Refactoring Code: Could also just have the actual text be updated in showMessage() so event listeners don't have to be re-added
      */
 
   function assignEvent() {
