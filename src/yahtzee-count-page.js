@@ -9,6 +9,8 @@ Purpose:     Displays and allows the user to play a game of Yahtzee Count.
 import renderYahtzeeScoreChart from "./components/yahtzee-score-chart.js";
 import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
 import renderSkillTestingQuestion from "./components/skill-testing-question.js";
+import { getFacts } from "./lib/fact-service.js";
+import renderFactDisplay, { updateFact } from "./components/fact-display.js";
 
 /**
  * YahtzeeCountPage Component - Acts like a "Page" and can be used in the router in main.js
@@ -16,7 +18,7 @@ import renderSkillTestingQuestion from "./components/skill-testing-question.js";
  * @param {*} element - HTML element target container
  * @param {*} params - optional values, objects or functions needed to render on the page
  */
-export default function renderYahtzeeCountPage(
+export default async function renderYahtzeeCountPage(
   element = document.createElement("div") /*default - new div element*/,
   params = {
     title: "Yahtzee Count Cheat",
@@ -34,6 +36,7 @@ export default function renderYahtzeeCountPage(
         
         </div>
         
+        <div id="fact"></div>
     </div>
     `;
 
@@ -49,6 +52,7 @@ export default function renderYahtzeeCountPage(
         input = parseInt(input);
         this.score += input;
         document.getElementById("scoreInput").value = "";
+        updateFact(document.getElementById("fact"));
         return input;
       }
       // If the RegEx fails, return -1 to indicate it failed.
@@ -62,8 +66,14 @@ export default function renderYahtzeeCountPage(
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
   renderSkillTestingQuestion(document.getElementById("skilltestingquestion"));
 
-  const myModal = new bootstrap.Modal("#staticBackdrop");
+  const myModal = await new bootstrap.Modal(
+    document.getElementById("#staticBackdrop"),
+    {  },
+  );
   myModal.show();
+  let facts = await getFacts("French");
+  console.log(facts);
+  renderFactDisplay(document.getElementById("fact"), facts);
 
   //return the element in case it is needed for further logic
   return element;
