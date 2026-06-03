@@ -35,7 +35,7 @@ export default function createDiceRender(
 
   diceHTML += `
     <div id="buttons" class="text-center px-3 pb-3 ">
-    <button id="btnRoll" class="rollButton btn btn-primary w-100 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto" >Roll Dice</button>
+    <button id="btnRoll" class="rollButton btn btn-primary w-100 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto" >Roll</button>
     </div>
   `;
 

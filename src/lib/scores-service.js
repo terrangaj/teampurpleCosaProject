@@ -47,27 +47,27 @@ export async function getGlobalThree(game, params={}){
  * @returns
  */
 export async function uploadCrapsScore(score) {
-  const user = JSON.parse(localStorage.getItem("currentUser"));
-  if (user === null) {
+  const User = JSON.parse(localStorage.getItem("currentUser"));
+  if (User === null) {
     return false;
   } else {
-    const id = user.id;
-    const gamerTag = user.gamerTag;
-    const avatar = user.profilePicture;
-    const User = {
+    const id = User.id;
+    const gamerTag = User.gamerTag;
+    const profilePicture = User.profilePicture;
+    const user = {
       id: id,
       gamerTag: gamerTag,
-      avatar: avatar,
+      profilePicture: profilePicture,
     };
 
     let dateAchieved = new Date();
     dateAchieved = dateAchieved.toISOString().split('T')[0];
-    const result = await fetch("/api/CrapsGlobalScores", {
+    const result = await fetch("/api/craps-global-scores", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ id, User, score, dateAchieved }),
+      body: JSON.stringify({ id, user, score, dateAchieved }),
     });
     if (!result.ok) {
       return false;

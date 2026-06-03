@@ -7,7 +7,7 @@
         "gamerTag": "sigma_rizzler",
         "profilePicture": "bison"
       },
-      "score": 200,
+      "score": 1,
       "dateAchieved": "2026-05-11"
     },
     {
@@ -17,7 +17,7 @@
         "gamerTag": "dice_demon",
         "profilePicture": "elephant"
       },
-      "score": 450,
+      "score": 2,
       "dateAchieved": "2026-05-09"
     },
     {
@@ -27,7 +27,7 @@
         "gamerTag": "neon_shooter",
         "profilePicture": "squirrel"
       },
-      "score": 310,
+      "score": 3,
       "dateAchieved": "2026-05-07"
     },
     {
@@ -37,7 +37,7 @@
         "gamerTag": "snake_eyes_sam",
         "profilePicture": "elephant"
       },
-      "score": 575,
+      "score": 0,
       "dateAchieved": "2026-05-03"
     },
     {
@@ -47,8 +47,478 @@
         "gamerTag": "double_down_dan",
         "profilePicture": "tiger"
       },
-      "score": 130,
+      "score": 0,
       "dateAchieved": "2026-04-30"
+    },
+    {
+      "id": "Oygs4mB4kmQ",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 2,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "IodFAMJD64o",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "aQV_Ln6YMnQ",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "oqw9GvCybIk",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "8K437la8LLY",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "Ts-14OI0kPE",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "tSAFncuo5jI",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "9mLfwVTc00Q",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "TaCGZFHUAXM",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "PfD4u3S_3cs",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "eH9P80EUw4Q",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "xEEQwhqIIsg",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "b1i3vOO3LDw",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "2mw-Et1meks",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "gyHCS5DKGPU",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "P_VWIx58EOY",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "7-nsZGNuk3E",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "sn4ra2ARQG0",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "Ks1GUJkiEx0",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "1KLeHuWAQds",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "90xcH9PSRaY",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 2,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "2xvAQEvNMFY",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 3,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "g9O7HAR14Io",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "T6KDkKxH3JU",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "AuIfNEnFH2w",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "9jcGdt2NqqQ",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "N_R9g7M8vpY",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "iEkhK0lmzVQ",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 3,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "X2TpXU1m2n4",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "s82IhtT4McA",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "RRfyijCE08g",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "S895pNVrARg",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "hMqr9f13exg",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "GndXIRllZR4",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "T8rikS5Qwa8",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "dlvZA2oVRwQ",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 2,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "eKcdmhtgMdI",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "C0WNKYJGPoM",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "_R99DwR2IrE",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "8kkkWYQ6ATc",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "mLEpwMhggBw",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "AVEQslk7Nc0",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 4,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "VynqUZWgw1M",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "pKGKrHQMq0U",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "mTbjWOHoK3k",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "lXFvv6fBWkQ",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 2,
+      "dateAchieved": "2026-06-03"
+    },
+    {
+      "id": "WUoL2D3qLW4",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-03"
     }
   ],
   "yahtzee-count-global-scores": [

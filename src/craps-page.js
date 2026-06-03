@@ -12,8 +12,28 @@ export default async function renderCrapsPage(
   // set the content of the element
   element.innerHTML = `
     <div>
-        <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}</h1>
-        <div></div>
+        <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}
+        <img src="/images/q-icon.svg" class="rounded helpIcon" alt="help" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+              <div class="offcanvas-header">
+                <h5 id="offcanvasRightLabel" class="fs-1">Rules</h5>
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-body fs-5 text-center">
+                1. Craps is played in rounds. </br>
+                </br>
+                2. Each round is separated into two phases. </br>
+                </br>
+                3. The first phase is the come-out. in this phase you will roll 2 dice. If you roll a 2,3 or 12 you have ‘craps’ which automatically loses you the round. if a 7 or 11 is rolled this is called a ‘natural’ which results in winning the round. </br>
+                </br>
+                4. Any other roll in the first phase will establish your ‘points’ meaning that the rolled number is the amount of points you now have. </br>
+                </br>
+                5. The second phase will now start. During this phase the shooter will keep rolling their dice until they roll the same number as the point value then you win the round. (ex: If you rolled a 5 in the first phase your points is 5. if you roll another 5 in the second phase you win). </br>
+                </br>
+                6. If the shooter rolls a 7 during the second phase they will lose the round and will not be able to re roll for that round. </br>
+              </div>
+            </div>
+        </h1>
     </div>
 
     <div class="position-relative invisible z-100" id="imgDiv">
@@ -48,39 +68,39 @@ export default async function renderCrapsPage(
     </div>
 
 
-    <div class="modal fade" id="modalWin" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <h1>WINNER!</h1>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
-            </div>
-          </div>
+    <div class="modal fade " id="modalWin" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">You Win!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+                <h1>WINNER!</h1>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
         </div>
       </div>
-
-      <div class="modal fade" id="modalLose" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <h1>Craps! You lose!</h1>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetLose">Reset</button>
-            </div>
-          </div>
+    </div>
+  </div>
+   
+ 
+      <div class="modal fade " id="modalLose" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">Craps!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+                <h1>Craps! You lose!</h1>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetLose">Reset</button>
         </div>
       </div>
+    </div>
   `;
 
   let score = 0;
@@ -184,10 +204,12 @@ export default async function renderCrapsPage(
         modalWin();
       } else if (firstRoll === 2 || firstRoll === 3 || firstRoll === 12) {
         gameActive = false;
+        uploadCrapsScore(winStreak);
         winStreak = 0;
         evaluateStreak();
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
         modalLose();
+        
       } else {
         document.getElementById("pointValue").innerHTML =
           `<p id="pointValue">Point Value: ${score}</p>`;
@@ -201,10 +223,12 @@ export default async function renderCrapsPage(
         modalWin();
       } else if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === 7) {
         gameActive = false;
+        uploadCrapsScore(winStreak);
         winStreak = 0;
         evaluateStreak();
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
         modalLose();
+        
       }
     }
   }
@@ -239,7 +263,7 @@ export default async function renderCrapsPage(
 
   function modalLose() {
     document.getElementById("loser").click();
-    uploadCrapsScore(winStreak);
+    
   }
 
   // render the leaderboard in
