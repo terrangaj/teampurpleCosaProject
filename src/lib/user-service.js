@@ -146,3 +146,29 @@ export async function register(email, password, gamerTag, profilePicture)
         { return null }
     return await result.json();
 }
+
+
+
+export async function modifyGamertag(oldGamertag, newGamertag)
+{
+   const result =  await fetch(`api/users?gamerTag:contains=${oldGamertag}`); 
+   const users = await result.json();
+   if(users.length === 0)
+   {
+        return false;
+   }
+
+   const user = users[0];
+   user.gamerTag = newGamertag;
+
+   const updateResult =  await fetch(`api/users/${user.id}`,
+   {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
+    });
+
+    return updateResult.ok;
+}

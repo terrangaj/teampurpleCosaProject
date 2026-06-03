@@ -90,10 +90,10 @@ export default async function renderProfilePage(
     const editGamertag = document.getElementById("editGamertag");
     const gamertagInput = document.getElementById("gamerTag");
 
-    editGamertag.addEventListener("click", async () => {
+    editGamertag.addEventListener("click",  () => {
         const newTag = gamertagInput.value;
         console.log(newTag);
-        console.log(await modifyGamertag(user.name, newTag));
+        console.log(modifyGamertag(user.name, newTag));
     });
 
     
