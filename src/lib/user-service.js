@@ -37,6 +37,8 @@ export async function getUser() {
 
 
 
+
+
 /**
  * This function clears the local storage and sends them to the 
  * home page
@@ -87,6 +89,8 @@ export async function getPersonal(game) {
 
     //The if statement will be used to determin how a game is sorted by score with ascending or decending
     //TODO add more games to the statement to determine the sort order
+
+    //TODO: add username to parameter, can specify the top 3, use and modify getGlobalLeaderboard
     if (game === "yahtzee-count-global-scores" || game === "craps-global-scores") {
         gameScores = await getGlobal( game, {sortOrder: '-score'});
     }
@@ -112,6 +116,14 @@ export async function getPersonal(game) {
  */
 export async function login(email, password){
     const result = await fetch(`/api/users?email:eq=${encodeURIComponent(email)}&password:eq=${encodeURIComponent(password)}`);
+    if (!result.ok) { return [] }
+    return await result.json();
+}
+
+
+export async function getLocalUser(email)
+{
+    const result = await fetch(`/api/users?email:eq=${encodeURIComponent(email)}`);
     if (!result.ok) { return [] }
     return await result.json();
 }
@@ -148,9 +160,17 @@ export async function register(email, password, gamerTag, profilePicture)
 }
 
 
-
+/**
+ * This method will take in two strings. an oldgamertag and the new gamertag that you want to
+ * update to. It will send a fetch and then modify the api user gamertag with the new one with a PUT
+ * @param {string} oldGamertag 
+ * @param {string} newGamertag 
+ * @returns 
+ */
 export async function modifyGamertag(oldGamertag, newGamertag)
 {
+    console.log(oldGamertag);
+    console.log(newGamertag);
    const result =  await fetch(`api/users?gamerTag:contains=${oldGamertag}`); 
    const users = await result.json();
    if(users.length === 0)
@@ -172,3 +192,38 @@ export async function modifyGamertag(oldGamertag, newGamertag)
 
     return updateResult.ok;
 }
+
+/**
+ * This method will take in the oldgamertag and the new avatar to update the user api to.
+ * It will preform a fetch and a modify with PUT
+ * @param {String} gamertag 
+ * @param {String} avatar 
+ * @returns 
+ */
+export async function modifyAvatar(gamertag, avatar)
+{
+    console.log(gamertag);
+    console.log(avatar);
+   const result =  await fetch(`api/users?gamerTag:contains=${gamertag}`); 
+   const users = await result.json();
+   if(users.length === 0)
+   {
+        return false;
+   }
+
+   const user = users[0];
+   user.profilePicture = avatar;
+
+   const updateResult =  await fetch(`api/users/${user.id}`,
+   {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
+    });
+
+    return updateResult.ok;
+}
+
+

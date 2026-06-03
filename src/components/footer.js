@@ -1,17 +1,16 @@
-import { getFooterMessages } from "../lib/footer-service";
+import { getFooterMessages } from "../lib/messages-service";
 
 //CHANGE TIME INTERVAL HERE
 
 let messageInterval = 10000;
-
 
 /**
  * Footer Component - a reuseable component that can be injected many times on the different "Pages"
  * Render function to inject content into an HTML element
  * @param {*} element - css selector of element to inject content
  * @param {*} params - optional values, objects or functions needed to render on the page
- * 
- * 
+ *
+ *
  * Bootstrap Reference: https://getbootstrap.com/docs/5.0/examples/sticky-footer/
  */
 
@@ -21,6 +20,7 @@ export default async function renderFooter(
 ) {
   //call api fetch to grab messages to cycle through (done only once when footer is rendered)
 
+  //TODO: do not call the fetch on the component, call it on the app.js
   let messages = await getFooterMessages();
   let messageNum = 0;
   let messageText = messages[messageNum].message;
@@ -73,9 +73,9 @@ export default async function renderFooter(
   }
 
   /**
-     * Update the footer textbox with the footer message
-     * Reassigns the event listeners on the arrow images
-     */
+   * Update the footer textbox with the footer message
+   * Reassigns the event listeners on the arrow images
+   */
 
   function showMessage() {
     text.href = link;
@@ -83,9 +83,9 @@ export default async function renderFooter(
   }
 
   /**
-     * Cycle through messages with arrows
-     * @param {int: 0 for left, > 0 for right} direction 
-     */
+   * Cycle through messages with arrows
+   * @param {int: 0 for left, > 0 for right} direction
+   */
 
   function nextMessage(direction) {
     if (direction === 0) {
@@ -106,9 +106,9 @@ export default async function renderFooter(
   }
 
   /**
-     * Assigns event listeners to the arrow image elements
-     * Event listeners have to be reassigned every time textbox is updated
-     */
+   * Assigns event listeners to the arrow image elements
+   * Event listeners have to be reassigned every time textbox is updated
+   */
 
   function assignEvent() {
     //LEFT ARROW
@@ -122,9 +122,9 @@ export default async function renderFooter(
   }
 
   /**
-     * Restarts the time interval for automatic message cycling
-     * For every time a message is cycled manually
-     */
+   * Restarts the time interval for automatic message cycling
+   * For every time a message is cycled manually
+   */
 
   function pauseInterval() {
     clearInterval(interval);
