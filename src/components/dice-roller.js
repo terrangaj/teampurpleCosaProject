@@ -22,7 +22,8 @@ export default function createDiceRender(
     },
   },
 ) {
-  let diceHTML = `<div class="d-flex flex-row align-items-center justify-content-center 2-100 gap-2 p-3 border border-2 rounded-3 border-primary position-relative" stlye="min-width:0" id="diceGame" >`;
+  let diceHTML = `<div class="d-flex flex-column">`;
+  diceHTML += `<div class="d-flex flex-row align-items-center justify-content-center 2-100 gap-2 p-3 border border-2 rounded-3 border-secondary position-relative" stlye="min-width:0" id="diceGame" >`;
   for (let i = 1; i <= params.diceArray.length; i++) {
     diceHTML += `
     <div class="dice bg-white d-flex align-items-center justify-content-center p-2" style="flex:1 1 0;min-width:0;max-width:150px;aspect-ratio:1/1; " data-array-index="${i - 1}" >
@@ -32,13 +33,15 @@ export default function createDiceRender(
 
   diceHTML += `</div>`;
 
-  element.innerHTML += diceHTML;
-
-  element.innerHTML += `
+  diceHTML += `
     <div id="buttons" class="text-center px-3 pb-3 ">
     <button id="btnRoll" class="rollButton btn btn-primary w-100 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto" >Roll Dice</button>
     </div>
   `;
+
+  diceHTML += `</div>`;
+
+  element.innerHTML += diceHTML;
 
   if (params.lockable) {
     element.querySelectorAll(".dice").forEach((dice) => {
@@ -54,10 +57,8 @@ export default function createDiceRender(
   function rollDie() {
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
-    console.log(unlockedArr);
     for (let i = 0; i < unlockedArr.length; i++) {
       let currentDie = unlockedArr[i];
-      console.log(currentDie);
       let currentRoll = Math.floor(Math.random() * 6) + 1;
       currentDie.querySelector("img").src = `/images/dice${currentRoll}.png`;
       params.diceArray[currentDie.getAttribute("data-array-index")] =

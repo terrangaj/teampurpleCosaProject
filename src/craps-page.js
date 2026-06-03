@@ -1,6 +1,9 @@
 "use strict";
 
 import createDiceRender from "./components/dice-roller.js";
+import renderLeaderboardList from "./components/leaderboard-list.js";
+import {getGlobalThree} from "./lib/scores-service.js";
+import {uploadCrapsScore} from "./lib/scores-service.js";
 
 export default async function renderCrapsPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -12,25 +15,33 @@ export default async function renderCrapsPage(
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}</h1>
         <div></div>
     </div>
-   
 
     <div class="position-relative invisible z-100" id="imgDiv">
       <img src="/images/craps-table.png" class="position-absolute z-100"  id="imgTable"/>
     </div>
    
-    <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
-
-      <div id="stats" class="float-end border border-2 border-dark bg-light ms-5 text-center " style="width:250px">
-        <p id="streak" class="fw-bold mt-3">Current Win Streak: 0</p>
+    <div class="d-flex mt-5 z-0 justify-content-center" id="game">
+      <div id="leftColumn" class="d-flex flex-column me-5">
+        <div id="leaderboardArea" class="border border-2 border-secondary rounded p-2">
+          <h5 class="text-center fw-semibold mb-2">Leaderboard</h5>
+          <ol id="leaderboardArea" class="list-group list-group-numbered"></ol>
+        </div>  
+      </div>
+      <div id="diceGame" > </div>
+      <div id="rightColumn" class="d-flex flex-column ms-5 align-self-start">
+        <div id="stats" class="border border-2 border-secondary rounded bg-light text-center" style="width:250px">
+          <h2 class="fw-bold">Stats:</h2>
+          <p id="streak" class="fw-bold">Current Win Streak: 0</p>
+        </div>
+        <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white bg-primary mt-3 rounded fw-bold" id="btnTable">
+          Rolls Table
+        </button>
+        <div id="prevRolls" class="border border-2 border-secondary rounded text-center mt-3" style="width:250px">
+          <h2>Rolls:</h2>
+        </div>
       </div>
     </div>
    
-
-    <div id="prevRolls" class="border border-2 border-dark bg-primary: grey fixed-bottom mb-5 ms-5 text-center" style="width:250px">
-      <h2>Rolls:</h2>
-      <p id="score">Point Value: 0</p>
-    </div>
-
     <div class="invisible">
       <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="winner"></button>
       <button type="button" data-bs-toggle="modal" data-bs-target="#modalLose" id="loser"></button>
@@ -121,17 +132,12 @@ export default async function renderCrapsPage(
     
   };
 
-  createDiceRender(document.getElementById("game"), sharedParams);
+  document.getElementById("prevRolls")
+  .insertAdjacentHTML("beforeend", `<p id="pointValue" class="fw-bold fs-5 border-top border-2 border-secondary mt-2 pt-2">Point Value: 0</p>`)
+
+  createDiceRender(document.getElementById("diceGame"), sharedParams);
 
   let count = 0;
-
-  document.getElementById("game").insertAdjacentHTML(
-    "beforeend",
-    `
-  <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white bg-primary" id="btnTable">
-  Rolls Table
-</button>`,
-  );
 
   element.insertAdjacentHTML(
     "beforeend",
@@ -156,7 +162,7 @@ export default async function renderCrapsPage(
 
   document.getElementById("diceGame").classList.add("text-center");
   document.getElementById("buttons").classList.add("ms-2");
-  document.getElementById("buttons").classList.add("mt-5");
+  document.getElementById("buttons").classList.add("mt-2");
 
   document.getElementById("imgDiv").onclick = () => {
     document.getElementById("imgDiv").classList.add("invisible");
@@ -183,8 +189,8 @@ export default async function renderCrapsPage(
         streak.innerHTML = `Current Win Streak: ${winStreak}`;
         modalLose();
       } else {
-        document.getElementById("score").innerHTML =
-          `<p id="score">Point Value: ${score}</p>`;
+        document.getElementById("pointValue").innerHTML =
+          `<p id="pointValue">Point Value: ${score}</p>`;
       }
     } else {
       if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === firstRoll) {
@@ -209,9 +215,9 @@ export default async function renderCrapsPage(
     firstRoll = null;
     count = 1;
 
-    document.getElementById("score").innerHTML = `Point Value: ${score}`;
+    document.getElementById("pointValue").innerHTML = `Point Value: ${score}`;
     document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>
-    <p id="score">Point Value: ${score}</p>`;
+    <p id="pointValue">Point Value: ${score}</p>`;
     document.getElementById("btnRoll").disabled = false;
   }
 
@@ -233,9 +239,15 @@ export default async function renderCrapsPage(
 
   function modalLose() {
     document.getElementById("loser").click();
+    uploadCrapsScore(winStreak);
   }
 
-  //call to render the product-list component in the list-group ol element, pass the products to render in the params
+  // render the leaderboard in
+  const crapsScores = await getGlobalThree("craps-global-scores", {
+    sortOrder: "-score",
+    paging: {page: params.pageNum, limit: 3},
+  });
+  renderLeaderboardList(document.querySelector("#leaderboardArea"), {scores: crapsScores });
 
   //return the element in case it is needed for further logic
   return element;

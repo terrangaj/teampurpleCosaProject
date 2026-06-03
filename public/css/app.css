@@ -61,10 +61,6 @@
   --bs-btn-active-color: #fff;
 }
 
-.bg-primary {
-  background-color: #701da0 !important;
-}
-
 .text-primary {
   color: #6f42c1 !important;
 }
@@ -81,3 +77,4 @@
 .locked img{
   opacity:.3;
 }
+
