@@ -1,7 +1,14 @@
 import { getFooterMessages } from "../lib/messages-service";
 
-//CHANGE TIME INTERVAL HERE
 
+/**
+ * TODO: Validation for gamertag
+ * TODO: Update UML and SEQ diagrams
+ * TODO: Create component and e2e testing
+ * TODO: Fix getPersonal(): Change to API search query
+ */
+
+//CHANGE TIME INTERVAL HERE
 let messageInterval = 10000;
 
 /**
@@ -16,12 +23,14 @@ let messageInterval = 10000;
 
 export default async function renderFooter(
   element = document.createElement("footer") /* default new footer element*/,
+  messages,
+  
   params = {} /* default empty object*/,
 ) {
   //call api fetch to grab messages to cycle through (done only once when footer is rendered)
 
   //TODO: do not call the fetch on the component, call it on the app.js
-  let messages = await getFooterMessages();
+  
   let messageNum = 0;
   let messageText = messages[messageNum].message;
   let link = messages[messageNum].link;

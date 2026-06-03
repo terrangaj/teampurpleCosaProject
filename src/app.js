@@ -10,7 +10,10 @@ import renderLeaderboardPage from './leaderboard-page.js';
 import renderProfilePage from './profile-page.js';
 import renderLoginPage from './login-page.js';
 import renderRegisterPage from './register-page.js';
+import { getFooterMessages } from "./lib/messages-service.js";
+import renderFooter from './components/footer.js'
 
+(async () => {/**Start of self calling function */
 const appElement = document.querySelector("#app");
 const navElement = document.querySelector(".navbar");
 
@@ -19,9 +22,11 @@ renderNavBar(navElement);
 const router = new Navigo("/", { linksSelector: "a" });
 
 // !FOOTER ADDITION
-import renderFooter from './components/footer.js'
+let messages = await getFooterMessages();
+
+
 const footerElement = document.querySelector('.footer');
-renderFooter(footerElement);
+renderFooter(footerElement,messages);
 
 router.notFound(() => {
   // this is like the default case statement in a switch statement
@@ -64,3 +69,4 @@ router
   .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))
   .on(() => renderHomePage(appElement, { title: "Dice Games" }))
   .resolve(); // execute the JS module to render the page
+})();/**END OF SELF CALLING FUNCTION */
