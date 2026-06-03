@@ -10,31 +10,24 @@ export default async function renderPigPage(
 ) {
   // set the content of the element
   element.innerHTML = `
-    <div>
-        <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}</h1>
-        <div></div>
+    <div class="d-flex justify-content-center">
+        <h1 class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
     </div>
    
-
-    <div class="position-relative invisible z-100" id="imgDiv">
-      <img src="/images/craps-table.png" class="position-absolute z-100" id="imgTable"/>
+    <div class="position-relative d-flex justify-content-between mt-5" id="game">
+          <div id="leaderBoard" class="border border-3 border-secondary rounded" ></div>
+        <div id="diceRoll" class="p-2 rounded"></div>
+        <div id="stats" class="p-2 float-end border border-3 border-secondary bg-light text-center rounded">
+            <h2 class="fw-bold m-3">Current Turn</h2>
+            <div class="fw-bold fs-1 text-primary"  id="currScore">0</div>
+            <button id="btnBank" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
+            <div class="fw-bold fs-3 mt-3" id="totalScore">Total Score: 0/100</div>
     </div>
    
-    <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
-      <div id="leaderBoard" class="border border-3 border-secondary rounded" >
-      </div>
-        <div id="diceRoll" class="rounded"></div>
-      <div id="stats" class="float-end border border-3 border-secondary bg-light ms-5 text-center rounded">
-        <h2 class="fw-bold m-3">Current Turn</h2>
-        <div class="fw-bold fs-1 text-primary"  id="currScore">0</p>
-        <button id="btnRoll" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
-      </div>
-    </div>
-   
-    <div class="invisible">
+    <!--<div class="invisible">
       <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="winner"></button>
       <button type="button" data-bs-toggle="modal" data-bs-target="#modalLose" id="loser"></button>
-    </div>
+    </div>-->
 
 
     <div class="modal fade" id="modalWin" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -91,11 +84,22 @@ export default async function renderPigPage(
     lockable: false,
     doneRoll: function () {
       scoreCheck();
-      count++;
+      totalTurns++;
     },
   };
 
   createDiceRender(document.getElementById("diceRoll"), sharedParams);
+
+  const btn = document.getElementById("btnBank");
+  btn.addEventListener("click", bankScore);
+
+  function bankScore() {
+    heldScore += currScore;
+    currScore = 0;
+    totalHolds++;
+    document.getElementById("currScore").innerHTML = currScore;
+    document.getElementById("totalScore").innerHTML = `Total Score: ${heldScore}/100`;
+  }
 
   let count = 0;
   element.insertAdjacentHTML(
@@ -123,10 +127,6 @@ export default async function renderPigPage(
   document.getElementById("buttons").classList.add("ms-2");
   document.getElementById("buttons").classList.add("mt-5");
 
-  document.getElementById("imgDiv").onclick = () => {
-    document.getElementById("imgDiv").classList.add("invisible");
-  };
-
   const streak = document.getElementById("streak");
 
   let firstRoll;
@@ -134,10 +134,12 @@ export default async function renderPigPage(
     const currentRoll = sharedParams.diceArray[0];
 
     if (currentRoll === 1) {
-        currScore = 0;
+      currScore = 0;
     } else {
       currScore += currentRoll;
     }
+
+    document.getElementById("currScore").innerHTML=currScore;
   }
 
   function resetGame() {
@@ -172,7 +174,5 @@ export default async function renderPigPage(
     document.getElementById("loser").click();
   }
 
-  //call to render the product-list component in the list-group ol element, pass the products to render in the params
-  //return the element in case it is needed for further logic
   return element;
 }
