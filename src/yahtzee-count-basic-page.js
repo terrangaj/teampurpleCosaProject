@@ -38,6 +38,8 @@ export default async function renderYahtzeeCountBasicPage(
           <div class="col">
             <div> <h4 id="rolls" class="text-center"> Rolls: 0 </h4> </div>
             <div id="diceRoller"> </div>
+            <br/>
+            <br/>
             <div id="facts" class="text-center">Fact Placeholder</div>
           </div>
 

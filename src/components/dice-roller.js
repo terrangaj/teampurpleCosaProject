@@ -22,7 +22,7 @@ export default function createDiceRender(
     },
   },
 ) {
-  let diceHTML = `<div class="d-flex flex-row align-items-center justify-content-center 2-100 gap-2 p-3 border border-2 rounded-3 border-primary position-relative" stlye="min-width:0" id="diceGame" >`;
+  let diceHTML = `<div class="d-flex flex-row align-items-center justify-content-center 2-100 gap-2 p-3 border border-2 rounded-3 border-secondary position-relative" stlye="min-width:0" id="diceGame" >`;
   for (let i = 1; i <= params.diceArray.length; i++) {
     diceHTML += `
     <div class="dice bg-white d-flex align-items-center justify-content-center p-2" style="flex:1 1 0;min-width:0;max-width:150px;aspect-ratio:1/1; " data-array-index="${i - 1}" >
