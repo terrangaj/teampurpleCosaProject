@@ -31,16 +31,18 @@ export default async function renderYahtzeeCountBasicPage(
         ${params.title}</h1>
 
         <div class="row">
-          <div class="col-4">
+          <div class="col">
             <div id="leaderBoard" class="border border-3 border-secondary rounded"></div>
           </div>
 
           <div class="col">
+            <div> <h4 id="rolls" class="text-center"> Rolls: 0 </h4> </div>
             <div id="diceRoller"> </div>
+            <div id="facts" class="text-center">Fact Placeholder</div>
           </div>
 
           <div class="col-3">
-            <input id="scoreInput" type="text" placeholder="Enter Score Here"/>
+            <input id="scoreInput" type="text" class="visually-hidden" placeholder="Enter Score Here"/>
             <div id="scoreChart"> </div>
           </div>
 
@@ -54,12 +56,14 @@ export default async function renderYahtzeeCountBasicPage(
   // pass by reference object to send as params agruement to multiple components
   const sharedParams = {
     score: 0,
+    cheatMode: true,
     rolls: 0,
     numdice: 5,
     diceArray: [0, 0, 0, 0, 0],
     lockable: true,
     doneRoll: function() {
-      //Keeps track of how many 1s are rolled, 2s are rolled, etc.
+      sharedParams.rolls += 1;
+      document.getElementById("rolls").innerHTML = `Rolls: ${sharedParams.rolls}`;
     },
     addScore: function () {
       const PATTERN = /^\d+$/;
@@ -80,8 +84,8 @@ export default async function renderYahtzeeCountBasicPage(
     },
   };
 
-  const crapsScores = await getGlobalThree("craps-global-scores", {
-  sortOrder: "-score",
+  const yahtzeeScores = await getGlobalThree("yahtzee-count-global-scores", {
+  sortOrder: "score",
   paging: { page: params.pageNum, limit: 3 },
 });
 
@@ -90,7 +94,7 @@ export default async function renderYahtzeeCountBasicPage(
 
   renderLeaderboardList(document.getElementById("leaderBoard"), {
   //replace crapsScores with whatever game
-  scores: crapsScores,
+  scores: yahtzeeScores,
 });
   //return the element in case it is needed for further logic
   return element;

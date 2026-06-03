@@ -34,32 +34,47 @@ sequenceDiagram
 
     ycp->>dr: createDiceRender(element, numdice, diceArray)
     activate dr
-
     dr-->>ycp: returns diceRoller: HTMLElement
-
     ycp-->>ycp: renders Dice Roller Component
-
 
     ycp-->>u: Displays Yahtzee Count Page
 
+
     u->>ycp: User rolls dice
     ycp->>dr: rollDie()
+    dr->>ycp: doneRoll()
+    ycp-->>u: Displays new dice roll
+
+    alt User saves a dice
+        u->>ycp: User clicks on dice
+        %%what else...
+    end
 
 
-    u->>ysc: User enters score in textbox
-    u->>ysc: User clicks on category
+    u->>ycp: User clicks on category
+    ysc->>ysc: verifyScore();
 
-    ysc->>ysc: addScore(scoreSelection)
-    ysc-->>ysc: returns input: int
+    alt User dice are not allowed to score
+        ysc->>ysc: returns false:boolean 
+        
+    else User dice are allowed to score
+        ysc->>ysc: returns true:boolean 
+        ycp->>ysc: addScore(scoreSelection)
+        ysc-->>ysc: returns input: int
+        ysc->>ysc: updateScore()
+        ysc-->>ysc: returns score: int
+    end
 
-    ysc->>ysc: updateScore()
-    ysc-->>ysc: returns score: int
 
     ysc-->>u: Display updated score
+
+    
 
     %% Submit score function from the pass by reference. YahtzeeCountPage
     %% is the only one that talks to ScoreService
     alt All categories filled
+        deactivate dr
+
         ysc->>ysc: buildScoreObject(score)
         ysc-->>ysc: returns scoreObject: Object
 
@@ -68,7 +83,7 @@ sequenceDiagram
         activate sservice
         sservice-->>ycp: returns confirmationMessage: String
         deactivate sservice
-        ycp-->>ysc: returns confirmationMessage: String
+        ycp-->>u: renders Confirmation Message
     end
 
     deactivate ycp

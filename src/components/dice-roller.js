@@ -54,6 +54,9 @@ export default function createDiceRender(
   function rollDie() {
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
+    if (unlockedArr.length == 0){
+      return;
+    }
     console.log(unlockedArr);
     for (let i = 0; i < unlockedArr.length; i++) {
       let currentDie = unlockedArr[i];

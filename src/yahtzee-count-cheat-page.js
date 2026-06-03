@@ -36,6 +36,7 @@ export default function renderYahtzeeCountPage(
   // pass by reference object to send as params agruement to multiple components
   const sharedParams = {
     score: 0,
+    cheatMode: false,
     addScore: function () {
       const PATTERN = /^\d+$/;
       let input = document.getElementById("scoreInput").value.trim();

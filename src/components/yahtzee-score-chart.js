@@ -15,7 +15,7 @@ const CATEGORIES = [
   "Fives",
   "Sixes",
   "Chance",
-  "3-of-a-Kind",
+  "Three-of-a-Kind",
   "Four-of-a-Kind",
   "Full House",
   "Small Straight",
@@ -42,6 +42,14 @@ export default function renderYahtzeeScoreChart(
   element = document.createElement("div"),
   params = {
     score: 0,
+    cheatMode: false,
+    rolls: 0,
+    numdice: 5,
+    diceArray: [1, 5, 1, 6, 1],
+    lockable: true,
+    doneRoll: function() {
+      //Keeps track of how many 1s are rolled, 2s are rolled, etc.
+    },
     addScore: function () {
       this.score += 1;
       return 1;
@@ -74,6 +82,12 @@ export default function renderYahtzeeScoreChart(
       let x = newCategory.innerText.indexOf(":") + 1;
       if (newCategory.innerText.substring(x).trim().length > 0) {
         return;
+      }
+
+      if (params.cheatMode) {
+        if (!verifyScore(this)){
+          return;
+        }
       }
 
       // Get the score from the addScore function.
@@ -168,4 +182,100 @@ function buildScoreObject(score) {
   };
 
   return newEntry;
+}
+
+function verifyScore(e) {
+  categoryClicked = e.innerText.split(":")[0];
+  numbersRolled = [0, 0, 0, 0, 0, 0];
+  for (roll of params.diceArray){
+    switch(roll){
+      case 1:
+        numbersRolled[0] += 1;
+        break;
+      case 2:
+        numbersRolled[1] += 1;
+        break;
+      case 3:
+        numbersRolled[2] += 1;
+        break;
+      case 4:
+        numbersRolled[3] += 1;
+        break;
+      case 5:
+        numbersRolled[4] += 1;
+        break;
+      case 6:
+        numbersRolled[5] += 1;
+        break;
+    }
+  }
+
+  switch(categoryClicked){
+    case "Aces":
+      if(numbersRolled[0] >= 3){
+        return true;
+      }
+      break;
+    case "Twos":
+      if(numbersRolled[1] >= 3){
+        return true;
+      }
+      break;
+    case "Threes":
+      if(numbersRolled[2] >= 3){
+        return true;
+      }
+      break;
+    case "Fours":
+      if(numbersRolled[3] >= 3){
+        return true;
+      }
+      break;
+    case "Fives":
+      if(numbersRolled[4] >= 3){
+        return true;
+      }
+      break;
+    case "Sixes":
+      if(numbersRolled[5] >= 3){
+        return true;
+      }
+      break;
+    case "Chance":
+      return true;
+      break;
+    case "Three-of-a-Kind":
+      if(numbersRolled.filter(val >= 3).length >= 1){
+        return true;
+      }
+      break;
+    case "Four-of-a-Kind":
+      if(numbersRolled.filter(val >= 4).length >= 1){
+        return true;
+      }
+      break;
+    case "Full House":
+      if(numbersRolled.includes(3) && numbersRolled.includes(2)){
+        return true;
+      }
+      break;
+    case "Small Straight":
+      if(numbersRolled[0] >= 3){
+        return true;
+      }
+      break;
+    case "Large Straight":
+      if(numbersRolled[0] >= 3){
+        return true;
+      }
+      break;
+    case "Yahtzee":
+      if(numbersRolled[0] >= 3){
+        return true;
+      }
+      break;
+    default:
+      return false; 
+  }
+  return false;
 }
