@@ -108,7 +108,7 @@ classDiagram
     class SkillTestingQuestion {
         <<component>>
         +renderSkillTestingQuestion(element:HTMLElement, params):HTMLElement
-        +showSkillTestingQuestion():boolean
+        +showSkillTestingQuestion():String
         -getRandomQuestion(questions:Object):Object
         -validateAnswer(answer:int):boolean
 

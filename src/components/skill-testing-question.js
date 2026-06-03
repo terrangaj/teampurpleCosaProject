@@ -32,6 +32,7 @@ export default function renderSkillTestingQuestion(
         },
       ],
     },
+    correct: null,
   },
   /* default - object with: facts object */
 ) {
@@ -73,7 +74,7 @@ export default function renderSkillTestingQuestion(
         </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-primary rounded-3" id="submitAnswer">Submit</button>
-        <button type="button" class="btn btn-primary rounded-3" data-bs-dismiss="modal" hidden>Continue</button>
+        <button type="button" class="btn btn-primary rounded-3" data-bs-dismiss="modal" id="closeQuestion" hidden>Continue</button>
       </div>
     </div>
   </div>
@@ -83,10 +84,12 @@ export default function renderSkillTestingQuestion(
   return element;
 }
 
-export function showSkillTestingQuestion(element) {
+export function showSkillTestingQuestion(element, params) {
+  params.correct = null;
+
   let stqModal = new bootstrap.Modal("#" + element.getAttribute("id"));
-  let randomFact = Math.floor(Math.random() * facts.length);
-  let questions = facts[randomFact].questions;
+  let randomFact = Math.floor(Math.random() * params.facts.facts.length);
+  let questions = params.facts.facts[randomFact].questions;
 
   // Setup the modal first
   let randomQuestion = Math.floor(Math.random() * questions.length);
@@ -101,20 +104,46 @@ export function showSkillTestingQuestion(element) {
 
   for (let i = 0; i < question.answers.length; i++) {
     btnGroup.innerHTML += `
-            <input type="radio" class="btn-check" name="btnAnswer" id="btnradio${i + 1}" autocomplete="off">
+            <input type="radio" class="btn-check" name="btnAnswer" id="btnradio${i + 1}" value="${i}" autocomplete="off">
             <label class="btn btn-primary rounded-3 text-start" for="btnradio${i + 1}">${i + 1}. ${question.answers[i]}</label>`;
   }
 
   // Answer submission
   document.getElementById("submitAnswer").addEventListener("click", () => {
+    // Check if one of the radiogroup buttons have been checked
     let checkedButton = document.querySelectorAll(
       'input[name="btnAnswer"]:checked',
     );
-    if (checkedButton !== null) {
-      console.log("test");
+    // If one of the buttons have been checked, go through with the validation
+    if (checkedButton.length !== 0) {
+      let answer = parseInt(checkedButton[0].getAttribute("value"));
+
+      if (answer === correctAnswer) {
+        let label = document.querySelector(
+          `label[for=${checkedButton[0].getAttribute("id")}]`,
+        );
+
+        label.setAttribute("class", "btn btn-success rounded-3 text-start");
+        params.correct = true;
+      } else {
+        let label = document.querySelector(
+          `label[for=${checkedButton[0].getAttribute("id")}]`,
+        );
+
+        label.setAttribute("class", "btn btn-danger rounded-3 text-start");
+        document
+          .querySelector(`label[for="btnradio${correctAnswer + 1}"]`)
+          .setAttribute("class", "btn btn-success rounded-3 text-start");
+        params.correct = false;
+      }
+
+      document.getElementById("submitAnswer").setAttribute("hidden", true);
+      document.getElementById("closeQuestion").removeAttribute("hidden");
     }
   });
 
   // Display the modal
   stqModal.show();
+
+  return "Showing Modal";
 }

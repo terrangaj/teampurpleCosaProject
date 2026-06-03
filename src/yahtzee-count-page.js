@@ -54,30 +54,34 @@ export default async function renderYahtzeeCountPage(
         input = parseInt(input);
         this.score += input;
         document.getElementById("scoreInput").value = "";
-        updateFact(document.getElementById("fact"));
+        updateFact(document.getElementById("fact"), factsSharedParams);
         return input;
       }
       // If the RegEx fails, return -1 to indicate it failed.
       return -1;
     },
     submitScore: function (scoreObject) {
-      stq.toggle();
-      return uploadYahtzeeCountScore(scoreObject);
+      showSkillTestingQuestion(stq, factsSharedParams);
+
+      stq.addEventListener("hidden.bs.modal", function () {
+        if (factsSharedParams.correct === true) {
+          return uploadYahtzeeCountScore(scoreObject);
+        } else {
+          console.log("gg");
+        }
+      });
     },
   };
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
 
-  let facts = await getFacts("French");
+  let factsSharedParams = { facts: await getFacts("French"), correct: false };
   let stq = renderSkillTestingQuestion(
     document.getElementById("skilltestingquestion"),
-    facts,
+    factsSharedParams,
   );
 
-  showSkillTestingQuestion(stq);
-
-  console.log(facts);
-  renderFactDisplay(document.getElementById("fact"), facts);
+  renderFactDisplay(document.getElementById("fact"), factsSharedParams);
 
   //return the element in case it is needed for further logic
   return element;

@@ -30,11 +30,12 @@ export default function renderFactDisplay(
         },
       ],
     },
+    correct: false,
   },
   /* default - object with: facts object */
 ) {
-  facts = params;
-  let fact = facts.facts[0].fact;
+  let rand = Math.floor(Math.random() * params.facts.facts.length);
+  let fact = params.facts.facts[rand].fact;
 
   element.innerHTML = `
   <p><em>${fact}</em></p>
@@ -43,9 +44,9 @@ export default function renderFactDisplay(
   return element;
 }
 
-export function updateFact(element) {
-  let rand = Math.floor(Math.random() * facts.facts.length);
-  let fact = facts.facts[rand].fact;
+export function updateFact(element, params) {
+  let rand = Math.floor(Math.random() * params.facts.facts.length);
+  let fact = params.facts.facts[rand].fact;
 
   element.innerHTML = `
   <p><em>${fact}</em></p>
