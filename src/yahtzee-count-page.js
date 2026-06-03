@@ -8,7 +8,9 @@ Purpose:     Displays and allows the user to play a game of Yahtzee Count.
 
 import renderYahtzeeScoreChart from "./components/yahtzee-score-chart.js";
 import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
-import renderSkillTestingQuestion from "./components/skill-testing-question.js";
+import renderSkillTestingQuestion, {
+  showSkillTestingQuestion,
+} from "./components/skill-testing-question.js";
 import { getFacts } from "./lib/fact-service.js";
 import renderFactDisplay, { updateFact } from "./components/fact-display.js";
 
@@ -67,13 +69,12 @@ export default async function renderYahtzeeCountPage(
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
 
   let facts = await getFacts("French");
-  renderSkillTestingQuestion(
+  let stq = renderSkillTestingQuestion(
     document.getElementById("skilltestingquestion"),
     facts,
   );
 
-  let stq = new bootstrap.Modal("#staticBackdrop");
- 
+  showSkillTestingQuestion(stq);
 
   console.log(facts);
   renderFactDisplay(document.getElementById("fact"), facts);
@@ -81,4 +82,3 @@ export default async function renderYahtzeeCountPage(
   //return the element in case it is needed for further logic
   return element;
 }
-

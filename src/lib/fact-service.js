@@ -17,7 +17,7 @@ export async function getFacts(category) {
   const searchQuery = category.length ? `category:contains=${category}` : "";
 
   //join the various query strings into a full URL and fetch - wait for result
-  const result = await fetch(`/public/json/facts.json?category=${searchQuery}`);
+  const result = await fetch(`json/facts.json?category=${searchQuery}`);
 
   //if result does not have an OK status then return an empty array
   if (!result.ok) {
