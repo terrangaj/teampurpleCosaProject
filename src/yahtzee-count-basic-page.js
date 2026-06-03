@@ -66,10 +66,18 @@ export default async function renderYahtzeeCountBasicPage(
     doneRoll: function() {
       sharedParams.rolls += 1;
       document.getElementById("rolls").innerHTML = `Rolls: ${sharedParams.rolls}`;
+      document.getElementById("scoreInput").value = sharedParams.rolls;
+      console.log(document.getElementById("scoreInput").value);
     },
     addScore: function () {
       const PATTERN = /^\d+$/;
       let input = document.getElementById("scoreInput").value.trim();
+      sharedParams.rolls = 0;
+      document.getElementById("rolls").innerHTML = `Rolls: ${sharedParams.rolls}`;
+
+      for (let i = 1; i < 6; i += 1){
+        document.getElementById(`dice${i}`).parentElement.classList.remove("locked");
+      }
 
       // If the regEx passes (input is a valid number), parse as int and return the value.
       if (PATTERN.test(input)) {

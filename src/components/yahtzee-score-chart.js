@@ -85,7 +85,7 @@ export default function renderYahtzeeScoreChart(
       }
 
       if (params.cheatMode) {
-        if (!verifyScore(this)){
+        if (!verifyScore(this, params.diceArray)){
           return;
         }
       }
@@ -184,10 +184,10 @@ function buildScoreObject(score) {
   return newEntry;
 }
 
-function verifyScore(e) {
-  categoryClicked = e.innerText.split(":")[0];
-  numbersRolled = [0, 0, 0, 0, 0, 0];
-  for (roll of params.diceArray){
+function verifyScore(e, diceArray) {
+  let categoryClicked = e.innerText.split(":")[0];
+  let numbersRolled = [0, 0, 0, 0, 0, 0];
+  for (let roll of diceArray){
     switch(roll){
       case 1:
         numbersRolled[0] += 1;
@@ -245,12 +245,12 @@ function verifyScore(e) {
       return true;
       break;
     case "Three-of-a-Kind":
-      if(numbersRolled.filter(val >= 3).length >= 1){
+      if(numbersRolled.filter((val) => val >= 3).length >= 1){
         return true;
       }
       break;
     case "Four-of-a-Kind":
-      if(numbersRolled.filter(val >= 4).length >= 1){
+      if(numbersRolled.filter((val) => val >= 4).length >= 1){
         return true;
       }
       break;
@@ -260,17 +260,21 @@ function verifyScore(e) {
       }
       break;
     case "Small Straight":
-      if(numbersRolled[0] >= 3){
-        return true;
+      if(numbersRolled[2] >= 1 && numbersRolled[3] >= 1){
+        if(numbersRolled[0] >= 1 && numbersRolled[1] >= 1 
+          || numbersRolled[1] >= 1 && numbersRolled[4] >= 1 
+          || numbersRolled[4] >= 1 && numbersRolled[5] >= 1){
+          return true;
+        }
       }
       break;
     case "Large Straight":
-      if(numbersRolled[0] >= 3){
+      if(numbersRolled.filter((val) => val === 1).length === 5){
         return true;
       }
       break;
     case "Yahtzee":
-      if(numbersRolled[0] >= 3){
+      if(numbersRolled.filter((val) => val >= 5).length >= 1){
         return true;
       }
       break;
