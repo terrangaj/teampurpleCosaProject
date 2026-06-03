@@ -36,9 +36,9 @@ title: User Plays Pig
     d-->>p: diceArray updated
     deactivate d
 
-    p->>p: checkDice()
+    p->>p: checkScore()
     alt Rolled a 1
-        p->>p: rollbackScore()
+        p->>p: currScore = 0
     end
 
     u->>p: Clicks hold button

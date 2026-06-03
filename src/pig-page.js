@@ -17,17 +17,17 @@ export default async function renderPigPage(
    
 
     <div class="position-relative invisible z-100" id="imgDiv">
-      <img src="/images/craps-table.png" class="position-absolute z-100"  id="imgTable"/>
+      <img src="/images/craps-table.png" class="position-absolute z-100" id="imgTable"/>
     </div>
    
     <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
       <div id="leaderBoard" class="border border-3 border-secondary rounded" >
       </div>
-      <div id="game" class="border border-2 border-dark bg-light">
-      </div>
-      <div id="stats" class="float-end border border-2 border-primary bg-light ms-5 text-center ">
-        <h2 class="fw-bold">Current Turn</h2>
-        <p id="streak"></p>
+        <div id="diceRoll" class="rounded"></div>
+      <div id="stats" class="float-end border border-3 border-secondary bg-light ms-5 text-center rounded">
+        <h2 class="fw-bold m-3">Current Turn</h2>
+        <div class="fw-bold fs-1 text-primary"  id="currScore">0</p>
+        <button id="btnRoll" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
       </div>
     </div>
    
@@ -95,7 +95,7 @@ export default async function renderPigPage(
     },
   };
 
-  createDiceRender(document.getElementById("game"), sharedParams);
+  createDiceRender(document.getElementById("diceRoll"), sharedParams);
 
   let count = 0;
   element.insertAdjacentHTML(
@@ -130,7 +130,15 @@ export default async function renderPigPage(
   const streak = document.getElementById("streak");
 
   let firstRoll;
-  function scoreCheck() {}
+  function scoreCheck() {
+    const currentRoll = sharedParams.diceArray[0];
+
+    if (currentRoll === 1) {
+        currScore = 0;
+    } else {
+      currScore += currentRoll;
+    }
+  }
 
   function resetGame() {
     let gameActive = true;

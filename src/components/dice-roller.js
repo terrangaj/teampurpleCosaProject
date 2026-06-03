@@ -54,10 +54,8 @@ export default function createDiceRender(
   function rollDie() {
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
-    console.log(unlockedArr);
     for (let i = 0; i < unlockedArr.length; i++) {
       let currentDie = unlockedArr[i];
-      console.log(currentDie);
       let currentRoll = Math.floor(Math.random() * 6) + 1;
       currentDie.querySelector("img").src = `/images/dice${currentRoll}.png`;
       params.diceArray[currentDie.getAttribute("data-array-index")] =
