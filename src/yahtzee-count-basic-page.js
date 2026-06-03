@@ -27,8 +27,12 @@ export default async function renderYahtzeeCountBasicPage(
   // set the content of the element
   element.innerHTML = `
     <div>
-        <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
-        ${params.title}</h1>
+        <div>
+        
+          <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
+          ${params.title} <img id="rules" src="/images/q-icon.svg" alt="Click me for rules" style="width: 45px" /> </h1>
+
+        </div>
 
         <div class="row">
           <div class="col">
@@ -98,6 +102,10 @@ export default async function renderYahtzeeCountBasicPage(
   sortOrder: "score",
   paging: { page: params.pageNum, limit: 3 },
 });
+
+  document.getElementById("rules").addEventListener("click", () => {
+    console.log("rules");
+  });
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
   createDiceRender(document.getElementById("diceRoller"), sharedParams);
