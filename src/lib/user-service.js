@@ -238,3 +238,30 @@ export async function validateGamertag(newGamertag)
 }
 
 
+
+
+let bannedWords = [];
+
+export async function loadBannedWords()
+{
+    const response = await fetch("./BannedWords.txt");
+    const text = await response.text();
+
+    bannedWords = text.split("\n").map(word => word.trim()).filter(word => word.length > 0);
+}
+
+
+export async function containsBannedWord(gamerTag)
+{
+    for (const word of bannedWords)
+    {
+        const reg = new RegExp(word,"i");
+        if(reg.test(gamerTag))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+

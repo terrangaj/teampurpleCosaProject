@@ -14,8 +14,8 @@ import { getUser } from "./lib/user-service";
 import { getPersonal } from "./lib/user-service";
 import { getLocalUser } from "./lib/user-service";
 import { validateGamertag } from "./lib/user-service";
-
-
+import { loadBannedWords } from "./lib/user-service";
+import { containsBannedWord } from "./lib/user-service";
 /**
  * This function renders the entire profile page for the user
  * @param {*} element 
@@ -166,6 +166,9 @@ export default async function renderProfilePage(
     const editGamertag = document.getElementById("editGamertag");
     const gamertagInput = document.getElementById("gamerTag");
     const gamertagBody = document.getElementById("gamertagBody");
+    const bannedWords = loadBannedWords();
+
+
     
     let validateError = false;
 
@@ -177,7 +180,9 @@ export default async function renderProfilePage(
         const newTag = gamertagInput.value;
         console.log(newTag);
         let validateBoolean = await validateGamertag(newTag);
-        if(validateBoolean)
+        let bannedBoolean = await containsBannedWord(newTag);
+
+        if(validateBoolean || bannedBoolean)
         {
             console.log(validateError);
             const validateMsg = document.createElement('div');
