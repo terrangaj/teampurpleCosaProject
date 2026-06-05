@@ -23,11 +23,6 @@ export default function renderSkillTestingQuestion(
               answers: ["One", "Three", "Four", "Six"],
               correctAnswer: 2,
             },
-            {
-              question: "My question has four answers, what is it?",
-              answers: ["Average", "Long", "Short"],
-              correctAnswer: 0,
-            },
           ],
         },
       ],
@@ -84,7 +79,27 @@ export default function renderSkillTestingQuestion(
   return element;
 }
 
-export function showSkillTestingQuestion(element, params) {
+export function showSkillTestingQuestion(
+  element,
+  params = {
+    facts: {
+      category: "Test",
+      facts: [
+        {
+          fact: "This is an average lengthed question",
+          questions: [
+            {
+              question: "How long is an average lengthed question?",
+              answers: ["One", "Three", "Four", "Six"],
+              correctAnswer: 2,
+            },
+          ],
+        },
+      ],
+    },
+    correct: null,
+  },
+) {
   params.correct = null;
 
   let stqModal = new bootstrap.Modal("#" + element.getAttribute("id"));
@@ -108,42 +123,43 @@ export function showSkillTestingQuestion(element, params) {
             <label class="btn btn-primary rounded-3 text-start" for="btnradio${i + 1}">${i + 1}. ${question.answers[i]}</label>`;
   }
 
-  // Answer submission
-  document.getElementById("submitAnswer").addEventListener("click", () => {
-    // Check if one of the radiogroup buttons have been checked
-    let checkedButton = document.querySelectorAll(
-      'input[name="btnAnswer"]:checked',
-    );
-    // If one of the buttons have been checked, go through with the validation
-    if (checkedButton.length !== 0) {
-      let answer = parseInt(checkedButton[0].getAttribute("value"));
+  let rtnPromise = new Promise((resolve, reject) => {
+    // Answer submission
+    document.getElementById("submitAnswer").addEventListener("click", () => {
+      // Check if one of the radiogroup buttons have been checked
+      let checkedButton = document.querySelectorAll(
+        'input[name="btnAnswer"]:checked',
+      );
+      // If one of the buttons have been checked, go through with the validation
+      if (checkedButton.length !== 0) {
+        let answer = parseInt(checkedButton[0].getAttribute("value"));
 
-      if (answer === correctAnswer) {
-        let label = document.querySelector(
-          `label[for=${checkedButton[0].getAttribute("id")}]`,
-        );
-        label.setAttribute("class", "btn btn-success rounded-3 text-start");
-        params.correct = true;
-      } else {
-      
-        let label = document.querySelector(
-          `label[for=${checkedButton[0].getAttribute("id")}]`,
-        );
+        if (answer === correctAnswer) {
+          let label = document.querySelector(
+            `label[for=${checkedButton[0].getAttribute("id")}]`,
+          );
+          label.setAttribute("class", "btn btn-success rounded-3 text-start");
+          resolve(1);
+        } else {
+          let label = document.querySelector(
+            `label[for=${checkedButton[0].getAttribute("id")}]`,
+          );
 
-        label.setAttribute("class", "btn btn-danger rounded-3 text-start");
-        document
-          .querySelector(`label[for="btnradio${correctAnswer + 1}"]`)
-          .setAttribute("class", "btn btn-success rounded-3 text-start");
-        params.correct = false;
+          label.setAttribute("class", "btn btn-danger rounded-3 text-start");
+          document
+            .querySelector(`label[for="btnradio${correctAnswer + 1}"]`)
+            .setAttribute("class", "btn btn-success rounded-3 text-start");
+          resolve(0);
+        }
+
+        document.getElementById("submitAnswer").setAttribute("hidden", true);
+        document.getElementById("closeQuestion").removeAttribute("hidden");
       }
-
-      document.getElementById("submitAnswer").setAttribute("hidden", true);
-      document.getElementById("closeQuestion").removeAttribute("hidden");
-    }
+    });
   });
 
   // Display the modal
   stqModal.show();
 
-  return "Showing modal";
+  return rtnPromise;
 }

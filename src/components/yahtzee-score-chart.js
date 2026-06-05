@@ -66,8 +66,9 @@ export default function renderYahtzeeScoreChart(
     // Create the category element
     let newCategory = createCategory(category);
 
+    newCategory.classList.add("text-dark");
     // Add the click listener that contains the logic for adding score.
-     newCategory.addEventListener("click", function () {
+     newCategory.addEventListener("click", async function () {
       // First, make sure the element isn't score already.
       // Return and do nothing if the category has already been scored.
       let x = newCategory.innerText.indexOf(":") + 1;
@@ -94,7 +95,7 @@ export default function renderYahtzeeScoreChart(
         // should be processed.
         if (gameOver()) {
           let scoreObject = buildScoreObject(params.score);
-          let confirmationMessage = params.submitScore(scoreObject);
+          let confirmationMessage = await params.submitScore(scoreObject);
           element.children.namedItem("roundCount").innerText =
             `Round ${categoriesFilled}/13 - Game Complete!`;
           element.children.namedItem("totalScore").innerHTML +=

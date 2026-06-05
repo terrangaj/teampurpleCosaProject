@@ -60,16 +60,15 @@ export default async function renderYahtzeeCountPage(
       // If the RegEx fails, return -1 to indicate it failed.
       return -1;
     },
-    submitScore: function (scoreObject) {
-      showSkillTestingQuestion(stq, factsSharedParams);
-
-      stq.addEventListener("hidden.bs.modal", function () {
-        if (factsSharedParams.correct === true) {
-          uploadYahtzeeCountScore(scoreObject);
-        } else {
-          console.log("gg");
+    submitScore: async function (scoreObject) {
+      let result = await showSkillTestingQuestion(stq, factsSharedParams);
+      if (result === 1) {
+        return uploadYahtzeeCountScore(scoreObject);
+      }
+      else
+        {
+          return "You fricken blow";
         }
-      });
     },
   };
 
