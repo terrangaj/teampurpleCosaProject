@@ -4,6 +4,11 @@ describe('Dashboard data test', () => {
         cy.visit(`http://localhost:5173/`)
     })
 
+    it('displays the footer underneath', () => {
+        cy.get('footer').should('exist')
+        //TODO: Messages and arrows are rendered
+    })
+
     it('Displays both craps and yahtzee count',() =>{
         cy.get('#games div').should('have.length',2)
     })
