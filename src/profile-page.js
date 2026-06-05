@@ -166,11 +166,12 @@ export default async function renderProfilePage(
     const editGamertag = document.getElementById("editGamertag");
     const gamertagInput = document.getElementById("gamerTag");
     const gamertagBody = document.getElementById("gamertagBody");
-    const bannedWords = loadBannedWords();
+    loadBannedWords();
 
 
-    
-    let validateError = false;
+     let validateError = false;
+     
+   
 
     /**
      * This onclick listener will take in the old and new gamer tags and update it both in the api
@@ -179,23 +180,36 @@ export default async function renderProfilePage(
     editGamertag.addEventListener("click", async () => {
         const newTag = gamertagInput.value;
         console.log(newTag);
+        
         let validateBoolean = await validateGamertag(newTag);
         let bannedBoolean = await containsBannedWord(newTag);
+        
 
         if(validateBoolean || bannedBoolean)
         {
-            console.log(validateError);
+            console.log(validateError); 
             const validateMsg = document.createElement('div');
+            console.log(validateBoolean); 
+            console.log(bannedBoolean); 
+
+            //to prevent appending multiple divs
             if (!validateError)
             {
                 gamertagBody.appendChild(validateMsg);
                 validateMsg.classList.add("invalid-feedback");
-                validateMsg.innerText = "Please use a unique Gamertag";
+                
                 gamertagInput.classList.add("form-control");
                 gamertagInput.classList.add("is-invalid");
                 validateError = true;
-                console.log(validateError);
+                console.log(validateError); //true
             }
+
+            if(validateBoolean)
+            {
+                validateMsg.innerText = "";
+                validateMsg.innerText = "Please use a unique username";
+            }
+            
             return;
         }
         await modifyGamertag(user.gamerTag, newTag);

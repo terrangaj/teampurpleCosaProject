@@ -253,10 +253,12 @@ export async function loadBannedWords()
 
 export async function containsBannedWord(gamerTag)
 {
+    gamerTag = gamerTag.toLowerCase();
+
     for (const word of bannedWords)
     {
-        const reg = new RegExp(word,"i");
-        if(reg.test(gamerTag))
+        
+        if(gamerTag.includes(word.toLowerCase()))
         {
             return true;
         }
