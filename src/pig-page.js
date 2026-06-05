@@ -2,7 +2,7 @@
 
 import createDiceRender from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
-import { getGlobalThree } from "./lib/scores-service.js";
+import {uploadPigScore , getGlobalThree} from "./lib/scores-service.js";
 
 export default async function renderPigPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -21,50 +21,33 @@ export default async function renderPigPage(
             <h2 class="fw-bold m-3">Current Turn</h2>
             <div class="fw-bold fs-1 text-primary"  id="currScore">0</div>
             <button id="btnBank" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
+            <button id="btnScore" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">hello vro</button>
             <div class="fw-bold fs-3 mt-3" id="totalScore">Total Score: 0/100</div>
     </div>
    
-    <!--<div class="invisible">
-      <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="winner"></button>
-      <button type="button" data-bs-toggle="modal" data-bs-target="#modalLose" id="loser"></button>
-    </div>-->
+    <div class="invisible">
+      <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="win"></button>
+    </div>
 
-
-    <div class="modal fade" id="modalWin" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <h1>WINNER!</h1>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
-            </div>
-          </div>
+    <div class="modal fade " id="modalWin" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">You Win!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+                <h1>WINNER!</h1>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
         </div>
       </div>
-
-      <div class="modal fade" id="modalLose" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <h1>Craps! You lose!</h1>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetLose">Reset</button>
-            </div>
-          </div>
-        </div>
-      </div>
+    </div>
+  </div>
+</div>
   `;
-  const crapsScores = await getGlobalThree("craps-global-scores", {
+  const crapsScores = await getGlobalThree("pig-global-scores", {
     sortOrder: "-score",
     paging: { page: params.pageNum, limit: 3 },
   });
@@ -78,6 +61,7 @@ export default async function renderPigPage(
   let heldScore = 0;
   let totalTurns = 0;
   let totalHolds = 0;
+  let turnsSinceLastHold = 0;
 
   const sharedParams = {
     diceArray: [5],
@@ -93,12 +77,29 @@ export default async function renderPigPage(
   const btn = document.getElementById("btnBank");
   btn.addEventListener("click", bankScore);
 
+  const score = document.getElementById("btnScore");
+  score.addEventListener("click", gimmiethescore);
+
   function bankScore() {
-    heldScore += currScore;
+    heldScore = heldScore + currScore > 100 ? 100 : heldScore + currScore;
     currScore = 0;
+    turnsSinceLastHold = totalTurns;
     totalHolds++;
     document.getElementById("currScore").innerHTML = currScore;
-    document.getElementById("totalScore").innerHTML = `Total Score: ${heldScore}/100`;
+    document.getElementById("totalScore").innerHTML =
+      `Total Score: ${heldScore}/100`;
+    if (heldScore >= 100) {
+      gameEnd();
+    }
+  }
+
+  function gameEnd() {
+    modalEnd();
+  }
+
+  function gimmiethescore() {
+    currScore += 100;
+    document.getElementById("currScore").innerHTML = currScore;
   }
 
   let count = 0;
@@ -135,11 +136,12 @@ export default async function renderPigPage(
 
     if (currentRoll === 1) {
       currScore = 0;
+      totalTurns = 0;
     } else {
       currScore += currentRoll;
     }
 
-    document.getElementById("currScore").innerHTML=currScore;
+    document.getElementById("currScore").innerHTML = currScore;
   }
 
   function resetGame() {
@@ -155,7 +157,6 @@ export default async function renderPigPage(
   }
 
   document.getElementById("resetWin").addEventListener("click", resetGame);
-  document.getElementById("resetLose").addEventListener("click", resetGame);
 
   function evaluateStreak() {
     if (winStreak >= allTimeStreak) {
@@ -166,12 +167,11 @@ export default async function renderPigPage(
     }
   }
 
-  function modalWin() {
-    document.getElementById("winner").click();
-  }
-
-  function modalLose() {
-    document.getElementById("loser").click();
+  function modalEnd() {
+    console.log(totalHolds);
+    console.log(turnsSinceLastHold);
+    uploadPigScore(Math.floor(turnsSinceLastHold / totalHolds));
+    document.getElementById("win").click();
   }
 
   return element;

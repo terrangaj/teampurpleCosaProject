@@ -51,6 +51,10 @@
       "dateAchieved": "2026-04-30"
     }
   ],
+
+  "pig-global-scores": [
+  ],
+
   "yahtzee-count-global-scores": [
     {
       "id": "1",
@@ -103,6 +107,7 @@
       "dateAchieved": "2026-04-30"
     }
   ],
+
   "users": [
     {
       "id": "123",
