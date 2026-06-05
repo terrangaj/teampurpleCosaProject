@@ -5,7 +5,7 @@ Course:      COSA 195 (Systems Project)
 Date:        2026-06-01
 Purpose:     Displays a random fact on the page pulled from a provided JSON file
 */
-let facts;
+let savedFacts;
 
 export default function renderFactDisplay(
   element = document.createElement("div"),
@@ -21,11 +21,6 @@ export default function renderFactDisplay(
               answers: ["One", "Three", "Four", "Six"],
               correctAnswer: 2,
             },
-            {
-              question: "My question has four answers, what is it?",
-              answers: ["Average", "Long", "Short"],
-              correctAnswer: 0,
-            },
           ],
         },
       ],
@@ -34,8 +29,9 @@ export default function renderFactDisplay(
   },
   /* default - object with: facts object */
 ) {
-  let rand = Math.floor(Math.random() * params.facts.facts.length);
-  let fact = params.facts.facts[rand].fact;
+  savedFacts = params.facts;
+  let rand = Math.floor(Math.random() * savedFacts.facts.length);
+  let fact = savedFacts.facts[rand].fact;
 
   element.innerHTML = `
   <p><em>${fact}</em></p>
@@ -44,9 +40,9 @@ export default function renderFactDisplay(
   return element;
 }
 
-export function updateFact(element, params) {
-  let rand = Math.floor(Math.random() * params.facts.facts.length);
-  let fact = params.facts.facts[rand].fact;
+export function updateFact(element) {
+  let rand = Math.floor(Math.random() * savedFacts.facts.length);
+  let fact = savedFacts.facts[rand].fact;
 
   element.innerHTML = `
   <p><em>${fact}</em></p>

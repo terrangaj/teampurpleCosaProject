@@ -11,8 +11,11 @@ import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
 import renderSkillTestingQuestion, {
   showSkillTestingQuestion,
 } from "./components/skill-testing-question.js";
-import { getFacts } from "./lib/fact-service.js";
+import { getFactsByCategory } from "./lib/fact-service.js";
 import renderFactDisplay, { updateFact } from "./components/fact-display.js";
+
+// STORY 5 - We save this as a global now for use in score submission, replace with however you do it.
+let globalScore = 0;
 
 /**
  * YahtzeeCountPage Component - Acts like a "Page" and can be used in the router in main.js
@@ -53,33 +56,49 @@ export default async function renderYahtzeeCountPage(
       if (PATTERN.test(input)) {
         input = parseInt(input);
         this.score += input;
+        globalScore = this.score;
         document.getElementById("scoreInput").value = "";
-        updateFact(document.getElementById("fact"), factsSharedParams);
+        updateFact(document.getElementById("fact"));
         return input;
       }
       // If the RegEx fails, return -1 to indicate it failed.
       return -1;
     },
-    submitScore: async function (scoreObject) {
-      let result = await showSkillTestingQuestion(stq, factsSharedParams);
-      if (result === 1) {
-        return uploadYahtzeeCountScore(scoreObject);
-      } else {
-        return "Score not submitted";
-      }
+    submitScore: function (scoreObject) {
+      // STORY 5 - This function only needs to call the skilltestingquestion to indicate we're done.
+      showSkillTestingQuestion(stq, correctAnswer, incorrectAnswer);
     },
+    facts: await getFactsByCategory("French"),
   };
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
 
-  let factsSharedParams = { facts: await getFacts("French"), correct: false };
   let stq = renderSkillTestingQuestion(
     document.getElementById("skilltestingquestion"),
-    factsSharedParams,
+    sharedParams,
   );
 
-  renderFactDisplay(document.getElementById("fact"), factsSharedParams);
+  renderFactDisplay(document.getElementById("fact"), sharedParams);
 
   //return the element in case it is needed for further logic
   return element;
+}
+
+/**
+ * STORY 5 - This is the function for when the Skill Testing Question succeeds. Takes over the
+ * original functionality of the score submission
+ */
+function correctAnswer() {
+  let message = uploadYahtzeeCountScore(globalScore);
+
+  document.getElementById("totalScore").innerHTML += "<br/>" + message;
+}
+
+/**
+ * STORY 5 - This is called when the skill testing question fails. Calls when we answer
+ * a wrong answer
+ */
+function incorrectAnswer() {
+  document.getElementById("totalScore").innerHTML +=
+    "<br/>" + "Your score has not been submitted";
 }

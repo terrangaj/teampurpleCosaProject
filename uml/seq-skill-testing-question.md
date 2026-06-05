@@ -37,13 +37,13 @@ title: User gets a fact and answers a skill testing question on Craps
 
     %% User interacts with the game (rolling) and the fact updates
     u->>craps: User rolls dice
-    craps->>f: updateFact()
+    craps->>f: updateFact(element)
     f-->>craps: fact:String
     deactivate f
 
     %% User completes the game and is prepared to submit score
     u->>craps: User gets new personal best
-    craps->>stq: showSkillTestingQuestion()
+    craps->>stq: showSkillTestingQuestion(element, correctAnswer, incorrectAnswer)
     stq->>stq: getRandomQuestion()
     stq-->>stq: questionObject:Object
 
@@ -51,13 +51,13 @@ title: User gets a fact and answers a skill testing question on Craps
     stq->>stq: validateAnswer(answer)
     stq-->>stq: correct:boolean
     %% This is what showSkillTestingQuestion will return
-    stq-->>craps: correct:boolean
     alt User selects correct answer
-        craps->>craps: Submits score
+        stq->>stq: Submits score
+    else User selects incorrect answer
+        stq->>stq: Doesn't submit score
     end
-    alt User selects incorrect answer
-        craps->>craps: Doesn't submit score
-    end
+
+    stq-->>craps: "Modal Shown"
 
     deactivate stq
     deactivate craps

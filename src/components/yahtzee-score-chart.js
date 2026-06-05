@@ -68,7 +68,7 @@ export default function renderYahtzeeScoreChart(
 
     newCategory.classList.add("text-dark");
     // Add the click listener that contains the logic for adding score.
-     newCategory.addEventListener("click", async function () {
+    newCategory.addEventListener("click", async function () {
       // First, make sure the element isn't score already.
       // Return and do nothing if the category has already been scored.
       let x = newCategory.innerText.indexOf(":") + 1;
@@ -94,12 +94,10 @@ export default function renderYahtzeeScoreChart(
         // Once the game is over, run the function that determines how the score
         // should be processed.
         if (gameOver()) {
-          let scoreObject = buildScoreObject(params.score);
-          let confirmationMessage = await params.submitScore(scoreObject);
+          // STORY 5 - We changed this so the win/lose functions change the text.
+          params.submitScore();
           element.children.namedItem("roundCount").innerText =
             `Round ${categoriesFilled}/13 - Game Complete!`;
-          element.children.namedItem("totalScore").innerHTML +=
-            "<br/>" + confirmationMessage;
         }
       }
     });
@@ -145,27 +143,4 @@ function createCategory(category) {
   newCategory.classList.add("list-group-item");
   newCategory.classList.add("bg-body-secondary");
   return newCategory;
-}
-
-/**
- * This function will build a base score object containing the statId, user information,
- * the game, the score achieved, and the date the score was achieved on
- * @param {*} score The final score to use for the object
- * @returns An object containing the information listed.
- */
-function buildScoreObject(score) {
-  //let userInfo = localStorage.getItem("currentUser").json();
-  let userId = 1;
-  let gamerTag = "John Doe";
-  let avatar = "img_path";
-
-  let newEntry = {
-    statid: 0,
-    user: { id: userId, gamerTag: gamerTag, avatar: avatar },
-    game: "Game",
-    score: score,
-    dateAchieved: new Date(),
-  };
-
-  return newEntry;
 }

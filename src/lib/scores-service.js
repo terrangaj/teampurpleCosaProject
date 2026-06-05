@@ -1,4 +1,3 @@
-
 /*
  Filename:    product-service.js
  Student:     
@@ -9,36 +8,46 @@
               translates/adapts the params into a URL query string to the api server
 */
 
-
 /**
  * getProducts function makes GET HTTPRequest to /products route on the api
  * allows for paging, sorting and text searches via params object
  * @param params   paging:{page:1,limit:999}, sortOrder:{fields:'id'}, textSearch:''
  * @returns {score[]}
  */
-export async function getGlobalThree(game, params={}){
-    //transform the params.textSearch in a URL query string so that API server does a text search on title and size of product
-    const searchQuery =  params.textSearch?.length ? `game:contains=${params.textSearch}` : '';
+export async function getGlobalThree(game, params = {}) {
+  //transform the params.textSearch in a URL query string so that API server does a text search on title and size of product
+  const searchQuery = params.textSearch?.length
+    ? `game:contains=${params.textSearch}`
+    : "";
 
-    //transform the params.sortOrder in a URL query string so thar API server sorts the items by the fields and direction
-    const sortQuery =  params.sortOrder ? `_sort=${params.sortOrder ?? 'score'}` : '';
+  //transform the params.sortOrder in a URL query string so thar API server sorts the items by the fields and direction
+  const sortQuery = params.sortOrder
+    ? `_sort=${params.sortOrder ?? "score"}`
+    : "";
 
-    //transform the params.paging in a URL query string so API server returns a subset of items based on the page num and the limit per page
-    const pagingQuery =  params.paging ? `_page=${params.paging.page ?? '1'}&_per_page=${params.paging.limit ??'3'}` : '';
+  //transform the params.paging in a URL query string so API server returns a subset of items based on the page num and the limit per page
+  const pagingQuery = params.paging
+    ? `_page=${params.paging.page ?? "1"}&_per_page=${params.paging.limit ?? "3"}`
+    : "";
 
-    //join the various query strings into a full URL and fetch - wait for result
-    const result = await fetch(`/api/${game}?${searchQuery}&${sortQuery}&${pagingQuery}`);
+  //join the various query strings into a full URL and fetch - wait for result
+  const result = await fetch(
+    `/api/${game}?${searchQuery}&${sortQuery}&${pagingQuery}`,
+  );
 
-    //if result does not have an OK status then return an empty array
-    if (!result.ok) { return [] }
+  //if result does not have an OK status then return an empty array
+  if (!result.ok) {
+    return [];
+  }
 
-    //parse the JSON from the result into a JS array of Product objects - wait for parsing to complete then return
-    const dataFromAPI= await result.json();
+  //parse the JSON from the result into a JS array of Product objects - wait for parsing to complete then return
+  const dataFromAPI = await result.json();
 
-    // when using pagingQuery the products are in the "data" attribute, otherwise dataFromAPI is the product array
-    return dataFromAPI.data || dataFromAPI
+  // when using pagingQuery the products are in the "data" attribute, otherwise dataFromAPI is the product array
+  return dataFromAPI.data || dataFromAPI;
 }
 
+// STORY 5 - We messed with this and it NEEDS to be replaced with a proper submit function
 /**
  * This function will receive a score object and make the necessary changes to
  * make it specific to a Yahtzee Count score. This then uploads the score
@@ -46,9 +55,32 @@ export async function getGlobalThree(game, params={}){
  * @param {*} scoreObject
  * @returns
  */
-export function uploadYahtzeeCountScore(scoreObject) {
-  scoreObject.game = "Yahtzee Count";
+export function uploadYahtzeeCountScore(score) {
+  let entry = buildYahtzeeCountScoreObject(score);
   // For now, the scoreObject just gets printed.
-  console.log(scoreObject);
   return "Your score has been submitted";
+}
+
+// STORY 5 - This is moved out of yahtzee-score-chart and NEEDS to be replaced with the proper build.
+/**
+ * This function will build a base score object containing the statId, user information,
+ * the game, the score achieved, and the date the score was achieved on
+ * @param {*} score The final score to use for the object
+ * @returns An object containing the information listed.
+ */
+function buildYahtzeeCountScoreObject(score) {
+  //let userInfo = localStorage.getItem("currentUser").json();
+  let userId = 1;
+  let gamerTag = "John Doe";
+  let avatar = "img_path";
+
+  let newEntry = {
+    statid: 0,
+    user: { id: userId, gamerTag: gamerTag, avatar: avatar },
+    game: "Yahtzee Count",
+    score: score,
+    dateAchieved: new Date(),
+  };
+
+  return newEntry;
 }

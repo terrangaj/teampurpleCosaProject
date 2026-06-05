@@ -12,7 +12,7 @@ Purpose:     Retrieves facts from a given JSON file holding a collection of fact
  * @param params   paging:{page:1,limit:999}, sortOrder:{fields:'id'}, textSearch:''
  * @returns {facts:[]}
  */
-export async function getFacts(category) {
+export async function getFactsByCategory(category) {
   //transform the params.textSearch in a URL query string so that API server does a text search on title and size of product
   const searchQuery = category.length ? `category:contains=${category}` : "";
 
