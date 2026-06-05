@@ -30,7 +30,21 @@ export default async function renderYahtzeeCountBasicPage(
         <div>
         
           <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
-          ${params.title} <img id="rules" src="/images/q-icon.svg" alt="Click me for rules" style="width: 45px" /> </h1>
+          ${params.title} <img id="rules" src="/images/q-icon.svg" alt="help" class="rounded helpIcon" style="width: 45px" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" /> 
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+            <div class="offcanvas-header">
+                <h2 id="offcanvasRightLabel">Yahtzee Count Rules</h2>
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-body">
+                <p class="fs-5 text-center"> Roll Dice and attempt to score all Yahtzee categories in the least amount of turns as possible </p>
+                <br />
+                <p class="fs-5 text-center"> Once all categories are scored, you must answer a skill-testing question before you submit your score. If you fail, you have to restart and try again! </p>
+                <br />
+                <img src="/public/images/categories-box.png"  style="width: 370px" /> 
+              </div>
+            </div>
+          </h1>
 
         </div>
 
@@ -62,14 +76,15 @@ export default async function renderYahtzeeCountBasicPage(
   // pass by reference object to send as params agruement to multiple components
   const sharedParams = {
     score: 0,
-    cheatMode: true,
+    basicMode: true,
     rolls: 0,
     numdice: 5,
     diceArray: [0, 0, 0, 0, 0],
     lockable: true,
-    doneRoll: function() {
+    doneRoll: function () {
       sharedParams.rolls += 1;
-      document.getElementById("rolls").innerHTML = `Rolls: ${sharedParams.rolls}`;
+      document.getElementById("rolls").innerHTML =
+        `Rolls: ${sharedParams.rolls}`;
       document.getElementById("scoreInput").value = sharedParams.rolls;
       console.log(document.getElementById("scoreInput").value);
     },
@@ -77,10 +92,13 @@ export default async function renderYahtzeeCountBasicPage(
       const PATTERN = /^\d+$/;
       let input = document.getElementById("scoreInput").value.trim();
       sharedParams.rolls = 0;
-      document.getElementById("rolls").innerHTML = `Rolls: ${sharedParams.rolls}`;
+      document.getElementById("rolls").innerHTML =
+        `Rolls: ${sharedParams.rolls}`;
 
-      for (let i = 1; i < 6; i += 1){
-        document.getElementById(`dice${i}`).parentElement.classList.remove("locked");
+      for (let i = 1; i < 6; i += 1) {
+        document
+          .getElementById(`dice${i}`)
+          .parentElement.classList.remove("locked");
       }
 
       // If the regEx passes (input is a valid number), parse as int and return the value.
@@ -99,21 +117,17 @@ export default async function renderYahtzeeCountBasicPage(
   };
 
   const yahtzeeScores = await getGlobalThree("yahtzee-count-global-scores", {
-  sortOrder: "score",
-  paging: { page: params.pageNum, limit: 3 },
-});
-
-  document.getElementById("rules").addEventListener("click", () => {
-    console.log("rules");
+    sortOrder: "score",
+    paging: { page: params.pageNum, limit: 3 },
   });
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
   createDiceRender(document.getElementById("diceRoller"), sharedParams);
 
   renderLeaderboardList(document.getElementById("leaderBoard"), {
-  //replace crapsScores with whatever game
-  scores: yahtzeeScores,
-});
+    //replace crapsScores with whatever game
+    scores: yahtzeeScores,
+  });
   //return the element in case it is needed for further logic
   return element;
 }

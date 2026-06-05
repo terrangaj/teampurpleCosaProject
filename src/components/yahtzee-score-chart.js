@@ -42,7 +42,7 @@ export default function renderYahtzeeScoreChart(
   element = document.createElement("div"),
   params = {
     score: 0,
-    cheatMode: false,
+    basicMode: false,
     rolls: 0,
     numdice: 5,
     diceArray: [1, 5, 1, 6, 1],
@@ -84,7 +84,7 @@ export default function renderYahtzeeScoreChart(
         return;
       }
 
-      if (params.cheatMode) {
+      if (params.basicMode) {
         if (!verifyScore(this, params.diceArray)){
           return;
         }
