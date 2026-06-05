@@ -56,7 +56,7 @@ export default function renderSkillTestingQuestion(
   element.setAttribute("data-bs-keyboard", "false");
 
   element.innerHTML = `    
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       
       <div class="modal-body container">
@@ -116,6 +116,7 @@ export function showSkillTestingQuestion(
 
   // Setup the options
   let btnGroup = document.getElementById("skillTestingBtnGroup");
+  btnGroup.innerHTML = "";
 
   for (let i = 0; i < question.answers.length; i++) {
     btnGroup.innerHTML += `

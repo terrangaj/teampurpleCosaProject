@@ -64,11 +64,9 @@ export default async function renderYahtzeeCountPage(
       let result = await showSkillTestingQuestion(stq, factsSharedParams);
       if (result === 1) {
         return uploadYahtzeeCountScore(scoreObject);
+      } else {
+        return "Score not submitted";
       }
-      else
-        {
-          return "You fricken blow";
-        }
     },
   };
 
