@@ -47,6 +47,12 @@ erDiagram
         string email
         string password
     }
+    Messages {
+        string category
+        string message
+        string link
+        string id
+    }
     
     %% Relationships
     User ||--o{ CrapsGlobalScores: "has"
