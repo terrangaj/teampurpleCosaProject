@@ -47,7 +47,7 @@ export default async function renderCrapsPage(
           <ol id="leaderboardArea" class="list-group list-group-numbered"></ol>
         </div>  
       </div>
-      <div id="diceGame" > </div>
+      <div id="diceGame"></div>
       <div id="rightColumn" class="d-flex flex-column ms-5 align-self-start">
         <div id="stats" class="border border-2 border-secondary rounded bg-light text-center" style="width:250px">
           <h2 class="fw-bold">Stats:</h2>
@@ -108,6 +108,7 @@ export default async function renderCrapsPage(
   let winStreak = 0;
   let allTimeStreak = 0;
 
+
   document
     .getElementById("stats")
     .insertAdjacentHTML(
@@ -157,7 +158,10 @@ export default async function renderCrapsPage(
 
   createDiceRender(document.getElementById("diceGame"), sharedParams);
 
-  let count = 0;
+  document.getElementById("diceGame").insertAdjacentHTML("beforeend", ` 
+      <div id="fact">Gavin is a cutie!</div>`);
+
+  let count = 1;
 
   element.insertAdjacentHTML(
     "beforeend",

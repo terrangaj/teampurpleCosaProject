@@ -52,7 +52,7 @@ export default function createDiceRender(
   }
 
   const btn = element.querySelector(".rollButton");
-  btn.addEventListener("click", rollDie);
+  btn.addEventListener("click", diceAnimate);
 
   function rollDie() {
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
@@ -66,5 +66,29 @@ export default function createDiceRender(
     }
     params.doneRoll();
   }
+
+  function diceAnimate(){
+    let interval = setInterval(shuffleDice, 100);
+    setTimeout(()=>{
+      clearInterval(interval);
+      rollDie();
+    }, 500)
+  }
+  
+
+  function shuffleDice(){
+    let unlocked = element.querySelectorAll(".dice:not(.locked)");
+    let unlockedArr = Array.from(unlocked);
+
+    for (let i = 0; i<unlockedArr.length; i++){
+      let currentDie = unlockedArr[i];
+      let currentRoll = Math.floor(Math.random()*6)+1;
+      currentDie.querySelector("img").src = `/images/dice${currentRoll}.png`;
+    }
+
+
+  }
+
+
   return element;
 }
