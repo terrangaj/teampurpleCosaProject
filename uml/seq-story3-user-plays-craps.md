@@ -15,7 +15,7 @@ title: User plays craps
     participant d as DiceRoller<br><<component>>
     participant l as LeaderboardList<<component>>
     participant f as FactDisplay<<component>>
-    participant q as QuestionDisplay<<component>>
+    participant q as SkillTestingQuestion<<component>>
 
     u->>p: navigates to page
     activate p
@@ -28,45 +28,45 @@ title: User plays craps
     deactivate d
 
     p-->>u: Displays craps page with roll button and leaderboard
+    loop for each roll
+        u->>p: Clicks roll button
+        p->>f: Generate a new fact
+        activate f
+        f-->>p: Display the new fact
+        deactivate f 
+        activate d
+        p->>d: rollDie()
 
-    u->>p: Clicks roll button
-    p->>f: Generate a new fact
-    activate f
-    f-->>p: Display the new fact
-    deactivate f 
-    activate d
-    p->>d: rollDie()
-
-    loop for each die
-        d->>d: Math.random() -> faceValue
-        d->>d: update diceArray[i]
-    end
-
-    d-->>p: diceArray updated
-    deactivate d
-
-    p->>p: scoreCheck()
-
-    p-->>u: Displays roll result
-
-    alt User loses the game
-        p->>q: generateQuestion()
-        activate q
-        q-->>p: renderQuestion(element, params)
-        deactivate q
-        p-->>u: Display a question
-        u->>p: Select an answer
-        p->>q: checkAnswer(value)
-        alt Answer is true
-            p->>p: submitScore(score)
-            p-->>u: Display success message
-        else Answer is False
-            p-->>u: Display failure message
+        loop for each die
+            d->>d: Math.random() -> faceValue
+            d->>d: update diceArray[i]
         end
-    else User wins the game
-        p->>p: evaluateStreak()
-    end
 
+        d-->>p: diceArray updated
+        deactivate d
+
+        p->>p: scoreCheck()
+
+        p-->>u: Displays roll result
+
+        alt User loses the game
+            p->>q: generateQuestion()
+            activate q
+            q-->>p: renderQuestion(element, params)
+            deactivate q
+            p-->>u: Display a question
+            u->>p: Select an answer
+            p->>q: checkAnswer(value)
+            alt Answer is true
+                p->>p: uploadCrapsScore(winStreak)
+                p-->>u: Display success message
+            else Answer is False
+                p-->>u: Display failure message
+            end
+        else User wins the game
+            p->>p: evaluateStreak()
+        end
+    end
 
     deactivate p
 

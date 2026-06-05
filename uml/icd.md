@@ -9,6 +9,9 @@ classDiagram
 
     class CrapsPage{
         +renderCrapsPage(element: HTMLElement, params: Object) HTMLElement
+        +renderLeaderboardList(element:HTMLElement,params:params[]):HTMLElement
+        +getGlobalThree(element: database, params:params[sortOrder, paging])
+        +uploadCrapsScore(winStreak)
         +scoreCheck()
         +resetGame()
         +evaluateStreak()
@@ -89,6 +92,7 @@ classDiagram
 
     class ScoreService {
         +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
+        +uploadCrapsScore(crapsScoreObject: Object) : String
     }
 
     class ProfilePage {

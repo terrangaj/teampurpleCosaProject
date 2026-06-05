@@ -30,8 +30,8 @@ export default async function renderCrapsPage(
       </div>
       <div id="diceGame"></div>
       <div id="rightColumn" class="d-flex flex-column ms-5 align-self-start">
-        <div id="stats" class="border border-2 border-secondary rounded bg-light text-center" style="width:250px">
-          <h2 class="fw-bold">Stats:</h2>
+        <div id="stats" class="border border-2 border-secondary rounded bg-light text-center">
+          <h2 class="fw-bold"></h2>
           <p id="streak" class="fw-bold">Current Win Streak: 0</p>
         </div>
         <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white bg-primary mt-3 rounded fw-bold" id="btnTable">

@@ -9,6 +9,7 @@
               translates/adapts the params into a URL query string to the api server
 */
 
+import {formatDate} from "./formatter.js"
 
 /**
  * getProducts function makes GET HTTPRequest to /products route on the api
@@ -61,7 +62,7 @@ export async function uploadCrapsScore(score) {
     };
 
     let dateAchieved = new Date();
-    dateAchieved = dateAchieved.toISOString().split('T')[0];
+    dateAchieved = formatDate();
     const result = await fetch("/api/craps-global-scores", {
       method: "POST",
       headers: {
