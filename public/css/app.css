@@ -43,3 +43,7 @@
 .locked img {
   opacity: .3;
 }
+
+.helpIcon {
+    width: 40px;
+}

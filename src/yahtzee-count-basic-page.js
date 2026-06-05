@@ -11,6 +11,7 @@ import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
 import createDiceRender from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import { getGlobalThree } from "./lib/scores-service.js";
+import renderHelpButton from "./components/help-button.js";
 
 /**
  * YahtzeeCountBasicPage Component - Acts like a "Page" and can be used in the router in main.js
@@ -29,25 +30,8 @@ export default async function renderYahtzeeCountBasicPage(
     <div>
         <div class="text-center">
         
-          <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
-          ${params.title} <img id="rules" src="/images/q-icon.svg" alt="help" class="rounded helpIcon" style="width: 45px" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" /> 
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
-            <div class="offcanvas-header">
-                <h2 id="offcanvasRightLabel">Yahtzee Count Rules</h2>
-                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-              </div>
-              <div class="offcanvas-body">
-                <p class="fs-6 text-center">Roll Dice and attempt to score all Yahtzee categories in the least amount of turns as possible
-                <br />
-                <br />
-                Dice can lock and unlocked by clicking on them, locked dice will not be rolled when the roll button is clicked.
-                <br />
-                <br />
-                Once all categories are scored, you must answer a skill-testing question before you submit your score. If you fail, you have to restart and try again! </p>
-                <br />
-                <img src="/public/images/categories-box.png"  style="width: 370px" /> 
-              </div>
-            </div>
+          <h1 id="h1"><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
+          ${params.title} 
           </h1>
 
         </div>
@@ -124,6 +108,20 @@ export default async function renderYahtzeeCountBasicPage(
     sortOrder: "score",
     paging: { page: params.pageNum, limit: 3 },
   });
+
+  const helpParams = {
+      helpHTML: `Roll Dice and attempt to score all Yahtzee categories in the least amount of turns as possible
+                <br />
+                <br />
+                Dice can lock and unlocked by clicking on them, locked dice will not be rolled when the roll button is clicked.
+                <br />
+                <br />
+                Once all categories are scored, you must answer a skill-testing question before you submit your score. If you fail, you have to restart and try again!
+                <br />
+                <br />
+                <img src="/public/images/categories-box.png"  style="width: 350px" />  ` };
+
+  renderHelpButton(document.getElementById("h1"), helpParams);
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
   createDiceRender(document.getElementById("diceRoller"), sharedParams);
