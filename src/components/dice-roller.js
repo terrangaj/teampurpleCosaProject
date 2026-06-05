@@ -15,7 +15,7 @@
 export default function createDiceRender(
   element = document.createElement("div"),
   params = {
-    diceArray: [0, 0],
+    diceArray: [1, 2],
     rolls:0,
     lockable:false,
     doneRoll: function () {
@@ -85,11 +85,13 @@ export default function createDiceRender(
     setTimeout(()=>{
       clearInterval(interval);
       rollDie();
+      document.getElementById("btnRoll").disabled = false;
     }, 500)
   }
   
 
   function shuffleDice(){
+    document.getElementById("btnRoll").disabled = true;
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
 

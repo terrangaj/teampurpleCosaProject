@@ -14,6 +14,7 @@ classDiagram
         +evaluateStreak()
         +modalWin()
         +modalLose()
+        +renderLeaderboardList(element: HTMLElement, params: Object) HTMLElement
     }
 
     class NavBar {
@@ -21,7 +22,7 @@ classDiagram
     }
 
     class DiceRoller{
-        +createDiceRender(element: HTMLElement, params: Object, diceArray: int[]) HTMLElement
+        +createDiceRender(element: HTMLElement, params: Object, diceArray: int[], score: int, lockable: bool, doneRoll()) HTMLElement
     }
 
     class UserService {

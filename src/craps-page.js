@@ -1,6 +1,7 @@
 "use strict";
 
 import createDiceRender from "./components/dice-roller.js";
+import renderHelpButton from "./examples/components/help-button.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import {getGlobalThree} from "./lib/scores-service.js";
 import {uploadCrapsScore} from "./lib/scores-service.js";
@@ -12,27 +13,7 @@ export default async function renderCrapsPage(
   // set the content of the element
   element.innerHTML = `
     <div>
-        <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}
-        <img src="/images/q-icon.svg" class="rounded helpIcon" alt="help" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
-            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
-              <div class="offcanvas-header">
-                <h5 id="offcanvasRightLabel" class="fs-1">Rules</h5>
-                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-              </div>
-              <div class="offcanvas-body fs-5 text-center">
-                1. Craps is played in rounds. </br>
-                </br>
-                2. Each round is separated into two phases. </br>
-                </br>
-                3. The first phase is the come-out. in this phase you will roll 2 dice. If you roll a 2,3 or 12 you have ‘craps’ which automatically loses you the round. if a 7 or 11 is rolled this is called a ‘natural’ which results in winning the round. </br>
-                </br>
-                4. Any other roll in the first phase will establish your ‘points’ meaning that the rolled number is the amount of points you now have. </br>
-                </br>
-                5. The second phase will now start. During this phase the shooter will keep rolling their dice until they roll the same number as the point value then you win the round. (ex: If you rolled a 5 in the first phase your points is 5. if you roll another 5 in the second phase you win). </br>
-                </br>
-                6. If the shooter rolls a 7 during the second phase they will lose the round and will not be able to re roll for that round. </br>
-              </div>
-            </div>
+        <h1 id="h1"><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}
         </h1>
     </div>
 
@@ -73,7 +54,7 @@ export default async function renderCrapsPage(
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="exampleModalLongTitle">You Win!</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="resetWin2"></button>
         </div>
         <div class="modal-body">
                 <h1>WINNER!</h1>
@@ -91,7 +72,7 @@ export default async function renderCrapsPage(
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="exampleModalLongTitle">Craps!</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" id="resetLose2"></button>
         </div>
         <div class="modal-body">
                 <h1>Craps! You lose!</h1>
@@ -116,10 +97,27 @@ export default async function renderCrapsPage(
       `<p id="allTime" class="fw-bold">Personal Best: ${allTimeStreak}</p>`,
     );
 
+    const helpParams = {
+      helpHTML: `1. Craps is played in rounds. </br>
+                </br>
+                2. Each round is separated into two phases. </br>
+                </br>
+                3. The first phase is the come-out. in this phase you will roll 2 dice. If you roll a 2,3 or 12 you have ‘craps’ which automatically loses you the round. if a 7 or 11 is rolled this is called a ‘natural’ which results in winning the round. </br>
+                </br>
+                4. Any other roll in the first phase will establish your ‘points’ meaning that the rolled number is the amount of points you now have. </br>
+                </br>
+                5. The second phase will now start. During this phase the shooter will keep rolling their dice until they roll the same number as the point value then you win the round. (ex: If you rolled a 5 in the first phase your points is 5. if you roll another 5 in the second phase you win). </br>
+                </br>
+                6. If the shooter rolls a 7 during the second phase they will lose the round and will not be able to re roll for that round. </br>` };
+
+
+    renderHelpButton(document.getElementById("h1"), helpParams);
+    
+
   const sharedParams = {
     diceArray: [1, 2],
     rolls:0,
-    lockable:true,
+    lockable:false,
     doneRoll: function () {
       scoreCheck();
 
@@ -252,7 +250,9 @@ export default async function renderCrapsPage(
   }
 
   document.getElementById("resetWin").addEventListener("click", resetGame);
+  document.getElementById("resetWin2").addEventListener("click", resetGame);
   document.getElementById("resetLose").addEventListener("click", resetGame);
+  document.getElementById("resetLose2").addEventListener("click", resetGame);
 
   function evaluateStreak() {
     if (winStreak >= allTimeStreak) {
