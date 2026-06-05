@@ -52,6 +52,20 @@ export default function renderYahtzeeScoreChart(
     submitScore: function () {
       return "Score submitted!";
     },
+    finishGame: async function() {
+    let confirmationMessage = params.submitScore();
+    //let submissionResult = await sharedParams.submitScore(sharedParams.score);
+
+    // if(submissionResult){
+    //   confirmationMessage = "Score Submitted";
+    // } else {
+    //   confirmationMessage = "You must be logged in to submit a score to the leaderboard";
+    // }
+    element.children.namedItem("roundCount").innerText =
+      `Round 13/13 - Game Complete!`;
+    element.children.namedItem("totalScore").innerHTML +=
+      "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
+    }
   },
 ) {
   // Set up the target container to have the designated styling and HTML
@@ -79,6 +93,7 @@ export default function renderYahtzeeScoreChart(
         return;
       }
 
+      // If basic Yahtzee is being played verify the score is valid for the category
       if (params.basicMode) {
         if (!verifyScore(this, params.diceArray)){
           return;
@@ -106,16 +121,7 @@ export default function renderYahtzeeScoreChart(
         // Once the game is over, run the function that determines how the score
         // should be processed.
         if (gameOver()) {
-          let confirmationMessage;
-          if(params.submitScore(params.score)){
-            confirmationMessage = "Score Submitted";
-          } else {
-            confirmationMessage = "Must be logged in to submit score";
-          }
-          element.children.namedItem("roundCount").innerText =
-            `Round ${categoriesFilled}/13 - Game Complete!`;
-          element.children.namedItem("totalScore").innerHTML +=
-            "<br/>" + confirmationMessage;
+          params.finishGame();
         }
       }
     });
@@ -161,29 +167,6 @@ function createCategory(category) {
   newCategory.classList.add("list-group-item");
   newCategory.classList.add("bg-body-secondary");
   return newCategory;
-}
-
-/**
- * This function will build a base score object containing the statId, user information,
- * the game, the score achieved, and the date the score was achieved on
- * @param {*} score The final score to use for the object
- * @returns An object containing the information listed.
- */
-function buildScoreObject(score) {
-  //let userInfo = localStorage.getItem("currentUser").json();
-  let userId = 1;
-  let gamerTag = "John Doe";
-  let avatar = "img_path";
-
-  let newEntry = {
-    statid: 0,
-    user: { id: userId, gamerTag: gamerTag, avatar: avatar },
-    game: "Game",
-    score: score,
-    dateAchieved: new Date(),
-  };
-
-  return newEntry;
 }
 
 function verifyScore(e, diceArray) {
@@ -285,3 +268,4 @@ function verifyScore(e, diceArray) {
   }
   return false;
 }
+

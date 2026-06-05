@@ -42,7 +42,7 @@ export default async function renderYahtzeeCountBasicPage(
           </div>
 
           <div class="col">
-            <div> <h4 id="rolls" class="text-center"> Rolls: 0 </h4> </div>
+            <div> <h4 id="rolls" class="text-center">Rolls: 0</h4> </div>
             <div id="diceRoller"> </div>
             <br/>
             <br/>
@@ -70,11 +70,10 @@ export default async function renderYahtzeeCountBasicPage(
     diceArray: [0, 0, 0, 0, 0],
     lockable: true,
     doneRoll: function () {
-      //sharedParams.rolls += 1;
       document.getElementById("rolls").innerHTML =
         `Rolls: ${sharedParams.rolls}`;
       document.getElementById("scoreInput").value = sharedParams.rolls;
-      console.log(document.getElementById("scoreInput").value);
+      //console.log(document.getElementById("scoreInput").value);
     },
     addScore: function () {
       const PATTERN = /^\d+$/;
@@ -99,10 +98,27 @@ export default async function renderYahtzeeCountBasicPage(
       // If the RegEx fails, return -1 to indicate it failed.
       return -1;
     },
-    submitScore: function (scoreObject) {
-      //!check with carter
-      return uploadYahtzeeCountScore(scoreObject);
+    submitScore: async function (score) {
+
+      //let result = await CarterDamienQuestion;
+
+      let result = await uploadYahtzeeCountScore(score);
+      return result;
     },
+     finishGame: async function() {
+    let confirmationMessage;
+    let submissionResult = await sharedParams.submitScore(sharedParams.score);
+
+    if(submissionResult){
+      confirmationMessage = "Score Submitted";
+    } else {
+      confirmationMessage = "You must be logged in to submit a score to the leaderboard";
+    }
+    document.getElementById("roundCount").innerText =
+      `Round 13/13 - Game Complete!`;
+    document.getElementById("totalScore").innerHTML +=
+      "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
+    }
   };
 
   const yahtzeeScores = await getGlobalThree("yahtzee-count-global-scores", {

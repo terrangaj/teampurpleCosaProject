@@ -48,6 +48,7 @@ export async function getGlobalThree(game, params={}){
  */
 export async function uploadYahtzeeCountScore(score) {
   const User = JSON.parse(localStorage.getItem("currentUser"));
+
   if (User === null) {
     return false;
   } else {
