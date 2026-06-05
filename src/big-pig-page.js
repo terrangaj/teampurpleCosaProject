@@ -2,81 +2,52 @@
 
 import createDiceRender from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
-import { getGlobalThree } from "./lib/scores-service.js";
+import {uploadBigPigScore , getGlobalThree} from "./lib/scores-service.js";
 
-export default async function renderBigPigPage(
+export default async function renderPigPage(
   element = document.createElement("div") /*default - new div element*/,
-  params = { title: "Craps", pageNum: 6 } /*default*/,
+  params = { title: "Pig", pageNum: 6 } /*default*/,
 ) {
   // set the content of the element
   element.innerHTML = `
-    <div>
-        <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}</h1>
-        <div></div>
+    <div class="d-flex justify-content-center">
+        <h1 class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
     </div>
    
-
-    <div class="position-relative invisible z-100" id="imgDiv">
-      <img src="/images/craps-table.png" class="position-absolute z-100"  id="imgTable"/>
+    <div class="position-relative d-flex justify-content-between mt-5" id="game">
+          <div id="leaderBoard" class="border border-3 border-secondary rounded" ></div>
+        <div id="diceRoll" class="p-2 rounded"></div>
+        <div id="stats" class="p-2 float-end border border-3 border-secondary bg-light text-center rounded">
+            <h2 class="fw-bold m-3">Current Turn</h2>
+            <div class="fw-bold fs-1 text-primary"  id="currScore">0</div>
+            <button id="btnBank" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
+            <button id="btnScore" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">hello vro</button>
+            <div class="fw-bold fs-3 mt-3" id="totalScore">Total Score: 0/100</div>
     </div>
    
-    <div class="position-relative d-flex justify-content-center align-items-center vh-75 mt-5 z-0" id="game">
-      <div id="leaderBoard" class="border border-3 border-secondary rounded" style="">
-      </div>
-      <div id="diceGame" class="border border-2 border-dark bg-light" style="width:550px">
-      </div>
-      <div id="stats" class="float-end border border-2 border-primary bg-light ms-5 text-center " style="width:250px">
-        <h2 class="fw-bold">Current Turn</h2>
-        <p id="streak"></p>
-      </div>
-    </div>
-   
-
-    <div id="prevRolls" class="border border-2 border-dark bg-primary: grey fixed-bottom mb-5 ms-5 text-center" style="width:250px">
-      <h2>Rolls:</h2>
-    </div>
-
     <div class="invisible">
-      <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="winner"></button>
-      <button type="button" data-bs-toggle="modal" data-bs-target="#modalLose" id="loser"></button>
+      <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="win"></button>
     </div>
 
-
-    <div class="modal fade" id="modalWin" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <h1>WINNER!</h1>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
-            </div>
-          </div>
+    <div class="modal fade " id="modalWin" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLongTitle">You Win!</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+                <h1>WINNER!</h1>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
         </div>
       </div>
-
-      <div class="modal fade" id="modalLose" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-sm">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <h1>Craps! You lose!</h1>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetLose">Reset</button>
-            </div>
-          </div>
-        </div>
-      </div>
+    </div>
+  </div>
+</div>
   `;
-  const crapsScores = await getGlobalThree("craps-global-scores", {
+  const crapsScores = await getGlobalThree("big-pig-global-scores", {
     sortOrder: "-score",
     paging: { page: params.pageNum, limit: 3 },
   });
@@ -85,42 +56,56 @@ export default async function renderBigPigPage(
     scores: crapsScores,
   });
 
-  let gameActive = true;
   let currScore = 0;
   let heldScore = 0;
   let totalTurns = 0;
   let totalHolds = 0;
-
-  document.getElementById("stats").insertAdjacentHTML("beforeend", `<p id="allTime">All Time Win Streak: ${allTimeStreak}</p>`);
+  let turnsSinceLastHold = 0;
 
   const sharedParams = {
-    numdice:1,
-    diceArray: [1]
+    diceArray: [5,5],
+    lockable: false,
+    doneRoll: function () {
+      scoreCheck();
+      totalTurns++;
+    },
   };
- 
 
-  document
-    .getElementById("diceGame")
-    .insertAdjacentHTML("afterbegin", `<p id=score>Score: 0</p>`);
-  createDiceRender(document.getElementById("diceGame"), sharedParams);
+  createDiceRender(document.getElementById("diceRoll"), sharedParams);
+
+  const btn = document.getElementById("btnBank");
+  btn.addEventListener("click", bankScore);
+  btn.disabled = true;
+
+  const score = document.getElementById("btnScore");
+  score.addEventListener("click", gimmiethescore);
+
+  function bankScore() {
+    heldScore = heldScore + currScore > 100 ? 100 : heldScore + currScore;
+    currScore = 0;
+    turnsSinceLastHold = totalTurns;
+    totalHolds++;
+    btn.disabled = true;
+    document.getElementById("currScore").innerHTML = currScore;
+    document.getElementById("totalScore").innerHTML =
+      `Total Score: ${heldScore}/100`;
+    if (heldScore >= 100) {
+      gameEnd();
+    }
+  }
+
+  function gameEnd() {
+    modalEnd();
+  }
+
+  function gimmiethescore() {
+    currScore += 100;
+    document.getElementById("currScore").innerHTML = currScore;
+  }
 
   let count = 0;
-  const imgElement1 = document.getElementById("dice2");
-  imgElement1.addEventListener("load", () => {
-    scoreCheck();
-    count++;
-  });
-
-  document.getElementById("buttons").insertAdjacentHTML(
-    "beforeend",
-    `
-  <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white bg-primary" id="btnTable">
-  Rolls Table
-</button>`
-  );
-
   element.insertAdjacentHTML(
-    'beforeend',
+    "beforeend",
     `
       <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
@@ -137,61 +122,72 @@ export default async function renderBigPigPage(
             </div>
           </div>
         </div>
-      </div>`
+      </div>`,
   );
-
-
 
   document.getElementById("diceGame").classList.add("text-center");
   document.getElementById("buttons").classList.add("ms-2");
   document.getElementById("buttons").classList.add("mt-5");
 
- 
-
-  document.getElementById("imgDiv").onclick = () => {
-    document.getElementById("imgDiv").classList.add("invisible");
-  };
-
-  const streak = document.getElementById("streak");
-
-  let firstRoll;
   function scoreCheck() {
+    const firstRoll = sharedParams.diceArray[0];
+    const secondRoll = sharedParams.diceArray[1];
+
+    switch(firstRoll){
+      case 1:
+        if (secondRoll === 1) {
+          currScore += 25;
+          btn.disabled = false;
+        } 
+        else {
+          currScore = 0;
+          totalTurns = 0;
+          btn.disabled = true;
+        }
+        if(currScore + heldScore >= 100){
+          bankScore();
+        }
+        totalTurns++;
+        break;
+
+      default:
+        if(secondRoll === 1){
+          currScore = 0;
+          totalTurns = 0;
+          btn.disabled = true;
+        }
+        else{
+          currScore += firstRoll === secondRoll ? firstRoll * 4 : firstRoll + secondRoll;
+          btn.disabled = false;
+        }
+        if(currScore + heldScore >= 100){
+          bankScore();
+        }
+        totalTurns++;
+        break;
     }
 
-  function resetGame(){
-  let gameActive = true;
-  let currScore = 0;
-  let heldScore = 0;
-  let totalTurns = 0;
-  let totalHolds = 0;
+    document.getElementById("currScore").innerHTML = currScore;
+  }
 
-    document.getElementById("score").innerHTML = `Score : ${score}`;
-    document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>`;
-    document.getElementById("btnRoll").disabled = false;
+  function resetGame() {
+    currScore = 0;
+    heldScore = 0;
+    totalTurns = 0;
+    totalHolds = 0;
 
+    document.getElementById("currScore").innerText = currScore;
+    document.getElementById("totalScore").innerText= `Total Score: 0/100`;
+    btn.disabled = true;
   }
 
   document.getElementById("resetWin").addEventListener("click", resetGame);
-  document.getElementById("resetLose").addEventListener("click", resetGame);
 
-  function evaluateStreak(){
-    if (winStreak >= allTimeStreak){
-    allTimeStreak = winStreak;
-
-    document.getElementById("allTime").innerHTML = `All Time Win Streak: ${allTimeStreak}`;
-    }
- 
+  function modalEnd() {
+    uploadBigPigScore(Math.floor(turnsSinceLastHold / totalHolds));
+    resetGame();
+    document.getElementById("win").click();
   }
 
-  function modalWin(){
-    document.getElementById("winner").click();
-  }
-
-  function modalLose(){
-    document.getElementById("loser").click();
-  }
-
-  //call to render the product-list component in the list-group ol element, pass the products to render in the params
-  //return the element in case it is needed for further logic
   return element;
 }

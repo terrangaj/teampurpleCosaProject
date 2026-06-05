@@ -55,6 +55,9 @@
   "pig-global-scores": [
   ],
 
+  "big-pig-global-scores": [
+  ],
+
   "yahtzee-count-global-scores": [
     {
       "id": "1",

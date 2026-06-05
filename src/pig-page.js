@@ -76,11 +76,13 @@ export default async function renderPigPage(
 
   const btn = document.getElementById("btnBank");
   btn.addEventListener("click", bankScore);
+  btn.disabled = true;
 
   const score = document.getElementById("btnScore");
   score.addEventListener("click", gimmiethescore);
 
   function bankScore() {
+    document.getElementById("btnBank").disabled = true;
     heldScore = heldScore + currScore > 100 ? 100 : heldScore + currScore;
     currScore = 0;
     turnsSinceLastHold = totalTurns;
@@ -135,25 +137,29 @@ export default async function renderPigPage(
     const currentRoll = sharedParams.diceArray[0];
 
     if (currentRoll === 1) {
+      btn.disabled = true;
       currScore = 0;
       totalTurns = 0;
     } else {
       currScore += currentRoll;
+      btn.disabled = false;
+    }
+    if(currScore + heldScore >= 100){
+      bankScore();
     }
 
     document.getElementById("currScore").innerHTML = currScore;
   }
 
   function resetGame() {
-    let gameActive = true;
-    let currScore = 0;
-    let heldScore = 0;
-    let totalTurns = 0;
-    let totalHolds = 0;
+    currScore = 0;
+    heldScore = 0;
+    totalTurns = 0;
+    totalHolds = 0;
 
-    document.getElementById("score").innerHTML = `Score : ${score}`;
-    document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>`;
-    document.getElementById("btnRoll").disabled = false;
+    document.getElementById("currScore").innerText = currScore;
+    document.getElementById("totalScore").innerText= `Total Score: 0/100`;
+    btn.disabled = true;
   }
 
   document.getElementById("resetWin").addEventListener("click", resetGame);
@@ -168,9 +174,8 @@ export default async function renderPigPage(
   }
 
   function modalEnd() {
-    console.log(totalHolds);
-    console.log(turnsSinceLastHold);
     uploadPigScore(Math.floor(turnsSinceLastHold / totalHolds));
+    resetGame();
     document.getElementById("win").click();
   }
 
