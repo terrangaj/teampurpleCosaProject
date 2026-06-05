@@ -1,7 +1,7 @@
 "use strict";
 
 import createDiceRender from "./components/dice-roller.js";
-import renderHelpButton from "./examples/components/help-button.js";
+import renderHelpButton from "./components/help-button.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import {getGlobalThree} from "./lib/scores-service.js";
 import {uploadCrapsScore} from "./lib/scores-service.js";

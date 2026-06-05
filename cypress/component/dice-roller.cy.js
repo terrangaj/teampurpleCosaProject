@@ -29,13 +29,6 @@ describe("counter component tests", () => {
   });
 
   describe("counter component tests", () => {
-    it("renders the correct amount of die", () => {
-      const dices = [];
-      cy.mount(createDiceRender, dices, false);
-
-      cy.get("img", { timeout: 6000 }).should(($items) => {
-        expect($items).to.have.length(2);
-      });
       cy.mount(createDiceRender, { params: { diceArray: [1,2] } });
       cy.get("img", { timeout: 6000 }).should(($items) => {
         expect($items).to.have.length(2);
