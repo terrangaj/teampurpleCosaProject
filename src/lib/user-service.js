@@ -39,6 +39,8 @@ export async function getUser() {
 
 
 
+
+
 /**
  * This function clears the local storage and sends them to the 
  * home page
@@ -89,7 +91,6 @@ export async function getPersonal(game) {
 
     //The if statement will be used to determin how a game is sorted by score with ascending or decending
     //TODO add more games to the statement to determine the sort order
-
     //TODO: add username to parameter, can specify the top 3, use and modify getGlobalLeaderboard
     if (game === "yahtzee-count-global-scores" || game === "craps-global-scores") {
         gameScores = await getGlobal( game, {sortOrder: '-score'});
@@ -224,6 +225,16 @@ export async function modifyAvatar(gamertag, avatar)
     });
 
     return updateResult.ok;
+}
+
+
+export async function validateGamertag(newGamertag)
+{
+    const result = await fetch(`/api/users`);
+    const users = await result.json();
+
+    return users.some(users => users.gamerTag.toLowerCase() == newGamertag.toLowerCase());
+
 }
 
 

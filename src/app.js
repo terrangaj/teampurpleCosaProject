@@ -23,8 +23,6 @@ const router = new Navigo("/", { linksSelector: "a" });
 
 // !FOOTER ADDITION
 let messages = await getFooterMessages();
-
-
 const footerElement = document.querySelector('.footer');
 renderFooter(footerElement,messages);
 

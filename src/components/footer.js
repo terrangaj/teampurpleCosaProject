@@ -5,6 +5,7 @@ import { getFooterMessages } from "../lib/messages-service";
  * TODO: Validation for gamertag
  * TODO: Update UML and SEQ diagrams
  * TODO: Create component and e2e testing
+ * TODO: Acceptance Test
  * TODO: Fix getPersonal(): Change to API search query
  */
 

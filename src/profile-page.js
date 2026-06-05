@@ -6,12 +6,14 @@
  * Purpose: Allows user to view and interact with the profile page
  */
 
-import renderPersonalLeaderboard from "./components/personal-leaderboard"
+import renderPersonalLeaderboard  from "./components/personal-leaderboard"
+
 import { modifyGamertag } from "./lib/user-service";
 import { modifyAvatar } from "./lib/user-service";
 import { getUser } from "./lib/user-service";
 import { getPersonal } from "./lib/user-service";
 import { getLocalUser } from "./lib/user-service";
+import { validateGamertag } from "./lib/user-service";
 
 
 /**
@@ -53,7 +55,7 @@ export default async function renderProfilePage(
                 </div>
                 <div class="modal-body">
                     <label for="gamerTag"><strong>New Gamertag:</strong></label>
-                    <div><input id="gamerTag" type /></div>
+                    <div id="gamertagBody"><input id="gamerTag"/></div>
                 </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -161,9 +163,11 @@ export default async function renderProfilePage(
     renderPersonalLeaderboard(document.querySelector('#YahtzeeCountList'), { scores: yahtzeeScores});
     renderPersonalLeaderboard(document.querySelector('#CrapsList'), { scores: crapsScores});
 
-
     const editGamertag = document.getElementById("editGamertag");
     const gamertagInput = document.getElementById("gamerTag");
+    const gamertagBody = document.getElementById("gamertagBody");
+    
+    
 
     /**
      * This onclick listener will take in the old and new gamer tags and update it both in the api
@@ -172,13 +176,26 @@ export default async function renderProfilePage(
     editGamertag.addEventListener("click", async () => {
         const newTag = gamertagInput.value;
         console.log(newTag);
+        if(validateGamertag(newTag))
+        {
+            console.log("VALIDATE TRIGGERED");
+
+            const validateMsg = document.createElement('div');
+            gamertagBody.appendChild(validateMsg);
+            validateMsg.classList.add("invalid-feedback");
+            validateMsg.innerText = "Please use a unique Gamertag";
+
+            gamertagInput.classList.add("form-control");
+            gamertagInput.classList.add("is-invalid");
+
+            console.log("END OF VALIDATE");
+            return;
+        }
         await modifyGamertag(user.gamerTag, newTag);
         const localUser = await getLocalUser(user.email);
         localStorage.setItem('currentUser', JSON.stringify(localUser[0]));
         window.location.href = "/profile";
         console.log(localUser);
-        
-        
     });
 
      const avatarEdit = document.getElementById("avatarEdit");
@@ -191,6 +208,8 @@ export default async function renderProfilePage(
         localStorage.setItem('currentUser', JSON.stringify(localUser[0]));
         window.location.href = "/profile";
     })
+
+
 
     
 
