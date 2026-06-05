@@ -167,7 +167,7 @@ export default async function renderProfilePage(
     const gamertagInput = document.getElementById("gamerTag");
     const gamertagBody = document.getElementById("gamertagBody");
     
-    
+    let validateError = false;
 
     /**
      * This onclick listener will take in the old and new gamer tags and update it both in the api
@@ -176,19 +176,21 @@ export default async function renderProfilePage(
     editGamertag.addEventListener("click", async () => {
         const newTag = gamertagInput.value;
         console.log(newTag);
-        if(validateGamertag(newTag))
+        let validateBoolean = await validateGamertag(newTag);
+        if(validateBoolean)
         {
-            console.log("VALIDATE TRIGGERED");
-
+            console.log(validateError);
             const validateMsg = document.createElement('div');
-            gamertagBody.appendChild(validateMsg);
-            validateMsg.classList.add("invalid-feedback");
-            validateMsg.innerText = "Please use a unique Gamertag";
-
-            gamertagInput.classList.add("form-control");
-            gamertagInput.classList.add("is-invalid");
-
-            console.log("END OF VALIDATE");
+            if (!validateError)
+            {
+                gamertagBody.appendChild(validateMsg);
+                validateMsg.classList.add("invalid-feedback");
+                validateMsg.innerText = "Please use a unique Gamertag";
+                gamertagInput.classList.add("form-control");
+                gamertagInput.classList.add("is-invalid");
+                validateError = true;
+                console.log(validateError);
+            }
             return;
         }
         await modifyGamertag(user.gamerTag, newTag);
