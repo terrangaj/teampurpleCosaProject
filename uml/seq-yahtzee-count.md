@@ -15,6 +15,7 @@ sequenceDiagram
     participant ysc as YahtzeeScoreChart<br><<component>>
     participant dr as DiceRoller<br><<component>>
     participant sservice as ScoreService<br><<service>>
+    participant api as JSON API<br><<component>>
 
     u->>ycp: navigates to page
     activate ycp
@@ -45,48 +46,59 @@ sequenceDiagram
     dr->>ycp: doneRoll()
     ycp-->>u: Displays new dice roll
 
-    alt User saves a dice
+    alt User saves or unsaves a dice
         u->>ycp: User clicks on dice
-        %%what else...
+        ycp->>dr: toggles locked class on dice
     end
 
 
     u->>ycp: User clicks on category
+    ycp->>ysc: category anonymous click function called
     ysc->>ysc: verifyScore();
 
     alt User dice are not allowed to score
-        ysc->>ysc: returns false:boolean 
+        ysc-->>ysc: returns false:boolean 
         
     else User dice are allowed to score
-        ysc->>ysc: returns true:boolean 
-        ycp->>ysc: addScore(scoreSelection)
+        ysc-->>ysc: returns true: boolean 
+        ysc->>ysc: addScore(scoreSelection)
         ysc-->>ysc: returns input: int
         ysc->>ysc: updateScore()
         ysc-->>ysc: returns score: int
+        ysc-->>ycp: renders score updates
+        ycp-->>u: Displays updated score and score chart
     end
 
+    alt Not all categories filled
+        ysc->>ysc: gameOver()
+        ysc-->>ysc: returns false: boolean
 
-    ysc-->>u: Display updated score
+    else All categories filled
+        ysc->>ysc: gameOver()
+        ysc-->>ysc: returns true: boolean
 
-    
-
-    %% Submit score function from the pass by reference. YahtzeeCountPage
-    %% is the only one that talks to ScoreService
-    alt All categories filled
         deactivate dr
 
-        ysc->>ysc: buildScoreObject(score)
-        ysc-->>ysc: returns scoreObject: Object
+        ysc->>ycp: submitScore(score)
+        deactivate ysc
 
-        ysc->>ycp: submitScore(scoreObject)
         ycp->>sservice: uploadYahtzeeCountScore()
         activate sservice
-        sservice-->>ycp: returns confirmationMessage: String
-        deactivate sservice
-        ycp-->>u: renders Confirmation Message
+
+        alt User is logged in
+            sservice->>api: score posted
+            activate api
+            deactivate api
+            sservice-->>ycp: returns boolean: true
+            ycp-->>u: renders Score Submitted message
+        else User is playing as a guest
+            sservice-->>ycp: returns boolean: false
+            ycp-->>u: renders Must Log In message
+        end
     end
 
+    deactivate sservice
     deactivate ycp
-    deactivate ysc
+    
 
 ```

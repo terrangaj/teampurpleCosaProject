@@ -100,6 +100,7 @@ export default async function renderYahtzeeCountBasicPage(
       return -1;
     },
     submitScore: function (scoreObject) {
+      //!check with carter
       return uploadYahtzeeCountScore(scoreObject);
     },
   };

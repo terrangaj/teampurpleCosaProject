@@ -8,7 +8,7 @@ Purpose:     Displays and allows the user to score a Yahtzee roll.
 
 /** Array of strings for all categories to score in a Yahtzee game*/
 const CATEGORIES = [
-  "Aces",
+  "Ones",
   "Twos",
   "Threes",
   "Fours",
@@ -44,12 +44,7 @@ export default function renderYahtzeeScoreChart(
     score: 0,
     basicMode: false,
     rolls: 0,
-    numdice: 5,
     diceArray: [1, 5, 1, 6, 1],
-    lockable: true,
-    doneRoll: function() {
-      //Keeps track of how many 1s are rolled, 2s are rolled, etc.
-    },
     addScore: function () {
       this.score += 1;
       return 1;
@@ -103,14 +98,19 @@ export default function renderYahtzeeScoreChart(
 
         // Update the category's score and update the total score.
         this.innerText += " " + pointsScored;
+        this.classList.add("text-primary");
+        this.classList.add("fw-bold");
+        this.classList.remove("text-dark");
         updateScore(params.score, element);
 
         // Once the game is over, run the function that determines how the score
         // should be processed.
         if (gameOver()) {
-          //!let scoreObject = buildScoreObject(params.score);
+          let confirmationMessage;
           if(params.submitScore(params.score)){
-            let confirmationMessage = "Score Submitted";
+            confirmationMessage = "Score Submitted";
+          } else {
+            confirmationMessage = "Must be logged in to submit score";
           }
           element.children.namedItem("roundCount").innerText =
             `Round ${categoriesFilled}/13 - Game Complete!`;
@@ -213,7 +213,7 @@ function verifyScore(e, diceArray) {
   }
 
   switch(categoryClicked){
-    case "Aces":
+    case "Ones":
       if(numbersRolled[0] >= 3){
         return true;
       }
