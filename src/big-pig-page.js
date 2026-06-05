@@ -2,7 +2,7 @@
 
 import createDiceRender from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
-import {uploadBigPigScore , getGlobalThree} from "./lib/scores-service.js";
+import { uploadBigPigScore, getGlobalThree } from "./lib/scores-service.js";
 
 export default async function renderPigPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -23,6 +23,10 @@ export default async function renderPigPage(
             <button id="btnBank" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
             <button id="btnScore" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">hello vro</button>
             <div class="fw-bold fs-3 mt-3" id="totalScore">Total Score: 0/100</div>
+            <div class="d-flex justify-content-center fw-bold fs-3 mt-3" id="totalScore">
+              <div id="rollDisp" class="p-2 border-right border-3 border-secondary">Rolls: 0</div>
+              <div id="bankDisp" class="p-2">Banks: 0</div>
+            </div>
     </div>
    
     <div class="invisible">
@@ -40,21 +44,25 @@ export default async function renderPigPage(
                 <h1>WINNER!</h1>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">play again</button>
         </div>
       </div>
     </div>
   </div>
 </div>
   `;
-  const crapsScores = await getGlobalThree("big-pig-global-scores", {
-    sortOrder: "-score",
-    paging: { page: params.pageNum, limit: 3 },
-  });
+  async function updateLeaderboard(){
+    const bigPigScores = await getGlobalThree("big-pig-global-scores", {
+      sortOrder: "-score",
+      paging: { page: params.pageNum, limit: 3 },
+    });
 
-  renderLeaderboardList(document.getElementById("leaderBoard"), {
-    scores: crapsScores,
-  });
+    renderLeaderboardList(document.getElementById("leaderBoard"), {
+      scores: bigPigScores,
+    });
+  }
+
+  updateLeaderboard();
 
   let currScore = 0;
   let heldScore = 0;
@@ -63,11 +71,10 @@ export default async function renderPigPage(
   let turnsSinceLastHold = 0;
 
   const sharedParams = {
-    diceArray: [5,5],
+    diceArray: [5, 5],
     lockable: false,
     doneRoll: function () {
       scoreCheck();
-      totalTurns++;
     },
   };
 
@@ -80,15 +87,22 @@ export default async function renderPigPage(
   const score = document.getElementById("btnScore");
   score.addEventListener("click", gimmiethescore);
 
+  function updateScreen(){
+    document.getElementById("currScore").innerHTML = currScore;
+    document.getElementById("totalScore").innerHTML =`Total Score: ${heldScore}/100`;
+
+    document.getElementById("bankDisp").innerHTML = `Banks: ${totalHolds}`;
+    document.getElementById("rollDisp").innerHTML =`Rolls: ${totalTurns + turnsSinceLastHold}`;
+  }
+
   function bankScore() {
     heldScore = heldScore + currScore > 100 ? 100 : heldScore + currScore;
     currScore = 0;
-    turnsSinceLastHold = totalTurns;
+    turnsSinceLastHold += totalTurns;
+    totalTurns = 0;
     totalHolds++;
     btn.disabled = true;
-    document.getElementById("currScore").innerHTML = currScore;
-    document.getElementById("totalScore").innerHTML =
-      `Total Score: ${heldScore}/100`;
+    updateScreen();
     if (heldScore >= 100) {
       gameEnd();
     }
@@ -133,37 +147,38 @@ export default async function renderPigPage(
     const firstRoll = sharedParams.diceArray[0];
     const secondRoll = sharedParams.diceArray[1];
 
-    switch(firstRoll){
+    switch (firstRoll) {
       case 1:
         if (secondRoll === 1) {
           currScore += 25;
+          totalTurns++;
           btn.disabled = false;
-        } 
-        else {
+        } else {
           currScore = 0;
           totalTurns = 0;
           btn.disabled = true;
         }
-        if(currScore + heldScore >= 100){
+        if (currScore + heldScore >= 100) {
           bankScore();
         }
-        totalTurns++;
+        updateScreen();
         break;
 
       default:
-        if(secondRoll === 1){
+        if (secondRoll === 1) {
           currScore = 0;
           totalTurns = 0;
           btn.disabled = true;
-        }
-        else{
-          currScore += firstRoll === secondRoll ? firstRoll * 4 : firstRoll + secondRoll;
+        } else {
+          currScore +=
+            firstRoll === secondRoll ? firstRoll * 4 : firstRoll + secondRoll;
+          totalTurns++;
           btn.disabled = false;
         }
-        if(currScore + heldScore >= 100){
+        if (currScore + heldScore >= 100) {
           bankScore();
         }
-        totalTurns++;
+        updateScreen();
         break;
     }
 
@@ -176,8 +191,9 @@ export default async function renderPigPage(
     totalTurns = 0;
     totalHolds = 0;
 
-    document.getElementById("currScore").innerText = currScore;
-    document.getElementById("totalScore").innerText= `Total Score: 0/100`;
+    updateLeaderboard();
+    updateScreen();
+
     btn.disabled = true;
   }
 

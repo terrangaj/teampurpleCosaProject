@@ -13,3 +13,11 @@ export const formatDateTime = (new Intl.DateTimeFormat("en-CA",
 
 export const formatTime = (new Intl.DateTimeFormat("en-CA",
     {timeStyle: "short"})).format;
+
+    /**
+     * 
+     * @param {Number} num 
+     */
+    export function formatFloat(num){
+        num.toFixed(2);
+    };

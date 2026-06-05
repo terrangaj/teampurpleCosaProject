@@ -3,6 +3,7 @@
 import createDiceRender from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import {uploadPigScore , getGlobalThree} from "./lib/scores-service.js";
+import { formatFloat } from "./lib/formatter.js";
 
 export default async function renderPigPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -23,6 +24,10 @@ export default async function renderPigPage(
             <button id="btnBank" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
             <button id="btnScore" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">hello vro</button>
             <div class="fw-bold fs-3 mt-3" id="totalScore">Total Score: 0/100</div>
+            <div class="d-flex justify-content-center fw-bold fs-3 mt-3" id="totalScore">
+              <div id="rollDisp" class="p-2 border-right border-3 border-secondary">Rolls: 0</div>
+              <div id="bankDisp" class="p-2">Banks: 0</div>
+            </div>
     </div>
    
     <div class="invisible">
@@ -47,16 +52,27 @@ export default async function renderPigPage(
   </div>
 </div>
   `;
-  const crapsScores = await getGlobalThree("pig-global-scores", {
-    sortOrder: "-score",
-    paging: { page: params.pageNum, limit: 3 },
-  });
+  async function updateLeaderboard(){
+    const pigScores = await getGlobalThree("pig-global-scores", {
+      sortOrder: "-score",
+      paging: { page: params.pageNum, limit: 3 },
+    });
 
-  renderLeaderboardList(document.getElementById("leaderBoard"), {
-    scores: crapsScores,
-  });
+    renderLeaderboardList(document.getElementById("leaderBoard"), {
+      scores: pigScores,
+    });
+  }
 
-  let gameActive = true;
+  function updateScreen(){
+    document.getElementById("currScore").innerHTML = currScore;
+    document.getElementById("totalScore").innerHTML =`Total Score: ${heldScore}/100`;
+
+    document.getElementById("bankDisp").innerHTML = `Banks: ${totalHolds}`;
+    document.getElementById("rollDisp").innerHTML =`Rolls: ${totalTurns + turnsSinceLastHold}`;
+  }
+
+  updateLeaderboard();
+
   let currScore = 0;
   let heldScore = 0;
   let totalTurns = 0;
@@ -68,7 +84,6 @@ export default async function renderPigPage(
     lockable: false,
     doneRoll: function () {
       scoreCheck();
-      totalTurns++;
     },
   };
 
@@ -86,10 +101,11 @@ export default async function renderPigPage(
     heldScore = heldScore + currScore > 100 ? 100 : heldScore + currScore;
     currScore = 0;
     turnsSinceLastHold = totalTurns;
+    totalTurns = 0;
     totalHolds++;
-    document.getElementById("currScore").innerHTML = currScore;
-    document.getElementById("totalScore").innerHTML =
-      `Total Score: ${heldScore}/100`;
+
+    updateScreen();
+
     if (heldScore >= 100) {
       gameEnd();
     }
@@ -132,7 +148,6 @@ export default async function renderPigPage(
 
   const streak = document.getElementById("streak");
 
-  let firstRoll;
   function scoreCheck() {
     const currentRoll = sharedParams.diceArray[0];
 
@@ -142,8 +157,10 @@ export default async function renderPigPage(
       totalTurns = 0;
     } else {
       currScore += currentRoll;
+      totalTurns++;
       btn.disabled = false;
     }
+    updateScreen();
     if(currScore + heldScore >= 100){
       bankScore();
     }
@@ -157,24 +174,16 @@ export default async function renderPigPage(
     totalTurns = 0;
     totalHolds = 0;
 
-    document.getElementById("currScore").innerText = currScore;
-    document.getElementById("totalScore").innerText= `Total Score: 0/100`;
+    updateLeaderboard();
+    updateScreen();
+
     btn.disabled = true;
   }
 
   document.getElementById("resetWin").addEventListener("click", resetGame);
 
-  function evaluateStreak() {
-    if (winStreak >= allTimeStreak) {
-      allTimeStreak = winStreak;
-
-      document.getElementById("allTime").innerHTML =
-        `All Time Win Streak: ${allTimeStreak}`;
-    }
-  }
-
   function modalEnd() {
-    uploadPigScore(Math.floor(turnsSinceLastHold / totalHolds));
+    uploadPigScore(formatFloat(turnsSinceLastHold / totalHolds));
     resetGame();
     document.getElementById("win").click();
   }
