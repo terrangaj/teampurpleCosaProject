@@ -65,7 +65,7 @@ export default async function renderYahtzeeCountPage(
 
       stq.addEventListener("hidden.bs.modal", function () {
         if (factsSharedParams.correct === true) {
-          return uploadYahtzeeCountScore(scoreObject);
+          uploadYahtzeeCountScore(scoreObject);
         } else {
           console.log("gg");
         }

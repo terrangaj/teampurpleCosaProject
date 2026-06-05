@@ -122,10 +122,10 @@ export function showSkillTestingQuestion(element, params) {
         let label = document.querySelector(
           `label[for=${checkedButton[0].getAttribute("id")}]`,
         );
-
         label.setAttribute("class", "btn btn-success rounded-3 text-start");
         params.correct = true;
       } else {
+      
         let label = document.querySelector(
           `label[for=${checkedButton[0].getAttribute("id")}]`,
         );
@@ -145,5 +145,5 @@ export function showSkillTestingQuestion(element, params) {
   // Display the modal
   stqModal.show();
 
-  return "Showing Modal";
+  return "Showing modal";
 }

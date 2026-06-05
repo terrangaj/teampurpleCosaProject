@@ -67,7 +67,7 @@ export default function renderYahtzeeScoreChart(
     let newCategory = createCategory(category);
 
     // Add the click listener that contains the logic for adding score.
-    newCategory.addEventListener("click", function () {
+     newCategory.addEventListener("click", function () {
       // First, make sure the element isn't score already.
       // Return and do nothing if the category has already been scored.
       let x = newCategory.innerText.indexOf(":") + 1;
