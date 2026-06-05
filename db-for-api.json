@@ -305,7 +305,7 @@
       "userID": "123",
       "userGamerTag": "JohnDoe",
       "userProfilePicture": "deer",
-      "score": 1e58,
+      "score": 1e+58,
       "dateAchieved": "2026-05-27T15:34:58.994Z",
       "id": "VRoCcybFKd8"
     },
@@ -332,6 +332,38 @@
       "score": 6500,
       "dateAchieved": "2026-5-27",
       "id": "fCFgHgvXZ98"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 728,
+      "dateAchieved": "2026-6-5",
+      "id": "fTxtOQTXGqw"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 111387,
+      "dateAchieved": "2026-6-5",
+      "id": "YGTw7WdGXQ0"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 143,
+      "dateAchieved": "2026-6-5",
+      "id": "IWItfB_4QfI"
+    },
+    {
+      "userID": "123",
+      "userGamerTag": "JohnDoe",
+      "userProfilePicture": "deer",
+      "score": 299,
+      "dateAchieved": "2026-6-5",
+      "id": "2CioU_inCGI"
     }
   ],
   "users": [

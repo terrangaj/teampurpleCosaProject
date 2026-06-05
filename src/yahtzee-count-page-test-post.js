@@ -51,7 +51,10 @@ export default function renderYahtzeeCountPostPage(
       return -1;
     },
     submitScore: async function () {
-      return await uploadYahtzeeCountScorePost(this.score);
+      let answer = await testThis();
+      if (answer === 1) {
+        return await uploadYahtzeeCountScorePost(this.score);
+      }
     },
   };
 
@@ -59,4 +62,15 @@ export default function renderYahtzeeCountPostPage(
 
   //return the element in case it is needed for further logic
   return element;
+}
+
+async function testThis() {
+  let test = new Promise((resolve, reject) => {
+    setTimeout(() => {
+      console.log("test");
+      resolve(1);
+    }, 5000);
+  });
+
+  return test;
 }
