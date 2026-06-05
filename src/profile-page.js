@@ -37,11 +37,11 @@ export default async function renderProfilePage(
     </div>
 
     <div id='profile' class="d-flex justify-content-center align-items-center">
-        <img src="images/edit.png" class="btn" data-bs-toggle="modal" data-bs-target="#avatarBackdrop"></img>
-        <img src='images/${user.profilePicture}.png' class="mw-75"/>
+        <img id="editProfilePic" src="images/edit.png" class="btn" data-bs-toggle="modal" data-bs-target="#avatarBackdrop"></img>
+        <img id="profilePic" src='images/${user.profilePicture}.png' class="mw-75"/>
         <div class="align-items-left"> 
         <h4 class="text-danger">${user.isAdmin === 1 ? "Administrator Account" : ""}</h4>
-        <h2 id="username">${user.gamerTag}<img src="images/edit.png" class="btn" data-bs-toggle="modal" data-bs-target="#staticBackdrop"></img></h2>
+        <h2 id="username">${user.gamerTag}<img id="editUsername" src="images/edit.png" class="btn" data-bs-toggle="modal" data-bs-target="#staticBackdrop"></img></h2>
         <h4>${user.email}</h4>
 
         <!-- GAMERTAG MODAL -->
@@ -55,10 +55,12 @@ export default async function renderProfilePage(
                 </div>
                 <div class="modal-body">
                     <label for="gamerTag"><strong>New Gamertag:</strong></label>
-                    <div id="gamertagBody"><input id="gamerTag"/></div>
+                    <div id="gamertagBody">
+                        <input id="gamerTag"/>
+                    </div>
                 </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button id="closeGamertagModal" type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         <button id="editGamertag" type="button" class="btn btn-primary">Save</button>
                     </div>
                 </div>
@@ -83,42 +85,42 @@ export default async function renderProfilePage(
                                 <div>
                                 <input type="radio" class="btn-check" name="avatarName" id="avatar-bison" value="bison" checked  />
                                 <label class="btn btn-outline-primary p-1" for="avatar-bison">
-                                    <img src="/images/bison.png" alt="Bison" style=width:64px;height:64px;object-fit:contain
+                                    <img id="bison" src="/images/bison.png" alt="Bison" style=width:64px;height:64px;object-fit:contain
                                 </label>
                                 </div>
 
                                 <div>
                                 <input type="radio" class="btn-check" name="avatarName" id="avatar-deer" value="deer" />
                                 <label class="btn btn-outline-primary p-1" for="avatar-deer">
-                                    <img src="/images/deer.png" alt="Deer" style=width:64px;height:64px;object-fit:contain
+                                    <img id="deer" src="/images/deer.png" alt="Deer" style=width:64px;height:64px;object-fit:contain
                                 </label>
                                 </div>
 
                                 <div>
                                 <input type="radio" class="btn-check" name="avatarName" id="avatar-elephant" value="elephant" />
                                 <label class="btn btn-outline-primary p-1" for="avatar-elephant">
-                                    <img src="/images/elephant.png" alt="Elephant" style=width:64px;height:64px;object-fit:contain
+                                    <img id="elephant" src="/images/elephant.png" alt="Elephant" style=width:64px;height:64px;object-fit:contain
                                 </label>
                                 </div>
 
                                 <div>
                                 <input type="radio" class="btn-check" name="avatarName" id="avatar-monkey" value="monkey" />
                                 <label class="btn btn-outline-primary p-1" for="avatar-monkey">
-                                    <img src="/images/monkey.png" alt="Monkey" style=width:64px;height:64px;object-fit:contain
+                                    <img id="monkey" src="/images/monkey.png" alt="Monkey" style=width:64px;height:64px;object-fit:contain
                                 </label>
                                 </div>
 
                                 <div>
                                 <input type="radio" class="btn-check" name="avatarName" id="avatar-squirrel" value="squirrel" />
                                 <label class="btn btn-outline-primary p-1" for="avatar-squirrel">
-                                    <img src="/images/squirrel.png" alt="Squirrel" style=width:64px;height:64px;object-fit:contain
+                                    <img id="squirrel" src="/images/squirrel.png" alt="Squirrel" style=width:64px;height:64px;object-fit:contain
                                 </label>
                                 </div>
 
                                 <div>
                                 <input type="radio" class="btn-check" name="avatarName" id="avatar-tiger" value="tiger" />
                                 <label class="btn btn-outline-primary p-1" for="avatar-tiger">
-                                    <img src="/images/tiger.png" alt="Tiger" style=width:64px;height:64px;object-fit:contain
+                                    <img id="tiger" src="/images/tiger.png" alt="Tiger" style=width:64px;height:64px;object-fit:contain
                                 </label>
                                 </div>
                             </div>
@@ -197,7 +199,7 @@ export default async function renderProfilePage(
             {
                 gamertagBody.appendChild(validateMsg);
                 validateMsg.classList.add("invalid-feedback");
-                
+                validateMsg.id = "validateMsg"
                 gamertagInput.classList.add("form-control");
                 gamertagInput.classList.add("is-invalid");
                 validateError = true;
@@ -206,7 +208,6 @@ export default async function renderProfilePage(
 
             if(validateBoolean)
             {
-                validateMsg.innerText = "";
                 validateMsg.innerText = "Please use a unique username";
             }
             
