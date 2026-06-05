@@ -23,14 +23,12 @@ export default function renderYahtzeeCountPage(
 ) {
   // set the content of the element
   element.innerHTML = `
-    <div>
+    <div class="text-center">
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
         ${params.title}</h1>
-        <input id="scoreInput" type="text" placeholder="Enter Score Here"/>
-        <div id="scoreChart" class="">
-        
-        </div>
     </div>
+    <input id="scoreInput" type="text" placeholder="Enter Score Here"/>
+    <div id="scoreChart" class=""> </div>
     `;
 
   // pass by reference object to send as params agruement to multiple components

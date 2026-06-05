@@ -10,18 +10,18 @@ export default function renderYahtzeePage(
 ) {
   //set the content for the home page
   element.innerHTML = `
-    <div>
+    <div class="text-center">
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech Logo" />
         ${params.title}</h1>
     </div>
     <div  class="container">
         <div id="games" class="row align-items-center">
-            <div class="col">
+            <div class="col text-center">
                     <a id="yahtzeeBasic" class="btn btn-primary p-5 rounded-5" href="/yahtzeecountbasic">
                         <h2>Basic</h2>
                     </a>
             </div>
-            <div class="col">
+            <div class="col text-center">
                 <a id="yahtzeeCheat" class="btn btn-primary p-5 rounded-5" href="/yahtzeecountcheat"><h2>Cheat</h2></a>
             </div>
         </div>

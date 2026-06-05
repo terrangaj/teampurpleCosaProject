@@ -8,7 +8,7 @@ export default async function renderCrapsPage(
 ) {
   // set the content of the element
   element.innerHTML = `
-    <div>
+    <div class="text-center">
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}</h1>
         <div></div>
     </div>

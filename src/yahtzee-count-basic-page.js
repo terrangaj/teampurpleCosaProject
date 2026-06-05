@@ -27,7 +27,7 @@ export default async function renderYahtzeeCountBasicPage(
   // set the content of the element
   element.innerHTML = `
     <div>
-        <div>
+        <div class="text-center">
         
           <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
           ${params.title} <img id="rules" src="/images/q-icon.svg" alt="help" class="rounded helpIcon" style="width: 45px" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight" /> 

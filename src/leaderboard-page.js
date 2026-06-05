@@ -13,7 +13,7 @@ export default async function renderLeaderboardPage(
 ) {
   //set the content for the leaderboard page
   element.innerHTML = `
-    <div>
+    <div class="text-center">
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech Logo" />
         ${params.title}</h1>
     </div>
