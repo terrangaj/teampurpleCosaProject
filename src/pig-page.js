@@ -2,8 +2,9 @@
 
 import createDiceRender from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
-import {uploadPigScore , getGlobalThree} from "./lib/scores-service.js";
+import { uploadPigScore, getGlobalThree } from "./lib/scores-service.js";
 import { formatFloat } from "./lib/formatter.js";
+import renderHelpButton from "./components/help-button.js";
 
 export default async function renderPigPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -12,25 +13,25 @@ export default async function renderPigPage(
   // set the content of the element
   element.innerHTML = `
     <div class="d-flex justify-content-center">
-        <h1 class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
+        <h1 id="h1" class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
     </div>
    
     <div class="position-relative d-flex justify-content-between mt-5" id="game">
-          <div id="leaderBoard" class="border border-3 border-secondary rounded" ></div>
+      <div id="leaderBoard" class="border border-3 border-secondary rounded" ></div>
         <div id="diceRoll" class="p-2 rounded"></div>
         <div id="stats" class="p-2 float-end border border-3 border-secondary bg-light text-center rounded">
             <h2 class="fw-bold m-3">Current Turn</h2>
             <div class="fw-bold fs-1 text-primary"  id="currScore">0</div>
             <button id="btnBank" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
-            <button id="btnScore" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">hello vro</button>
             <div class="fw-bold fs-3 mt-3" id="totalScore">Total Score: 0/100</div>
             <div class="d-flex justify-content-center fw-bold fs-3 mt-3" id="totalScore">
               <div id="rollDisp" class="p-2 border-right border-3 border-secondary">Rolls: 0</div>
               <div id="bankDisp" class="p-2">Banks: 0</div>
-            </div>
+        </div>
+      </div>
     </div>
    
-    <div class="invisible">
+    <div class="d-none">
       <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="win"></button>
     </div>
 
@@ -49,10 +50,9 @@ export default async function renderPigPage(
         </div>
       </div>
     </div>
-  </div>
 </div>
   `;
-  async function updateLeaderboard(){
+  async function updateLeaderboard() {
     const pigScores = await getGlobalThree("pig-global-scores", {
       sortOrder: "-score",
       paging: { page: params.pageNum, limit: 3 },
@@ -63,12 +63,14 @@ export default async function renderPigPage(
     });
   }
 
-  function updateScreen(){
+  function updateScreen() {
     document.getElementById("currScore").innerHTML = currScore;
-    document.getElementById("totalScore").innerHTML =`Total Score: ${heldScore}/100`;
+    document.getElementById("totalScore").innerHTML =
+      `Total Score: ${heldScore}/100`;
 
     document.getElementById("bankDisp").innerHTML = `Banks: ${totalHolds}`;
-    document.getElementById("rollDisp").innerHTML =`Rolls: ${totalTurns + turnsSinceLastHold}`;
+    document.getElementById("rollDisp").innerHTML =
+      `Rolls: ${totalTurns + turnsSinceLastHold}`;
   }
 
   updateLeaderboard();
@@ -79,6 +81,20 @@ export default async function renderPigPage(
   let totalHolds = 0;
   let turnsSinceLastHold = 0;
 
+  const helpParams = {
+    helpHTML: `1. The player will continually roll a dice until they score 100 points.<br><br>
+
+2. Every dice roll adds the face value of the die to your current turn score, except for a 1. which will set the current turn score back to 0.<br><br>
+
+3. At any point the player can bank their current turn score which will add it to their total score and reset their current turn score back to 0. <br><br>
+
+4. final scores are determined by the amount of banks divided by the ammount of rolls<br><br>
+
+5. Try to reach 100 points using the fewest banks possible! <br><br>
+
+`,
+  };
+
   const sharedParams = {
     diceArray: [5],
     lockable: false,
@@ -87,23 +103,21 @@ export default async function renderPigPage(
     },
   };
 
+  renderHelpButton(document.getElementById("h1"), helpParams);
   createDiceRender(document.getElementById("diceRoll"), sharedParams);
 
   const btn = document.getElementById("btnBank");
   btn.addEventListener("click", bankScore);
   btn.disabled = true;
 
-  const score = document.getElementById("btnScore");
-  score.addEventListener("click", gimmiethescore);
 
   function bankScore() {
-    document.getElementById("btnBank").disabled = true;
+    btn.disabled = true;
     heldScore = heldScore + currScore > 100 ? 100 : heldScore + currScore;
     currScore = 0;
-    turnsSinceLastHold = totalTurns;
+    turnsSinceLastHold += totalTurns;
     totalTurns = 0;
     totalHolds++;
-
     updateScreen();
 
     if (heldScore >= 100) {
@@ -115,12 +129,6 @@ export default async function renderPigPage(
     modalEnd();
   }
 
-  function gimmiethescore() {
-    currScore += 100;
-    document.getElementById("currScore").innerHTML = currScore;
-  }
-
-  let count = 0;
   element.insertAdjacentHTML(
     "beforeend",
     `
@@ -160,12 +168,10 @@ export default async function renderPigPage(
       totalTurns++;
       btn.disabled = false;
     }
-    updateScreen();
-    if(currScore + heldScore >= 100){
+    if (currScore + heldScore >= 100) {
       bankScore();
     }
-
-    document.getElementById("currScore").innerHTML = currScore;
+    updateScreen();
   }
 
   function resetGame() {
@@ -183,7 +189,9 @@ export default async function renderPigPage(
   document.getElementById("resetWin").addEventListener("click", resetGame);
 
   function modalEnd() {
-    uploadPigScore(formatFloat(turnsSinceLastHold / totalHolds));
+    console.log(turnsSinceLastHold);
+    console.log(totalHolds);
+    uploadPigScore(Math.floor((turnsSinceLastHold / totalHolds) * 100) / 100);
     resetGame();
     document.getElementById("win").click();
   }

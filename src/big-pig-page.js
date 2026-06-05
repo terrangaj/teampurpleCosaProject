@@ -3,6 +3,7 @@
 import createDiceRender from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import { uploadBigPigScore, getGlobalThree } from "./lib/scores-service.js";
+import renderHelpButton from "./components/help-button.js";
 
 export default async function renderPigPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -11,7 +12,7 @@ export default async function renderPigPage(
   // set the content of the element
   element.innerHTML = `
     <div class="d-flex justify-content-center">
-        <h1 class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
+        <h1 id="h1" class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
     </div>
    
     <div class="position-relative d-flex justify-content-between mt-5" id="game">
@@ -21,7 +22,6 @@ export default async function renderPigPage(
             <h2 class="fw-bold m-3">Current Turn</h2>
             <div class="fw-bold fs-1 text-primary"  id="currScore">0</div>
             <button id="btnBank" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">Bank</button>
-            <button id="btnScore" class="rollButton btn btn-primary w-75 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto">hello vro</button>
             <div class="fw-bold fs-3 mt-3" id="totalScore">Total Score: 0/100</div>
             <div class="d-flex justify-content-center fw-bold fs-3 mt-3" id="totalScore">
               <div id="rollDisp" class="p-2 border-right border-3 border-secondary">Rolls: 0</div>
@@ -64,11 +64,25 @@ export default async function renderPigPage(
 
   updateLeaderboard();
 
+
+
   let currScore = 0;
   let heldScore = 0;
   let totalTurns = 0;
   let totalHolds = 0;
   let turnsSinceLastHold = 0;
+
+const helpParams = {helpHTML: `1. The player will continually roll a dice until
+they score 100 points.<br><br> 2. Every dice roll adds the face value of the die
+to your current turn score, except for ones and double numbers. ones will set
+the current turn score back to 0 if it is only on a single die face. double
+numbers will add twice the count of the sum of the 2 numbers with double 1s
+adding 25 to the score<br><br> 3. At any point the player can bank their current
+turn score which will add it to their total score and reset their current turn
+score back to 0. <br><br> 4. final scores are determined by the amount of banks
+divided by the ammount of rolls<br><br> 5. Try to reach 100 points using the
+fewest banks possible! <br><br> `};
+  renderHelpButton(document.getElementById("h1"),helpParams);
 
   const sharedParams = {
     diceArray: [5, 5],
@@ -83,9 +97,6 @@ export default async function renderPigPage(
   const btn = document.getElementById("btnBank");
   btn.addEventListener("click", bankScore);
   btn.disabled = true;
-
-  const score = document.getElementById("btnScore");
-  score.addEventListener("click", gimmiethescore);
 
   function updateScreen(){
     document.getElementById("currScore").innerHTML = currScore;
@@ -110,11 +121,6 @@ export default async function renderPigPage(
 
   function gameEnd() {
     modalEnd();
-  }
-
-  function gimmiethescore() {
-    currScore += 100;
-    document.getElementById("currScore").innerHTML = currScore;
   }
 
   let count = 0;
@@ -200,7 +206,7 @@ export default async function renderPigPage(
   document.getElementById("resetWin").addEventListener("click", resetGame);
 
   function modalEnd() {
-    uploadBigPigScore(Math.floor(turnsSinceLastHold / totalHolds));
+    uploadBigPigScore(Math.floor((turnsSinceLastHold / totalHolds)*100)/100);
     resetGame();
     document.getElementById("win").click();
   }

@@ -51,19 +51,19 @@
       "dateAchieved": "2026-04-30"
     }
   ],
-  "pig-global-scores": [],
-  "big-pig-global-scores": [
+  "pig-global-scores": [
     {
-      "id": "NcFmo5nVrCI",
+      "id": "pvBox61ln-Y",
       "user": {
-        "id": "123",
         "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
+        "profilePicture": "deer",
+        "id": "123"
       },
-      "score": 3,
+      "score": 3.57,
       "dateAchieved": "2026-06-05"
     }
   ],
+  "big-pig-global-scores": [],
   "yahtzee-count-global-scores": [
     {
       "id": "1",

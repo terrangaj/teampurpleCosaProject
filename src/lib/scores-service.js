@@ -9,7 +9,7 @@
               translates/adapts the params into a URL query string to the api server
 */
 
-import {formatDate} from "./formatter.js";
+import {formatDate, formatFloat} from "./formatter.js";
 
 /**
  * getProducts function makes GET HTTPRequest to /products route on the api
@@ -60,9 +60,7 @@ export async function uploadPigScore(score) {
       profilePicture: profilePicture,
       id: id,
     };
-
-    let dateAchieved = new Date();
-    dateAchieved = formatDate();
+    let dateAchieved = formatDate();
     const result = await fetch("/api/pig-global-scores", {
       method: "POST",
       headers: {
@@ -92,8 +90,7 @@ export async function uploadBigPigScore(score) {
       profilePicture: profilePicture,
     };
 
-    let dateAchieved = new Date();
-    dateAchieved = dateAchieved.toISOString().split('T')[0];
+    let dateAchieved = dateAchieved.toISOString().split('T')[0];
     const result = await fetch("/api/big-pig-global-scores", {
       method: "POST",
       headers: {
