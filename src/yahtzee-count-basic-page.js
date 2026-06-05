@@ -37,9 +37,13 @@ export default async function renderYahtzeeCountBasicPage(
                 <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
               </div>
               <div class="offcanvas-body">
-                <p class="fs-5 text-center"> Roll Dice and attempt to score all Yahtzee categories in the least amount of turns as possible </p>
+                <p class="fs-6 text-center">Roll Dice and attempt to score all Yahtzee categories in the least amount of turns as possible
                 <br />
-                <p class="fs-5 text-center"> Once all categories are scored, you must answer a skill-testing question before you submit your score. If you fail, you have to restart and try again! </p>
+                <br />
+                Dice can lock and unlocked by clicking on them, locked dice will not be rolled when the roll button is clicked.
+                <br />
+                <br />
+                Once all categories are scored, you must answer a skill-testing question before you submit your score. If you fail, you have to restart and try again! </p>
                 <br />
                 <img src="/public/images/categories-box.png"  style="width: 370px" /> 
               </div>
@@ -58,7 +62,7 @@ export default async function renderYahtzeeCountBasicPage(
             <div id="diceRoller"> </div>
             <br/>
             <br/>
-            <div id="facts" class="text-center">Fact Placeholder</div>
+            <div id="facts" class="text-center">***Fact Placeholder***</div>
           </div>
 
           <div class="col-3">
@@ -82,7 +86,7 @@ export default async function renderYahtzeeCountBasicPage(
     diceArray: [0, 0, 0, 0, 0],
     lockable: true,
     doneRoll: function () {
-      sharedParams.rolls += 1;
+      //sharedParams.rolls += 1;
       document.getElementById("rolls").innerHTML =
         `Rolls: ${sharedParams.rolls}`;
       document.getElementById("scoreInput").value = sharedParams.rolls;

@@ -63,7 +63,7 @@ export default function renderYahtzeeScoreChart(
   element.classList.add("rounded-5");
   element.classList.add("bg-body-secondary");
   element.innerHTML = `
-        <h2 class="text-center text-dark">Scores & Charts</h2>
+        <h2 class="text-center">Scores & Charts</h2>
         <h3 id="roundCount" class="text-center">Round 0/13</h2>
         <ul id="categories" class="list-group list-group-flush"></ul>
         <h3 id="totalScore" class="text-center">Current Total: 0</h2>
@@ -108,8 +108,10 @@ export default function renderYahtzeeScoreChart(
         // Once the game is over, run the function that determines how the score
         // should be processed.
         if (gameOver()) {
-          let scoreObject = buildScoreObject(params.score);
-          let confirmationMessage = params.submitScore(scoreObject);
+          //!let scoreObject = buildScoreObject(params.score);
+          if(params.submitScore(params.score)){
+            let confirmationMessage = "Score Submitted";
+          }
           element.children.namedItem("roundCount").innerText =
             `Round ${categoriesFilled}/13 - Game Complete!`;
           element.children.namedItem("totalScore").innerHTML +=

@@ -46,7 +46,7 @@ export default async function renderProfilePage(
         <div class="row">
             <div class="col">
                 <h4 class="text-center">Yahtzee Count</h4>
-                <ol id= "YahtzeeCountList" class = "list-group list-group-numbered"></ol>
+                <ol id= "YahtzeeCountList" class = "list-group list-group-numbered border border-3 border-secondary rounded"></ol>
             </div>
             <div class="col">
                 <h4 class="text-center">Craps</h4>

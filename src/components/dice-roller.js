@@ -16,6 +16,7 @@ export default function createDiceRender(
   element = document.createElement("div"),
   params = {
     diceArray: [0, 0],
+    rolls:0,
     lockable:false,
     doneRoll: function () {
       return;
@@ -43,33 +44,60 @@ export default function createDiceRender(
 
   element.innerHTML += diceHTML;
 
+
+
   if (params.lockable) {
-    element.querySelectorAll(".dice").forEach((dice) => {
-      dice.addEventListener("click", ({ target: dice }) =>
-        dice.classList.toggle("locked"),
-      );
-    });
+      element.querySelectorAll(".dice").forEach((dice) => {
+          dice.addEventListener("click", ({ target: dice }) =>{
+            if (params.rolls > 0){
+              dice.classList.toggle("locked");
+            }
+            
+          });
+        });
+      
+    
   }
 
   const btn = element.querySelector(".rollButton");
-  btn.addEventListener("click", rollDie);
+  btn.addEventListener("click", diceAnimate);
 
   function rollDie() {
+    params.rolls++;
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
     if (unlockedArr.length == 0){
       return;
     }
-    console.log(unlockedArr);
     for (let i = 0; i < unlockedArr.length; i++) {
       let currentDie = unlockedArr[i];
-      console.log(currentDie);
       let currentRoll = Math.floor(Math.random() * 6) + 1;
       currentDie.querySelector("img").src = `/images/dice${currentRoll}.png`;
       params.diceArray[currentDie.getAttribute("data-array-index")] =
         currentRoll;
     }
     params.doneRoll();
+  }
+
+  function diceAnimate(){
+    
+    let interval = setInterval(shuffleDice, 100);
+    setTimeout(()=>{
+      clearInterval(interval);
+      rollDie();
+    }, 500)
+  }
+  
+
+  function shuffleDice(){
+    let unlocked = element.querySelectorAll(".dice:not(.locked)");
+    let unlockedArr = Array.from(unlocked);
+
+    for (let i = 0; i<unlockedArr.length; i++){
+      let currentDie = unlockedArr[i];
+      let currentRoll = Math.floor(Math.random()*6)+1;
+      currentDie.querySelector("img").src = `/images/dice${currentRoll}.png`;
+    }
   }
   return element;
 }
