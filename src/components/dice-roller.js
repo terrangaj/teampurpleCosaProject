@@ -12,7 +12,7 @@
       });
  * @returns
  */
-export default function createDiceRender(
+export default function renderDiceRoller(
   element = document.createElement("div"),
   params = {
     diceArray: [0, 0],

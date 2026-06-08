@@ -18,13 +18,17 @@ export default function renderPersonalLeaderboard(
 
     //use the built-in JS array function 'reduce' to convert the array of product objects in to an HTML string
     //reduce loops through each item in the products array and outputs an HTML string for each then joins them all in several list items
-    element.innerHTML = params.scores.reduce((str, p) => `
-    ${str}
-    <li class="border border-1 list-group-item m-1 p-2 d-flex bg-light  align-items-center text-dark">
-        <div class="p-2 flex-grow-1 text-center">${p.dateAchieved}</div>
-        <span class = "p-2 badge bg-primary rounded pill">${p.score}</span>
-    </li>
-    `, '');
+    if (params.scores.length === 0) {
+        element.innerHTML = `<li class=" d-flex  align-items-center"><span><Strong>No Scores Found</Strong></span></li>`;
+    } else {
+        element.innerHTML = params.scores.reduce((str, p) => `
+        ${str}
+        <li class="border border-1 list-group-item m-1 p-2 d-flex bg-light  align-items-center text-dark">
+            <div class="p-2 flex-grow-1 text-center">${p.dateAchieved}</div>
+            <span class = "p-2 badge bg-primary rounded pill">${p.score}</span>
+        </li>
+        `, '');
+    }
 
     
     return element;

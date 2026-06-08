@@ -34,7 +34,7 @@ export default function renderYahtzeeCountPage(
   // pass by reference object to send as params agruement to multiple components
   const sharedParams = {
     score: 0,
-    cheatMode: false,
+    basicMode: false,
     addScore: function () {
       const PATTERN = /^\d+$/;
       let input = document.getElementById("scoreInput").value.trim();
@@ -51,6 +51,16 @@ export default function renderYahtzeeCountPage(
     },
     submitScore: function (scoreObject) {
       return uploadYahtzeeCountScore(scoreObject);
+    },
+    finishGame: function () {
+
+      let confirmationMessage = " Score cannot be submitted in cheat mode";
+      
+      document.getElementById("roundCount").innerText =
+        `Round 13/13 - Game Complete!`;
+      document.getElementById("totalScore").innerHTML +=
+        "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
+      
     },
   };
 

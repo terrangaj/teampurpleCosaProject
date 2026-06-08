@@ -8,10 +8,11 @@ Purpose:     Displays and allows the user to play a game of Yahtzee Count.
 
 import renderYahtzeeScoreChart from "./components/yahtzee-score-chart.js";
 import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
-import createDiceRender from "./components/dice-roller.js";
+import renderDiceRoller from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import { getGlobalThree } from "./lib/scores-service.js";
 import renderHelpButton from "./components/help-button.js";
+
 
 /**
  * YahtzeeCountBasicPage Component - Acts like a "Page" and can be used in the router in main.js
@@ -141,7 +142,7 @@ export default async function renderYahtzeeCountBasicPage(
   renderHelpButton(document.getElementById("h1"), helpParams);
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
-  createDiceRender(document.getElementById("diceRoller"), sharedParams);
+  renderDiceRoller(document.getElementById("diceRoller"), sharedParams);
 
   renderLeaderboardList(document.getElementById("leaderBoard"), {
     //replace crapsScores with whatever game
