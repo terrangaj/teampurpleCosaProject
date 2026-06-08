@@ -11,31 +11,31 @@ title: User changes profile picture
 
    actor u as User
    participant app as App<br><view>
-   participant pe as ProfileEdit<br><<component>>
-   participant pes as ProfileEditService <br><<service>>
+   participant pp as ProfilePage<br><view>
+   participant us as ProfileEditService <br><<service>>
    participant db as DbForApi<br><<database>
 
    u->>app: navigates to a page
    
-   app->>pe: changeProfilePicture(gamertag,imagePath)
-   activate pe
+   app->>pp: navigate to
+   activate pp
+   
+   pp->>us: choose new profile picture
+   activate us
    
 
-    pe->> pes: modifyProfilePicture(gamertag:String,imagePath:String)
-    activate pes
-
-    pes->>db: Post(searchQuery,imagePath)
+    us->> db: modifyProfilePicture(oldGamertag:String,avatar:String)
     alt Profile picture could not update
         db-->>pes: boolean is false
     else
         db-->>pes: boolean is true
     end
 
-    pes-->>pe: boolean
-    deactivate pes
+    us-->>pp: boolean
+    deactivate us
 
-    pe-->>app: comfirmation message
-    deactivate pe
+    pp-->>app: comfirmation message
+    deactivate pp
     app-->>U: displays message 
 
 ```

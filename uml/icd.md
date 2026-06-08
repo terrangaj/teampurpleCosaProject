@@ -32,11 +32,15 @@ classDiagram
         +getUser(): JSON data
         +getGlobal(game, params): JSON data
         +getPersonal(game): Array[]
+        +modifyGamertag(oldGamertag:string,newGamertag:string):boolean
+        +modifyAvatar(gamertag:string, avatar:string):boolean
+        +validateGamertag(newGamertag:string):boolean
     }
 
     class UserList {
         +registerUser(User[]:user)
         +checkUser(email:string, password:string)
+        
     }
 
     class User {
@@ -116,7 +120,7 @@ classDiagram
         +pauseInterval()
     }
 
-    class FooterService{
+    class MessagesService{
         <<service>>
         +getFooterMessages():messages[]
     }
@@ -145,5 +149,9 @@ NavBar <-- ProfilePage: layout
 PersonalLeaderboard <-- ProfilePage: layout
 ProfilePage --> UserService: fetches data
 UserService --> User: uses
+Footer-->MessageService: calls
+ProfilePage-->UserService: Calls
+
+
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```
