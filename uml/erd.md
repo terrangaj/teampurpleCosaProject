@@ -34,25 +34,6 @@ erDiagram
       date dateAchieved
     }
 
-
-    Rounds {
-        int id PK
-        int roundNumber
-        int point
-        string outcome
-    }
-
-    Rolls {
-        int id PK
-        int roundID FK
-        int rollNumber
-        int die1
-        int die2
-        int total
-    }
-
-
-
     User {
         string id PK
         int isAdmin
@@ -65,4 +46,6 @@ erDiagram
     %% Relationships
     User ||--o{ CrapsGlobalScores: "has"
     User ||--o{ YahtzeeCountGlobalScores: "has"
+    User ||--o{ PigGlobalScores: "has"
+    User ||--o{ BigPigGlobalScores: "has"
 ```

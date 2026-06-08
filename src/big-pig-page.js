@@ -5,9 +5,9 @@ import renderLeaderboardList from "./components/leaderboard-list.js";
 import { uploadBigPigScore, getGlobalThree } from "./lib/scores-service.js";
 import renderHelpButton from "./components/help-button.js";
 
-export default async function renderPigPage(
+export default async function renderBigPigPage(
   element = document.createElement("div") /*default - new div element*/,
-  params = { title: "Pig", pageNum: 6 } /*default*/,
+  params = { title: "Big Pig", pageNum: 7 } /*default*/,
 ) {
   // set the content of the element
   element.innerHTML = `

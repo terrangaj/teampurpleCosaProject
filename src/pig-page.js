@@ -3,7 +3,6 @@
 import createDiceRender from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import { uploadPigScore, getGlobalThree } from "./lib/scores-service.js";
-import { formatFloat } from "./lib/formatter.js";
 import renderHelpButton from "./components/help-button.js";
 
 export default async function renderPigPage(
