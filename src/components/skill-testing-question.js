@@ -12,9 +12,9 @@ let correct;
 export default function renderSkillTestingQuestion(
   element = document.createElement("div") /*default - new div element*/,
   params = {
-      "question": "How long is an average lengthed question?",
-      "answers": ["One", "Three", "Four", "Six"],
-      "correctAnswer": 2,
+    question: "How long is an average lengthed question?",
+    answers: ["One", "Three", "Four", "Six"],
+    correctAnswer: 2,
   },
   /* default - object with: facts object */
 ) {
@@ -68,32 +68,30 @@ export default function renderSkillTestingQuestion(
 
 export function showSkillTestingQuestion(
   element,
-  params = {
-  "question": "How long is an average lengthed question?",
-    "answers": ["One", "Three", "Four", "Six"],
-    "correctAnswer": 2,
-
-  },
+  inputQuestion = [{
+    question: "How long is an average lengthed question?",
+    answers: ["One", "Three", "Four", "Six"],
+    correctAnswer: 2,
+  }],
 ) {
   let stqModal = new bootstrap.Modal("#" + element.getAttribute("id"));
 
-
-
   // Setup the modal first
-
-  let question = params.question;
-  let correctAnswer = params.correctAnswer;
+  let random = Math.floor(Math.random() * inputQuestion.length)
+  let question = inputQuestion[random].question;
+  let answers = inputQuestion[random].answers;
+  let correctAnswer = inputQuestion[random].correctAnswer;
 
   // Setup the title
-  document.getElementById("questionTitle").innerText = question.question;
+  document.getElementById("questionTitle").innerText = question;
 
   // Setup the options
   let btnGroup = document.getElementById("skillTestingBtnGroup");
 
-  for (let i = 0; i < question.answers.length; i++) {
+  for (let i = 0; i < answers.length; i++) {
     btnGroup.innerHTML += `
             <input type="radio" class="btn-check" name="btnAnswer" id="btnradio${i + 1}" value="${i}" autocomplete="off">
-            <label class="btn btn-primary rounded-3 text-start" for="btnradio${i + 1}">${i + 1}. ${question.answers[i]}</label>`;
+            <label class="btn btn-primary rounded-3 text-start" for="btnradio${i + 1}">${i + 1}. ${answers[i]}</label>`;
   }
 
   let rtnPromise = new Promise((resolve, reject) => {

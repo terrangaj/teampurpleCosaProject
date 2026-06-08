@@ -11,7 +11,11 @@ import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
 import renderSkillTestingQuestion, {
   showSkillTestingQuestion,
 } from "./components/skill-testing-question.js";
-import { getFacts, getQuestion } from "./lib/fact-service.js";
+import {
+  getFacts,
+  getQuestion,
+  getRandomQuestion,
+} from "./lib/fact-service.js";
 import renderFactDisplay, { updateFact } from "./components/fact-display.js";
 
 /**
@@ -54,34 +58,32 @@ export default async function renderYahtzeeCountPage(
         input = parseInt(input);
         this.score += input;
         document.getElementById("scoreInput").value = "";
-        updateFact(document.getElementById("fact"), factsSharedParams);
+        updateFact(document.getElementById("fact"));
         return input;
       }
       // If the RegEx fails, return -1 to indicate it failed.
       return -1;
     },
     submitScore: async function (scoreObject) {
-      let result = await showSkillTestingQuestion(stq, factsSharedParams);
+      let question = await getRandomQuestion(facts);
+      console.log(question);
+      let result = await showSkillTestingQuestion(stq, question);
       if (result === 1) {
         return uploadYahtzeeCountScore(scoreObject);
+      } else {
+        return "You fricken blow";
       }
-      else
-        {
-          return "You fricken blow";
-        }
     },
   };
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
 
-  let factsSharedParams = { facts: await getFacts()};
-  let questionSharedParams = {questions: await getQuestion("f1")};
+  let facts = await getFacts();
   let stq = renderSkillTestingQuestion(
     document.getElementById("skilltestingquestion"),
-    questionSharedParams,
   );
 
-  renderFactDisplay(document.getElementById("fact"), factsSharedParams);
+  renderFactDisplay(document.getElementById("fact"), facts);
 
   //return the element in case it is needed for further logic
   return element;

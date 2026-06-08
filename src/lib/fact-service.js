@@ -28,10 +28,10 @@ export async function getFacts(category) {
   return dataFromAPI.data || dataFromAPI;
 }
 
-export async function getQuestion(id){
-  const result = await fetch(`api/questions?id=${id}`)
+export async function getQuestion(id) {
+  const result = await fetch(`api/questions?factId=${id}`);
 
-  if(!result.ok){
+  if (!result.ok) {
     return [];
   }
 
@@ -39,10 +39,11 @@ export async function getQuestion(id){
   return dataFromApi;
 }
 
-export async function getRandomQuestion(facts){
-  let randQuestion = Math.floor(Math.random() * facts.length)
+export async function getRandomQuestion(facts) {
+  let randQuestion = Math.floor(Math.random() * facts.length);
   const fId = facts[randQuestion].id;
+
   const result = await getQuestion(fId);
+
   return result;
 }
-

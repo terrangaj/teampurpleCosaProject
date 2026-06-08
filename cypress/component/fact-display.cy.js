@@ -11,7 +11,8 @@ import renderFactDisplay from "../../src/components/fact-display";
 describe("Defualt Fact display compenent tests", () =>{
     it("renders the default fact", () =>{
         cy.mount(renderFactDisplay);
-        cy.get("p").should("have.text", "This is an average lengthed question");
+        cy.get("p").should("have.text", "The number 3 in French is 'trois'");
         })
     })
+
 
