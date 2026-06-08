@@ -37,7 +37,7 @@ export default async function renderCrapsPage(
           <h2 class="fw-bold"></h2>
           <p id="streak" class="fw-bold">Current Win Streak: 0</p>
         </div>
-        <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white bg-primary mt-3 rounded fw-bold" id="btnTable">
+        <button type="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="text-white btn btn-primary mt-3 rounded fw-bold" id="btnTable">
           Rolls Table
         </button>
         <div id="prevRolls" class="border border-2 border-secondary rounded text-center mt-3" style="width:250px">
