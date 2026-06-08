@@ -5,6 +5,9 @@ import renderHelpButton from "./components/help-button.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import {getGlobalThree} from "./lib/scores-service.js";
 import {uploadCrapsScore} from "./lib/scores-service.js";
+import renderFactDisplay, { updateFact } from "./components/fact-display.js";
+import { getFactsByCategory } from "./lib/fact-service.js";
+
 
 export default async function renderCrapsPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -158,10 +161,15 @@ export default async function renderCrapsPage(
         }
       }
       count++;
-      
     },
+
+    
+
     
   };
+
+  
+  
 
   document.getElementById("prevRolls")
   .insertAdjacentHTML("beforeend", `<p id="pointValue" class="fw-bold fs-5 border-top border-2 border-secondary mt-2 pt-2">Point Value: 0</p>`)

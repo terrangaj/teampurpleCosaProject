@@ -25,7 +25,7 @@ classDiagram
     }
 
     class DiceRoller{
-        +createDiceRender(element: HTMLElement, params: Object, diceArray: int[], score: int, lockable: bool, doneRoll()) HTMLElement
+        +renderDiceRoller(element: HTMLElement, params: Object, diceArray: int[], score: int, lockable: bool, doneRoll()) HTMLElement
     }
 
     class UserService {

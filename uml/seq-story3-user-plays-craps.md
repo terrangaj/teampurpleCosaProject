@@ -22,7 +22,7 @@ title: User plays craps
 
     p->>p: renderCrapsPage(element, params)
     p->>l: renderLeaderboardList(element, params)
-    p->>d: createDiceRender(element, params, diceArray)
+    p->>d: renderDiceRoller(element, params, diceArray)
     activate d
     d-->>p: Rendered Dice Component
     deactivate d

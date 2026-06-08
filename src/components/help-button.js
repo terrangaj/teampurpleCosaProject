@@ -4,7 +4,7 @@ export default function renderHelpButton(
     helpHTML: "Nothing to show",
   },
 ) {
-  element.innerHTML = `<div><img src="/images/q-icon.svg" id="helpButton" class="rounded helpIcon" alt="help" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+  element.innerHTML += `<img src="/images/q-icon.svg" id="helpButton" class="rounded helpIcon" alt="help" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
             <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
               <div class="offcanvas-header">
                 <h5 id="offcanvasRightLabel" class="fs-1">Rules</h5>
@@ -14,6 +14,7 @@ export default function renderHelpButton(
                 ${params.helpHTML}
               </div>
             </div>
-            </div>
+          
     `;
+    return element;
 }
