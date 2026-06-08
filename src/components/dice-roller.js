@@ -15,7 +15,8 @@
 export default function createDiceRender(
   element = document.createElement("div"),
   params = {
-    diceArray: [0, 0],
+    diceArray: [1, 2],
+    rolls:0,
     lockable:false,
     doneRoll: function () {
       return;
@@ -23,7 +24,7 @@ export default function createDiceRender(
   },
 ) {
   let diceHTML = `<div class="d-flex flex-column">`;
-  diceHTML += `<div class="d-flex flex-row align-items-center justify-content-center 2-100 gap-2 p-3 border border-2 rounded-3 border-secondary position-relative" stlye="min-width:0" id="diceGame" >`;
+  diceHTML += `<div id="diceRoller" class="d-flex flex-row align-items-center justify-content-center 2-100 gap-2 p-3 border border-2 rounded-3 border-secondary position-relative" stlye="min-width:0" id="diceGame" >`;
   for (let i = 1; i <= params.diceArray.length; i++) {
     diceHTML += `
     <div class="dice bg-white d-flex align-items-center justify-content-center p-2" style="flex:1 1 0;min-width:0;max-width:150px;aspect-ratio:1/1; " data-array-index="${i - 1}" >
@@ -34,7 +35,7 @@ export default function createDiceRender(
   diceHTML += `</div>`;
 
   diceHTML += `
-    <div id="buttons" class="text-center px-3 pb-3 ">
+    <div id="buttons" class="text-center px-3 pb-3 mt-2">
     <button id="btnRoll" class="rollButton btn btn-primary w-100 fw-bold text-uppercase rounded-3 fs-5 order-2 mt-auto" >Roll</button>
     </div>
   `;
@@ -43,20 +44,31 @@ export default function createDiceRender(
 
   element.innerHTML += diceHTML;
 
+
+
   if (params.lockable) {
-    element.querySelectorAll(".dice").forEach((dice) => {
-      dice.addEventListener("click", ({ target: dice }) =>
-        dice.classList.toggle("locked"),
-      );
-    });
+      element.querySelectorAll(".dice").forEach((dice) => {
+          dice.addEventListener("click", ({ target: dice }) =>{
+            if (params.rolls > 0){
+              dice.classList.toggle("locked");
+            }
+            
+          });
+        });
+      
+    
   }
 
   const btn = element.querySelector(".rollButton");
   btn.addEventListener("click", diceAnimate);
 
   function rollDie() {
+    params.rolls++;
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
+    if (unlockedArr.length == 0){
+      return;
+    }
     for (let i = 0; i < unlockedArr.length; i++) {
       let currentDie = unlockedArr[i];
       let currentRoll = Math.floor(Math.random() * 6) + 1;
@@ -68,15 +80,18 @@ export default function createDiceRender(
   }
 
   function diceAnimate(){
+    
     let interval = setInterval(shuffleDice, 100);
     setTimeout(()=>{
       clearInterval(interval);
       rollDie();
+      document.getElementById("btnRoll").disabled = false;
     }, 500)
   }
   
 
   function shuffleDice(){
+    document.getElementById("btnRoll").disabled = true;
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
 
@@ -85,10 +100,6 @@ export default function createDiceRender(
       let currentRoll = Math.floor(Math.random()*6)+1;
       currentDie.querySelector("img").src = `/images/dice${currentRoll}.png`;
     }
-
-
   }
-
-
   return element;
 }

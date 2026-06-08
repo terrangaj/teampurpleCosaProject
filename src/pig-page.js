@@ -150,10 +150,6 @@ export default async function renderPigPage(
       </div>`,
   );
 
-  document.getElementById("diceGame").classList.add("text-center");
-  document.getElementById("buttons").classList.add("ms-2");
-  document.getElementById("buttons").classList.add("mt-5");
-
   const streak = document.getElementById("streak");
 
   function scoreCheck() {
