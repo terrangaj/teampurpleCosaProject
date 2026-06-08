@@ -5,7 +5,7 @@ Course:      COSA 195 (Systems Project)
 Date:        2026-06-01
 Purpose:     Displays a random fact on the page pulled from a provided JSON file
 */
-let facts;
+let savedFacts;
 
 export default function renderFactDisplay(
   element = document.createElement("div"),

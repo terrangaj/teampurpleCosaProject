@@ -18,6 +18,9 @@ import {
 } from "./lib/fact-service.js";
 import renderFactDisplay, { updateFact } from "./components/fact-display.js";
 
+// STORY 5 - We save this as a global now for use in score submission, replace with however you do it.
+let globalScore = 0;
+
 /**
  * YahtzeeCountPage Component - Acts like a "Page" and can be used in the router in main.js
  * Render function to inject content into an HTML element
@@ -57,6 +60,7 @@ export default async function renderYahtzeeCountPage(
       if (PATTERN.test(input)) {
         input = parseInt(input);
         this.score += input;
+        globalScore = this.score;
         document.getElementById("scoreInput").value = "";
         updateFact(document.getElementById("fact"));
         return input;
@@ -64,16 +68,11 @@ export default async function renderYahtzeeCountPage(
       // If the RegEx fails, return -1 to indicate it failed.
       return -1;
     },
-    submitScore: async function (scoreObject) {
-      let question = await getRandomQuestion(facts);
-      console.log(question);
-      let result = await showSkillTestingQuestion(stq, question);
-      if (result === 1) {
-        return uploadYahtzeeCountScore(scoreObject);
-      } else {
-        return "You fricken blow";
-      }
+    submitScore: function (scoreObject) {
+      // STORY 5 - This function only needs to call the skilltestingquestion to indicate we're done.
+      showSkillTestingQuestion(stq, correctAnswer, incorrectAnswer);
     },
+    facts: await getFactsByCategory("French"),
   };
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
@@ -87,4 +86,23 @@ export default async function renderYahtzeeCountPage(
 
   //return the element in case it is needed for further logic
   return element;
+}
+
+/**
+ * STORY 5 - This is the function for when the Skill Testing Question succeeds. Takes over the
+ * original functionality of the score submission
+ */
+function correctAnswer() {
+  let message = uploadYahtzeeCountScore(globalScore);
+
+  document.getElementById("totalScore").innerHTML += "<br/>" + message;
+}
+
+/**
+ * STORY 5 - This is called when the skill testing question fails. Calls when we answer
+ * a wrong answer
+ */
+function incorrectAnswer() {
+  document.getElementById("totalScore").innerHTML +=
+    "<br/>" + "Your score has not been submitted";
 }

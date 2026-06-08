@@ -6,8 +6,7 @@ Date:        2026-06-01
 Purpose:     Displays a random question from the provided facts JSON file and forces the user to answer a question before score submission
 */
 
-let facts;
-let correct;
+let savedFacts;
 
 export default function renderSkillTestingQuestion(
   element = document.createElement("div") /*default - new div element*/,
@@ -18,7 +17,7 @@ export default function renderSkillTestingQuestion(
   },
   /* default - object with: facts object */
 ) {
-  facts = params.facts;
+  savedFacts = params.facts;
 
   //   element.innerHTML = `<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
   //   <div class="modal-dialog-centered">
@@ -43,7 +42,7 @@ export default function renderSkillTestingQuestion(
   element.setAttribute("data-bs-keyboard", "false");
 
   element.innerHTML = `    
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       
       <div class="modal-body container">
@@ -68,12 +67,19 @@ export default function renderSkillTestingQuestion(
 
 export function showSkillTestingQuestion(
   element,
+  correctResult = () => {
+    console.log("Correct");
+  },
+  incorrectResult = () => {
+    console.log("Incorrect");
+  },
+ 
   inputQuestion = [{
     question: "How long is an average lengthed question?",
     answers: ["One", "Three", "Four", "Six"],
     correctAnswer: 2,
   }],
-) {
+){
   let stqModal = new bootstrap.Modal("#" + element.getAttribute("id"));
 
   // Setup the modal first
@@ -87,6 +93,7 @@ export function showSkillTestingQuestion(
 
   // Setup the options
   let btnGroup = document.getElementById("skillTestingBtnGroup");
+  btnGroup.innerHTML = "";
 
   for (let i = 0; i < answers.length; i++) {
     btnGroup.innerHTML += `
@@ -94,43 +101,62 @@ export function showSkillTestingQuestion(
             <label class="btn btn-primary rounded-3 text-start" for="btnradio${i + 1}">${i + 1}. ${answers[i]}</label>`;
   }
 
-  let rtnPromise = new Promise((resolve, reject) => {
-    // Answer submission
-    document.getElementById("submitAnswer").addEventListener("click", () => {
-      // Check if one of the radiogroup buttons have been checked
-      let checkedButton = document.querySelectorAll(
-        'input[name="btnAnswer"]:checked',
-      );
-      // If one of the buttons have been checked, go through with the validation
-      if (checkedButton.length !== 0) {
-        let answer = parseInt(checkedButton[0].getAttribute("value"));
+  let correct;
 
-        if (answer === correctAnswer) {
-          let label = document.querySelector(
-            `label[for=${checkedButton[0].getAttribute("id")}]`,
-          );
-          label.setAttribute("class", "btn btn-success rounded-3 text-start");
-          resolve(1);
-        } else {
-          let label = document.querySelector(
-            `label[for=${checkedButton[0].getAttribute("id")}]`,
-          );
+  // Answer submission
+  document.getElementById("submitAnswer").addEventListener("click", () => {
+    correct = validateAnswer(correctAnswer);
+  });
 
-          label.setAttribute("class", "btn btn-danger rounded-3 text-start");
-          document
-            .querySelector(`label[for="btnradio${correctAnswer + 1}"]`)
-            .setAttribute("class", "btn btn-success rounded-3 text-start");
-          resolve(0);
-        }
-
-        document.getElementById("submitAnswer").setAttribute("hidden", true);
-        document.getElementById("closeQuestion").removeAttribute("hidden");
-      }
-    });
+  document.getElementById("closeQuestion").addEventListener("click", () => {
+    if (correct) {
+      correctResult();
+    } else {
+      incorrectResult();
+    }
   });
 
   // Display the modal
   stqModal.show();
 
-  return rtnPromise;
+  return "Showing modal";
+}
+
+/**
+ * Checks select answer FILL IN LATER
+ * @returns
+ */
+function validateAnswer(correctAnswer) {
+  let returnCorrect;
+
+  // Check if one of the radiogroup buttons have been checked
+  let checkedButton = document.querySelectorAll(
+    'input[name="btnAnswer"]:checked',
+  );
+  // If one of the buttons have been checked, go through with the validation
+  if (checkedButton.length !== 0) {
+    let answer = parseInt(checkedButton[0].getAttribute("value"));
+
+    if (answer === correctAnswer) {
+      let label = document.querySelector(
+        `label[for=${checkedButton[0].getAttribute("id")}]`,
+      );
+      label.setAttribute("class", "btn btn-success rounded-3 text-start");
+      returnCorrect = true;
+    } else {
+      let label = document.querySelector(
+        `label[for=${checkedButton[0].getAttribute("id")}]`,
+      );
+
+      label.setAttribute("class", "btn btn-danger rounded-3 text-start");
+      document
+        .querySelector(`label[for="btnradio${correctAnswer + 1}"]`)
+        .setAttribute("class", "btn btn-success rounded-3 text-start");
+      returnCorrect = false;
+    }
+
+    document.getElementById("submitAnswer").setAttribute("hidden", true);
+    document.getElementById("closeQuestion").removeAttribute("hidden");
+  }
+  return returnCorrect;
 }
