@@ -1,6 +1,5 @@
 import { getFooterMessages } from "../lib/messages-service";
 
-
 /**
  * TODO: Validation for gamertag
  * TODO: Update UML and SEQ diagrams
@@ -21,19 +20,28 @@ let messageInterval = 10000;
  * Bootstrap Reference: https://getbootstrap.com/docs/5.0/examples/sticky-footer/
  */
 
-export default async function renderFooter(
+export default function renderFooter(
   element = document.createElement("footer") /* default new footer element*/,
-  messages,
-  
-  params = {} /* default empty object*/,
+
+  params = {
+    messages: [
+      {
+        category: "CST",
+        message:
+          "The CST program is offered at the SaskPolytech Regina campus – check it out!",
+        link: "https://saskpolytech.ca/about/campuses/regina-campus.aspx",
+        id: "C-xpqhM5O0A",
+      },
+    ],
+  } /* default empty object*/,
 ) {
   //call api fetch to grab messages to cycle through (done only once when footer is rendered)
 
   //TODO: do not call the fetch on the component, call it on the app.js
-  
+
   let messageNum = 0;
-  let messageText = messages[messageNum].message;
-  let link = messages[messageNum].link;
+  let messageText = params.messages[messageNum].message;
+  let link = params.messages[messageNum].link;
 
   element.setAttribute("class", "footer footer-clear bg-primary");
   element.setAttribute("data-bs-theme", "dark");
@@ -62,8 +70,8 @@ export default async function renderFooter(
   let interval = setInterval(getMessage, messageInterval);
 
   //Textbox to be updated every cycling
-  const text = document.getElementById("text");
-  const msg = document.getElementById("message");
+  const text = element.querySelector("#text");
+  const msg = element.querySelector("#message");
 
   //Assign event listener
   assignEvent();
@@ -76,8 +84,8 @@ export default async function renderFooter(
 
   function getMessage() {
     messageNum = Math.floor(Math.random() * messages.length);
-    messageText = messages[messageNum].message;
-    link = messages[messageNum].link;
+    messageText = params.messages[messageNum].message;
+    link = params.messages[messageNum].link;
     showMessage();
   }
 
@@ -100,16 +108,16 @@ export default async function renderFooter(
     if (direction === 0) {
       // console.log("Clicked left");
       if (messageNum === 0) {
-        messageNum = messages.length - 1;
+        messageNum = params.messages.length - 1;
       } else {
         messageNum = messageNum - 1;
       }
     } else {
       // console.log("Clicked right");
-      messageNum = (messageNum + 1) % messages.length;
+      messageNum = (messageNum + 1) % params.messages.length;
     }
-    messageText = messages[messageNum].message;
-    link = messages[messageNum].link;
+    messageText = params.messages[messageNum].message;
+    link = params.messages[messageNum].link;
     showMessage();
     pauseInterval();
   }
@@ -121,11 +129,11 @@ export default async function renderFooter(
 
   function assignEvent() {
     //LEFT ARROW
-    document.getElementById("arrowLeft").addEventListener("click", () => {
+    element.querySelector("#arrowLeft").addEventListener("click", () => {
       nextMessage(0);
     });
     //RIGHT ARROW
-    document.getElementById("arrowRight").addEventListener("click", () => {
+    element.querySelector("#arrowRight").addEventListener("click", () => {
       nextMessage(1);
     });
   }
