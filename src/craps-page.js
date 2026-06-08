@@ -89,6 +89,16 @@ export default async function renderCrapsPage(
   let winStreak = 0;
   let allTimeStreak = 0;
 
+  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  if (currentUser) {
+    const result = await fetch(`/api/craps-global-scores?user.id=${currentUser.id}&_sort=-score&_per_page=1`);
+    if (result.ok) {
+      const data = await result.json();
+      const scores = data.data || data;
+      if (scores.length > 0) allTimeStreak = scores[0].score;
+    }
+  }
+
 
   document
     .getElementById("stats")
