@@ -12,22 +12,9 @@ let correct;
 export default function renderSkillTestingQuestion(
   element = document.createElement("div") /*default - new div element*/,
   params = {
-    facts: {
-      category: "Test",
-      facts: [
-        {
-          fact: "This is an average lengthed question",
-          questions: [
-            {
-              question: "How long is an average lengthed question?",
-              answers: ["One", "Three", "Four", "Six"],
-              correctAnswer: 2,
-            },
-          ],
-        },
-      ],
-    },
-    correct: null,
+      "question": "How long is an average lengthed question?",
+      "answers": ["One", "Three", "Four", "Six"],
+      "correctAnswer": 2,
   },
   /* default - object with: facts object */
 ) {
@@ -82,34 +69,20 @@ export default function renderSkillTestingQuestion(
 export function showSkillTestingQuestion(
   element,
   params = {
-    facts: {
-      category: "Test",
-      facts: [
-        {
-          fact: "This is an average lengthed question",
-          questions: [
-            {
-              question: "How long is an average lengthed question?",
-              answers: ["One", "Three", "Four", "Six"],
-              correctAnswer: 2,
-            },
-          ],
-        },
-      ],
-    },
-    correct: null,
+  "question": "How long is an average lengthed question?",
+    "answers": ["One", "Three", "Four", "Six"],
+    "correctAnswer": 2,
+
   },
 ) {
-  params.correct = null;
-
   let stqModal = new bootstrap.Modal("#" + element.getAttribute("id"));
-  let randomFact = Math.floor(Math.random() * params.facts.facts.length);
-  let questions = params.facts.facts[randomFact].questions;
+
+
 
   // Setup the modal first
-  let randomQuestion = Math.floor(Math.random() * questions.length);
-  let question = questions[randomQuestion];
-  let correctAnswer = question.correctAnswer;
+
+  let question = params.question;
+  let correctAnswer = params.correctAnswer;
 
   // Setup the title
   document.getElementById("questionTitle").innerText = question.question;

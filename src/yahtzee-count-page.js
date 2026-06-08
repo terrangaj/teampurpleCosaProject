@@ -11,7 +11,7 @@ import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
 import renderSkillTestingQuestion, {
   showSkillTestingQuestion,
 } from "./components/skill-testing-question.js";
-import { getFacts } from "./lib/fact-service.js";
+import { getFacts, getQuestion } from "./lib/fact-service.js";
 import renderFactDisplay, { updateFact } from "./components/fact-display.js";
 
 /**
@@ -74,10 +74,11 @@ export default async function renderYahtzeeCountPage(
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
 
-  let factsSharedParams = { facts: await getFacts("French"), correct: false };
+  let factsSharedParams = { facts: await getFacts()};
+  let questionSharedParams = {questions: await getQuestion("f1")};
   let stq = renderSkillTestingQuestion(
     document.getElementById("skilltestingquestion"),
-    factsSharedParams,
+    questionSharedParams,
   );
 
   renderFactDisplay(document.getElementById("fact"), factsSharedParams);

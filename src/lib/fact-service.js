@@ -13,11 +13,8 @@ Purpose:     Retrieves facts from a given JSON file holding a collection of fact
  * @returns {facts:[]}
  */
 export async function getFacts(category) {
-  //transform the params.textSearch in a URL query string so that API server does a text search on title and size of product
-  const searchQuery = category.length ? `category:contains=${category}` : "";
-
   //join the various query strings into a full URL and fetch - wait for result
-  const result = await fetch(`json/facts.json?category=${searchQuery}`);
+  const result = await fetch(`/api/facts`);
 
   //if result does not have an OK status then return an empty array
   if (!result.ok) {
@@ -30,3 +27,22 @@ export async function getFacts(category) {
   // when using pagingQuery the products are in the "data" attribute, otherwise dataFromAPI is the product array
   return dataFromAPI.data || dataFromAPI;
 }
+
+export async function getQuestion(id){
+  const result = await fetch(`api/questions?id=${id}`)
+
+  if(!result.ok){
+    return [];
+  }
+
+  const dataFromApi = await result.json();
+  return dataFromApi;
+}
+
+export async function getRandomQuestion(facts){
+  let randQuestion = Math.floor(Math.random() * facts.length)
+  const fId = facts[randQuestion].id;
+  const result = await getQuestion(fId);
+  return result;
+}
+
