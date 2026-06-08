@@ -1,5 +1,8 @@
 import renderFooter from "../../src/components/footer";
 import testMessages from "../fixtures/test-messages.json";
+
+
+
 describe("Footer component tests", () => {
    
 

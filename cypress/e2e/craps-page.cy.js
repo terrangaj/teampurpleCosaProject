@@ -16,10 +16,24 @@ describe("craps page tests", () => {
     //PRE-CONDITION - reload page before each test
     cy.visit(`http://localhost:5173/craps`);
   });
+
+  
   it("Correct Amount of die show", () => {
     const expectedLength = 2; //accounts for the 2 extra objects held alongside the buttons
     cy.get("#diceGame").children("img").should("have.length", expectedLength);
   });
+
+  const expectedInnerText = "Visit Saskatchewan Polytechnic’s website!"
+
+    it('displays the footer underneath', () => {
+        cy.get('footer').should('exist')
+        //Initial message is rendered
+        cy.get('#message').should('have.text', expectedInnerText)
+
+        //Arrows are rendered
+        cy.get('#arrowLeft').should('exist')
+        cy.get('#arrowRight').should('exist')
+    });
 
   it("Roll button can be clicked to roll dice", () => {
     const expectedInnerText = `Roll Dice`;
