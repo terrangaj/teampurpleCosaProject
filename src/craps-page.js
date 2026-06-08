@@ -177,7 +177,7 @@ export default async function renderCrapsPage(
   createDiceRender(document.getElementById("diceGame"), sharedParams);
 
   document.getElementById("diceGame").insertAdjacentHTML("beforeend", ` 
-      <div id="fact">Gavin is a cutie!</div>`);
+      <div id="fact">A fact will be displayed here</div>`);
 
   let count = 1;
 
@@ -277,7 +277,7 @@ export default async function renderCrapsPage(
       allTimeStreak = winStreak;
 
       document.getElementById("allTime").innerHTML =
-        `All Time Win Streak: ${allTimeStreak}`;
+        `Personal Best: ${allTimeStreak}`;
     }
   }
 
