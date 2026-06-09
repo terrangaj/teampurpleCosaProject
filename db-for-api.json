@@ -108,8 +108,8 @@
       "id": "123",
       "email": "testaccount@test.ca",
       "password": "Testing1234",
-      "gamerTag": "JohnDoe",
-      "profilePicture": "bison",
+      "gamerTag": "DoeJohn",
+      "profilePicture": "deer",
       "isAdmin": 1
     },
     {

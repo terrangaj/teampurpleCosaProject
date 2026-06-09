@@ -1,6 +1,9 @@
 import renderFooter from "../../src/components/footer.js";
 import testMessages from "../fixtures/test-messages.json";
 
+//Clicking arrows
+//Clicking links
+
 const footerElement = document.querySelector(".footer");
 
 describe("Footer component tests", () => {

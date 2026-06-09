@@ -37,8 +37,6 @@ export default function renderFooter(
 ) {
   //call api fetch to grab messages to cycle through (done only once when footer is rendered)
 
-  //TODO: do not call the fetch on the component, call it on the app.js
-
   let messageNum = 0;
   let messageText = params.messages[messageNum].message;
   let link = params.messages[messageNum].link;
@@ -83,7 +81,7 @@ export default function renderFooter(
      */
 
   function getMessage() {
-    messageNum = Math.floor(Math.random() * messages.length);
+    messageNum = Math.floor(Math.random() * params.messages.length);
     messageText = params.messages[messageNum].message;
     link = params.messages[messageNum].link;
     showMessage();
