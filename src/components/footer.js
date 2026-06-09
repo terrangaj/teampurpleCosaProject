@@ -49,7 +49,7 @@ export default function renderFooter(
   element.innerHTML = `
     <div class="py-5 bg-white extra-space"></div>
     <div class="py-5 bg-white extra-space"></div>
-    <footer class="fixed-bottom">
+    <div class="fixed-bottom">
       <div class="container-fluid py-5 bg-primary bg-footer position-relative">
           <div class="pt-2 pb-2 px-4 bg-white rounded-3 position-absolute top-50 start-50 translate-middle">
             <img id="arrowLeft" class="pe-3" src="/images/Arrow left-circle.png" />
@@ -61,7 +61,7 @@ export default function renderFooter(
             <img id="arrowRight" class="ps-3" src="/images/Arrow right-circle.png" />
           </div>
       </div>
-    </footer>
+    </div>
     `;
 
   //Footer cycles through random messages every given interval

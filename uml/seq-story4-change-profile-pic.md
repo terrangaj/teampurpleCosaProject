@@ -26,9 +26,9 @@ title: User changes profile picture
 
     us->> db: modifyAvatar(oldGamertag,avatar)
     alt Profile picture could not update
-        db-->>pes: boolean is false
+        db-->>us: boolean is false
     else
-        db-->>pes: boolean is true
+        db-->>us: boolean is true
     end
 
     us-->>pp: boolean
@@ -36,6 +36,6 @@ title: User changes profile picture
 
     pp-->>app: comfirmation message
     deactivate pp
-    app-->>U: displays message 
+    app-->>u: displays message 
 
 ```

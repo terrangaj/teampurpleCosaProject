@@ -49,7 +49,8 @@ title: User changes profile gamertag
 
     pp-->>app: comfirmation message
     deactivate pp
-    app-->>U: displays message 
+
+    app-->>u: displays message 
 
 ```
 
