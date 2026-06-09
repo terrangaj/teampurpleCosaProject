@@ -11,41 +11,43 @@ title: User changes profile gamertag
 
    actor u as User
    participant app as App<br><view>
-   participant pe as ProfileEdit<br><<component>>
-   participant pes as ProfileEditService <br><<service>>
+   participant pp as ProfilePage<br><view>
+   participant us as UserService <br><<service>>
    participant db as DbForApi<br><<database>
 
    u->>app: navigates to a page
    
-   app->>pe: changeGamertag(oldGamertag,newGamertag)
-   activate pe
+   app->>pp: navigate to
+   activate pp
    
-   pe->>pe: validateGamertag(newGamertag)
    
+   
+   
+   pp->>us: validateGamertag(newTag)
+   activate us
    loop until valid
         alt Gamertag does not meet guidelines
-                pe-->>pe: Gamertag is not valid
+                us-->>pp: Gamertag is not valid
 
         else
-                pe-->>pe: Gamertag is valid
+                us-->>pp: Gamertag is valid
         end
     end
 
-    pe->> pes: modifyGamertag(oldGamertag,newGamertag)
-    activate pes
-
-    pes->>db: Post(searchQuery,newGamertag)
+    pp->>us:editGamertag()
+    
+    us ->> db: modifyGamertag(oldGamertag,newGamertag)
     alt gamertag could not update
         db-->>pes: boolean is false
     else
         db-->>pes: boolean is true
     end
 
-    pes-->>pe: boolean
-    deactivate pes
+    us-->>pp: boolean
+    deactivate us
 
-    pe-->>app: comfirmation message
-    deactivate pe
+    pp-->>app: comfirmation message
+    deactivate pp
     app-->>U: displays message 
 
 ```

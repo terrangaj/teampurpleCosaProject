@@ -17,4 +17,18 @@ describe("Footer component tests", () => {
 
      cy.get("#arrowRight").should("have.attr","src","/images/Arrow right-circle.png");
   });
+
+  it("Changes message on button press", () => {
+    cy.mount(renderFooter, { params: { messages: testMessages } });
+    cy.get("#message").then(($msg) => {
+      const originalMessage = $msg.Text();
+      cy.get("#arrowRight").click();
+      cy.get("#message").should(($newMsg) => {
+        expect($newMsg.text()).not.to.equal(originalMessage);
+      });
+    });
+
+  });
+
+
 });

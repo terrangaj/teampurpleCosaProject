@@ -12,32 +12,25 @@ title: User Views footer
    actor u as User
    participant app as App<br><view>
    participant f as Footer<br><<component>>
-   participant fs as FooterService <br><<service>>
+   participant ms as MessagesService <br><<service>>
    participant db as DbForApi<br><<database>
 
 
 
    u->>app: navigates to a page
    
-   app->>f: renderFooter(element,param[])
+   app->>ms: getFooterMessages()
+   activate ms
+
+   ms->>db: getFooterMessages()
+   db-->>ms: messages[]
+   ms-->>app: messages[]
+   deactivate ms
+
+   app->>f: renderFooter(element,params:{messages[]})
    activate f
-
-   f->>fs: getFooterMessages()
-   activate fs
-
-   fs->>db: fetch(searchQuery)
-   alt no data found
-        db-->>fs: messages[]: empty
-   else
-        db-->>fs: messages[]: db stored messages
-
-   end
-
-   fs-->>f:messages[]
-   deactivate fs
-
-   f-->>app:HTMLElement
+   f-->>app: HTMLElement footer
    deactivate f
 
-   app-->>u: displays dynamic footer 
+   app-->>u: rendered footer
 
