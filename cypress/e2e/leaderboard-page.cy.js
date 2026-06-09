@@ -21,7 +21,7 @@ describe('Leaderboard data test', () => {
     })
 
     it('Checks if database values match displayed for Craps count',() => {
-        cy.get('#CrapsList li #gamerTag').eq(0).should('have.text',"neon-shooter")
+        cy.get('#CrapsList li #gamerTag').eq(0).should('have.text',"neon_shooter")
     })
 
     it('compares the top three placed scores for Yahtzee Count',() =>  {
