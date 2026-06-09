@@ -76,18 +76,4 @@ describe("craps page tests", () => {
     cy.get("#offcanvasRight").should("not.be.visible");
   });
 
-  it("Win condition will update win streak", () => {
-    //TODO cypress win condition updating win streak (ernesto says to not do for now)
-    for (let i = 0; i < 15; i++) {
-      try {
-        cy.get("#btnRoll").click();
-        cy.get("#modalWin", {timeout: 10000}).should("be.visible")
-      } catch (error) {
-        
-      }
-    }
-  });
-
-  //TODO cypress lose condition (ernesto says to not do for now)
-
 });
