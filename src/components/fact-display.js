@@ -9,14 +9,16 @@ let savedFacts;
 
 export default function renderFactDisplay(
   element = document.createElement("div"),
-  inputFacts = [{
-    "fact": "The number 3 in French is 'trois'",
-  }],
+  inputFacts = [
+    {
+      fact: "The number 3 in French is 'trois'",
+    },
+  ],
   /* default - object with: facts object */
 ) {
-  facts = inputFacts;
-  let rand = Math.floor(Math.random() * facts.length);
-  let fact = facts[rand].fact;
+  savedFacts = inputFacts;
+  let rand = Math.floor(Math.random() * savedFacts.length);
+  let fact = savedFacts[rand].fact;
 
   element.innerHTML = `
   <p><em>${fact}</em></p>
@@ -26,8 +28,8 @@ export default function renderFactDisplay(
 }
 
 export function updateFact(element) {
-  let rand = Math.floor(Math.random() * facts.length);
-  let fact = facts[rand].fact;
+  let rand = Math.floor(Math.random() * savedFacts.length);
+  let fact = savedFacts[rand].fact;
 
   element.innerHTML = `
   <p><em>${fact}</em></p>

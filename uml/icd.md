@@ -107,21 +107,23 @@ classDiagram
 
     class SkillTestingQuestion {
         <<component>>
-        +renderSkillTestingQuestion(element:HTMLElement, params):HTMLElement
-        +showSkillTestingQuestion(element:HTMLElement, correctAnswer:function, incorrectAnswer:function):String
+        +renderSkillTestingQuestion(element:HTMLElement):HTMLElement
+        +showSkillTestingQuestion(element:HTMLElement, correctAnswer:function, incorrectAnswer:function, inputQuestion:Object):String
         -validateAnswer(correctAnswer:int):boolean
 
     }
 
     class FactDisplay{
         <<component>>
-        +renderFact(element:HTMLElement, params):HTMLElement
-        +updateFact(element:HTMLElement):String
+        +renderFact(element:HTMLElement, inputFacts:Object):HTMLElement
+        +updateFact(element:HTMLElement):HTMLElement
     }
 
     class FactService{
         <<service>>
-        +getFactsByCategory(category:String):Object
+        +getFacts():Object
+        +getQuestion(id:int):Object
+        +getRandomQuestion(facts:Object):Object
     }
 
 %% Relationships

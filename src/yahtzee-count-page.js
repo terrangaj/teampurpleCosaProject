@@ -11,11 +11,7 @@ import { uploadYahtzeeCountScore } from "./lib/scores-service.js";
 import renderSkillTestingQuestion, {
   showSkillTestingQuestion,
 } from "./components/skill-testing-question.js";
-import {
-  getFacts,
-  getQuestion,
-  getRandomQuestion,
-} from "./lib/fact-service.js";
+import { getFacts, getRandomQuestion } from "./lib/fact-service.js";
 import renderFactDisplay, { updateFact } from "./components/fact-display.js";
 
 // STORY 5 - We save this as a global now for use in score submission, replace with however you do it.
@@ -68,11 +64,11 @@ export default async function renderYahtzeeCountPage(
       // If the RegEx fails, return -1 to indicate it failed.
       return -1;
     },
-    submitScore: function (scoreObject) {
+    submitScore: async function (scoreObject) {
       // STORY 5 - This function only needs to call the skilltestingquestion to indicate we're done.
-      showSkillTestingQuestion(stq, correctAnswer, incorrectAnswer);
+      let question = await getRandomQuestion(facts);
+      showSkillTestingQuestion(stq, correctAnswer, incorrectAnswer, question);
     },
-    facts: await getFactsByCategory("French"),
   };
 
   renderYahtzeeScoreChart(document.getElementById("scoreChart"), sharedParams);
@@ -80,6 +76,7 @@ export default async function renderYahtzeeCountPage(
   let facts = await getFacts();
   let stq = renderSkillTestingQuestion(
     document.getElementById("skilltestingquestion"),
+    facts,
   );
 
   renderFactDisplay(document.getElementById("fact"), facts);

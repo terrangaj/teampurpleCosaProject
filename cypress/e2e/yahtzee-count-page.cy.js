@@ -7,14 +7,14 @@
 */
 
 const CATEGORIES = [
-  "Aces",
+  "Ones",
   "Twos",
   "Threes",
   "Fours",
   "Fives",
   "Sixes",
   "Chance",
-  "3-of-a-Kind",
+  "Three-of-a-Kind",
   "Four-of-a-Kind",
   "Full House",
   "Small Straight",

@@ -6,19 +6,9 @@ Date:        2026-06-01
 Purpose:     Displays a random question from the provided facts JSON file and forces the user to answer a question before score submission
 */
 
-let savedFacts;
-
 export default function renderSkillTestingQuestion(
   element = document.createElement("div") /*default - new div element*/,
-  params = {
-    question: "How long is an average lengthed question?",
-    answers: ["One", "Three", "Four", "Six"],
-    correctAnswer: 2,
-  },
-  /* default - object with: facts object */
 ) {
-  savedFacts = params.facts;
-
   //   element.innerHTML = `<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
   //   <div class="modal-dialog-centered">
   //     <div class="modal-content">
@@ -73,17 +63,18 @@ export function showSkillTestingQuestion(
   incorrectResult = () => {
     console.log("Incorrect");
   },
- 
-  inputQuestion = [{
-    question: "How long is an average lengthed question?",
-    answers: ["One", "Three", "Four", "Six"],
-    correctAnswer: 2,
-  }],
-){
+  inputQuestion = [
+    {
+      question: "How long is an average lengthed question?",
+      answers: ["One", "Three", "Four", "Six"],
+      correctAnswer: 2,
+    },
+  ],
+) {
   let stqModal = new bootstrap.Modal("#" + element.getAttribute("id"));
 
   // Setup the modal first
-  let random = Math.floor(Math.random() * inputQuestion.length)
+  let random = Math.floor(Math.random() * inputQuestion.length);
   let question = inputQuestion[random].question;
   let answers = inputQuestion[random].answers;
   let correctAnswer = inputQuestion[random].correctAnswer;

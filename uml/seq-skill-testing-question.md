@@ -19,19 +19,19 @@ title: User gets a fact and answers a skill testing question on Craps
     activate craps
 
     %% Get the facts for a category from facts service
-    craps->>fs: getFacts(category)
+    craps->>fs: getFacts()
     activate fs
     fs-->>craps: facts:Object
     deactivate fs
 
     %% Create the fact component to render the facts,
     %% params contains the object holding all the facts
-    craps->>f: renderFact(element, params)
+    craps->>f: renderFact(element, facts)
     activate f
     f-->>craps: element:HTMLElement
 
     %% Also prep the skill testing question component
-    craps->>stq: renderSkillTestingQuestion(element, params)
+    craps->>stq: renderSkillTestingQuestion(element)
     activate stq
     stq-->>craps: element:HTMLElement
 
@@ -43,18 +43,21 @@ title: User gets a fact and answers a skill testing question on Craps
 
     %% User completes the game and is prepared to submit score
     u->>craps: User gets new personal best
-    craps->>stq: showSkillTestingQuestion(element, correctAnswer, incorrectAnswer)
-    stq->>stq: getRandomQuestion()
-    stq-->>stq: questionObject:Object
+    craps->>fs: getRandomQuestion(facts)
+    fs->>fs: getQuestion(id)
+    fs-->>fs: questionObject:Object
+    fs-->>craps: questionObject:Object
+    craps->>stq: showSkillTestingQuestion(element, correctAnswer, incorrectAnswer, inputQuestion)
+
 
     u->>stq: User selects answer
     stq->>stq: validateAnswer(answer)
     stq-->>stq: correct:boolean
     %% This is what showSkillTestingQuestion will return
     alt User selects correct answer
-        stq->>stq: Submits score
+        stq->>stq: correctAnswer
     else User selects incorrect answer
-        stq->>stq: Doesn't submit score
+        stq->>stq: incorrectAnswer
     end
 
     stq-->>craps: "Modal Shown"
