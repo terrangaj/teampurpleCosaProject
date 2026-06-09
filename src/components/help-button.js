@@ -7,6 +7,8 @@ export default function renderHelpButton(
    helpHTML: "Nothing to show"
   },
 ) {
+
+
     element.innerHTML += 
 `<img src="/images/q-icon.svg" class="rounded helpIcon" alt="help" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
             <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">

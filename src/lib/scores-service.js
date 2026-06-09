@@ -76,6 +76,13 @@ export async function uploadPigScore(score) {
 }
 
 
+/**
+ * This function will receive a score object and make the necessary changes to
+ * make it specific to a Yahtzee Count score. This then uploads the score
+ * to the database.
+ * @param {*} scoreObject
+ * @returns
+ */
 export async function uploadBigPigScore(score) {
   const User = JSON.parse(localStorage.getItem("currentUser"));
   if (User === null) {
@@ -90,7 +97,7 @@ export async function uploadBigPigScore(score) {
       profilePicture: profilePicture,
     };
 
-    let dateAchieved = dateAchieved.toISOString().split('T')[0];
+    let dateAchieved = formatDate();
     const result = await fetch("/api/big-pig-global-scores", {
       method: "POST",
       headers: {
@@ -112,9 +119,33 @@ export async function uploadBigPigScore(score) {
  * @param {*} scoreObject
  * @returns
  */
-export function uploadYahtzeeCountScore(scoreObject) {
-  scoreObject.game = "Yahtzee Count";
-  // For now, the scoreObject just gets printed.
-  console.log(scoreObject);
-  return "Your score has been submitted";
+export async function uploadYahtzeeCountScore(score) {
+  const User = JSON.parse(localStorage.getItem("currentUser"));
+
+  if (User === null) {
+    return false;
+  } else {
+    const id = User.id;
+    const gamerTag = User.gamerTag;
+    const profilePicture = User.profilePicture;
+    const user = {
+      id: id,
+      gamerTag: gamerTag,
+      profilePicture: profilePicture,
+    };
+
+    let dateAchieved = new Date();
+    dateAchieved = dateAchieved.toISOString().split('T')[0];
+    const result = await fetch("/api/yahtzee-count-global-scores", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, user, score, dateAchieved }),
+    });
+    if (!result.ok) {
+      return false;
+    }
+    return true;
+  }
 }

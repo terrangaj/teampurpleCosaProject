@@ -10,7 +10,7 @@ export default function renderHomePage(
 ) {
   //set the content for the home page
   element.innerHTML = `
-    <div>
+    <div class="text-center">
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech Logo" />
         ${params.title}</h1>
     </div>
@@ -18,7 +18,7 @@ export default function renderHomePage(
         <div id="games" class="row">
             <div class="col">
                 <h2>Craps</h2>
-                <a id="crapsimage" href="/craps"><img class="img-thumbnail"src="/images/craps.png" /></a>
+                <a id="crapsimage" href="/craps"><img class="img-thumbnail"src="/images/craps.png" style="height: 333px" /></a>
             </div>
             <div class="col">
                 <h2>Pig</h2>
@@ -26,7 +26,7 @@ export default function renderHomePage(
             </div>
             <div class="col">
                 <h2>Yahtzee Count</h2>
-                <a id="yahtzeeimage" href="/yahtzeecountcheat"><img class="img-thumbnail"src="/images/yahtzee-count.png" /></a>
+                <a id="yahtzeeimage" href="/yahtzeecount"><img class="img-thumbnail"src="/images/yahtzee-count.png" style="width: 500px" /></a>
             </div>
         </div>
     </div>

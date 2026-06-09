@@ -9,14 +9,14 @@
 import renderYahtzeeScoreChart from "../../src/components/yahtzee-score-chart.js";
 
 const CATEGORIES = [
-  "Aces",
+  "Ones",
   "Twos",
   "Threes",
   "Fours",
   "Fives",
   "Sixes",
   "Chance",
-  "3-of-a-Kind",
+  "Three-of-a-Kind",
   "Four-of-a-Kind",
   "Full House",
   "Small Straight",
@@ -45,6 +45,6 @@ describe("yahtzee score chart component tests", () => {
     cy.get("h3").first().should("have.text", "Round 13/13 - Game Complete!");
     cy.get("h3")
       .last()
-      .should("have.text", "Current Total: 13Score submitted!");
+      .should("have.text", "Current Total: 13 Score submitted!");
   });
 });

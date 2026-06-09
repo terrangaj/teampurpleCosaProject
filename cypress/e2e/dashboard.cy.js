@@ -5,7 +5,7 @@ describe('Dashboard data test', () => {
     })
 
     it('Displays both craps and yahtzee count',() =>{
-        cy.get('#games div').should('have.length',2)
+        cy.get('#games div').should('have.length',3)
     })
 
 
@@ -26,7 +26,7 @@ describe('Dashboard data test', () => {
         })
     
         it('Takes user to Yahtzee page',() => {
-            cy.url().should('eq','http://localhost:5173/yahtzeecountcheat')
+            cy.url().should('eq','http://localhost:5173/yahtzeecount')
         })
     
     })
