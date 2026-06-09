@@ -21,7 +21,7 @@ title: User changes profile picture
    activate pp
    
    pp->>us: editAvatar(oldGamertag,avatar) choose new profile picture
-   activate us
+   activate usnpm
    
 
     us->> db: modifyAvatar(oldGamertag,avatar)
