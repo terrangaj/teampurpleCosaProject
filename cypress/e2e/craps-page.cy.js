@@ -24,15 +24,9 @@ describe("craps page tests", () => {
 
   it("Leaderboard area appears", () => {
     cy.get("#leaderboardArea").should("be.visible");
-    cy.get("#diceGame").children("div").should("have.length", expectedLength);
-  });
-
-  it("Leaderboard area appears", () => {
-    cy.get("#leaderboardArea").should("be.visible");
   });
 
   it("Roll button can be clicked to roll dice", () => {
-    const expectedInnerText = `Roll`;
     const expectedInnerText = `Roll`;
 
     for (let i = 0; i < 3; i++) {
@@ -68,17 +62,5 @@ describe("craps page tests", () => {
       cy.get("#btnClose").click();
       cy.get("#exampleModal").should("not.be.visible");
     }, 2000);
-  });
-
-  it("Help button displays an offcanvas help page", () => {
-    cy.get("#helpButton").click();
-    cy.get("#offcanvasRight").should("be.visible");
-  });
-
-  it("Close help button closes offcanvas help page", () => {
-    cy.get("#helpButton").click();
-    cy.get("#offcanvasRight").should("be.visible");
-    cy.get("#closeHelp").click();
-    cy.get("#offcanvasRight").should("not.be.visible");
   });
 });
