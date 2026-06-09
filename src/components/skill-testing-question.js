@@ -6,7 +6,7 @@ Date:        2026-06-01
 Purpose:     Displays a random question from the provided facts JSON file and forces the user to answer a question before score submission
 */
 
-export default function renderSkillTestingQuestion(
+export function renderSkillTestingQuestion(
   element = document.createElement("div") /*default - new div element*/,
 ) {
   //   element.innerHTML = `<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">

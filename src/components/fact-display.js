@@ -7,7 +7,7 @@ Purpose:     Displays a random fact on the page pulled from a provided JSON file
 */
 let savedFacts;
 
-export default function renderFactDisplay(
+export function renderFactDisplay(
   element = document.createElement("div"),
   inputFacts = [
     {

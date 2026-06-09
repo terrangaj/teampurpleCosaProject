@@ -12,11 +12,12 @@ import renderDiceRoller from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import { getGlobalThree } from "./lib/scores-service.js";
 import renderHelpButton from "./components/help-button.js";
-//import renderFactDisplay from "./components/"
-//import updateFact from "./components/"
-//import renderSkillTestingQuestion() from "./components/"
-//import showSkillTestingQuestion() from "./components/"
-
+import { renderFactDisplay, updateFact } from "./components/fact-display.js";
+import {
+  renderSkillTestingQuestion,
+  showSkillTestingQuestion,
+} from "./components/skill-testing-question.js";
+import { getFacts, getRandomQuestion } from "./lib/fact-service.js";
 
 /**
  * YahtzeeCountBasicPage Component - Acts like a "Page" and can be used in the router in main.js
@@ -33,6 +34,8 @@ export default async function renderYahtzeeCountBasicPage(
   // set the content of the element
   element.innerHTML = `
     <div>
+        <div id="skilltestingquestion"></div>
+
         <div class="text-center">
         
           <h1 id="h1"><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
@@ -78,6 +81,7 @@ export default async function renderYahtzeeCountBasicPage(
       document.getElementById("rolls").innerHTML =
         `Rolls: ${sharedParams.rolls}`;
       document.getElementById("scoreInput").value = sharedParams.rolls;
+      updateFact(factDisplay);
       //console.log(document.getElementById("scoreInput").value);
     },
     addScore: function () {
@@ -104,26 +108,32 @@ export default async function renderYahtzeeCountBasicPage(
       return -1;
     },
     submitScore: async function (score) {
-
-      //let result = await CarterDamienQuestion;
-
       let result = await uploadYahtzeeCountScore(score);
       return result;
     },
-     finishGame: async function() {
-    let confirmationMessage;
-    let submissionResult = await sharedParams.submitScore(sharedParams.score);
+    finishGame: async function () {
+      let randomQuestion = await getRandomQuestion(facts);
+      showSkillTestingQuestion(
+        stq,
+        correctAnswer,
+        incorrectAnswer,
+        randomQuestion,
+      );
 
-    if(submissionResult){
-      confirmationMessage = "Score Submitted";
-    } else {
-      confirmationMessage = "You must be logged in to submit a score to the leaderboard";
-    }
-    document.getElementById("roundCount").innerText =
-      `Round 13/13 - Game Complete!`;
-    document.getElementById("totalScore").innerHTML +=
-      "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
-    }
+      // let confirmationMessage;
+      // let submissionResult = await sharedParams.submitScore(sharedParams.score);
+
+      // if (submissionResult) {
+      //   confirmationMessage = "Score Submitted";
+      // } else {
+      //   confirmationMessage =
+      //     "You must be logged in to submit a score to the leaderboard";
+      // }
+      // document.getElementById("roundCount").innerText =
+      //   `Round 13/13 - Game Complete!`;
+      // document.getElementById("totalScore").innerHTML +=
+      //   "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
+    },
   };
 
   const yahtzeeScores = await getGlobalThree("yahtzee-count-global-scores", {
@@ -132,7 +142,7 @@ export default async function renderYahtzeeCountBasicPage(
   });
 
   const helpParams = {
-      helpHTML: `Roll Dice and attempt to score all Yahtzee categories in the least amount of turns as possible
+    helpHTML: `Roll Dice and attempt to score all Yahtzee categories in the least amount of turns as possible
                 <br />
                 <br />
                 Dice can lock and unlocked by clicking on them, locked dice will not be rolled when the roll button is clicked.
@@ -141,7 +151,8 @@ export default async function renderYahtzeeCountBasicPage(
                 Once all categories are scored, you must answer a skill-testing question before you submit your score. If you fail, you have to restart and try again!
                 <br />
                 <br />
-                <img src="/public/images/categories-box.png"  style="width: 350px" />  ` };
+                <img src="/public/images/categories-box.png"  style="width: 350px" />  `,
+  };
 
   renderHelpButton(document.getElementById("h1"), helpParams);
 
@@ -152,6 +163,38 @@ export default async function renderYahtzeeCountBasicPage(
     //replace crapsScores with whatever game
     scores: yahtzeeScores,
   });
+
+  let facts = await getFacts();
+  let factDisplay = renderFactDisplay(document.getElementById("facts"), facts);
+
+  let stq = renderSkillTestingQuestion(
+    document.getElementById("skilltestingquestion"),
+  );
+
   //return the element in case it is needed for further logic
   return element;
+}
+
+async function correctAnswer() {
+  let submissionResult = await sharedParams.submitScore(sharedParams.score);
+
+  if (submissionResult) {
+    confirmationMessage = "Score Submitted";
+  } else {
+    confirmationMessage =
+      "You must be logged in to submit a score to the leaderboard";
+  }
+
+  endMessage(confirmationMessage);
+}
+
+function incorrectAnswer() {
+  confirmationMessage = "Incorrect Answer - Your score was not submitted";
+}
+
+function endMessage(confirmationMessage) {
+  document.getElementById("roundCount").innerText =
+    `Round 13/13 - Game Complete!`;
+  document.getElementById("totalScore").innerHTML +=
+    "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
 }
