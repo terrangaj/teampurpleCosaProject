@@ -59,7 +59,7 @@
         "gamerTag": "dice_wizard",
         "profilePicture": "elephant"
       },
-      "score": 24,
+      "score": 900,
       "dateAchieved": "2026-05-11"
     },
     {
@@ -69,7 +69,7 @@
         "gamerTag": "full_house_fred",
         "profilePicture": "tiger"
       },
-      "score": 48,
+      "score": 910,
       "dateAchieved": "2026-05-09"
     },
     {
@@ -79,7 +79,7 @@
         "gamerTag": "small_straight_sal",
         "profilePicture": "squirrel"
       },
-      "score": 33,
+      "score": 920,
       "dateAchieved": "2026-05-07"
     },
     {
@@ -89,7 +89,7 @@
         "gamerTag": "four_kind_king",
         "profilePicture": "tiger"
       },
-      "score": 56,
+      "score": 930,
       "dateAchieved": "2026-05-03"
     },
     {
@@ -99,19 +99,27 @@
         "gamerTag": "two_pair_tommy",
         "profilePicture": "tiger"
       },
-      "score": 15,
+      "score": 940,
       "dateAchieved": "2026-04-30"
     }
   ],
   "users": [
     {
-		"id": "123",
+      "id": "123",
       "email": "testaccount@test.ca",
       "password": "Testing1234",
       "gamerTag": "JohnDoe",
       "profilePicture": "deer",
       "isAdmin": 1
+    },
+    {
+      "email": "accnt@accnt.ca",
+      "password": "Testing1234",
+      "gamerTag": "accnt",
+      "profilePicture": "monkey",
+      "isAdmin": 0,
+      "id": "9-3-oLCfiZM"
     }
-  ]
-	
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
