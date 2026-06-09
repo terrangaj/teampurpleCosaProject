@@ -18,11 +18,11 @@ export default function renderPigSelectPage(
     <div id="games" class="row">
             <div class="col">
                 <h2>One Pig</h2>
-                <a id="yahtzeeimage" href="/onepig"><img class="img-thumbnail"src="/images/pig.png" /></a>
+                <a href="/onepig"><img id="onePigImg" class="img-thumbnail"src="/images/pig.png" /></a>
             </div>
             <div class="col">
                 <h2>One Big Pig</h2>
-                <a id="crapsimage" href="/onebigpig"><img class="img-thumbnail"src="/images/bigPig.png" /></a>
+                <a href="/onebigpig"><img id="oneBigPigImg" class="img-thumbnail"src="/images/bigPig.png" /></a>
             </div>
         </div>
     </div>
