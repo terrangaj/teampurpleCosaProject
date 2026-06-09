@@ -38,3 +38,11 @@
   width: 100px;
   height: 100px;
 }
+
+.locked img {
+  opacity: 0.3;
+}
+
+.helpIcon {
+  width: 40px;
+}

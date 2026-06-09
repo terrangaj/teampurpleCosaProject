@@ -55,10 +55,35 @@ export async function getGlobalThree(game, params = {}) {
  * @param {*} scoreObject
  * @returns
  */
-export function uploadYahtzeeCountScore(score) {
-  let entry = buildYahtzeeCountScoreObject(score);
-  // For now, the scoreObject just gets printed.
-  return "Your score has been submitted";
+export async function uploadYahtzeeCountScore(score) {
+  const User = JSON.parse(localStorage.getItem("currentUser"));
+
+  if (User === null) {
+    return false;
+  } else {
+    const id = User.id;
+    const gamerTag = User.gamerTag;
+    const profilePicture = User.profilePicture;
+    const user = {
+      id: id,
+      gamerTag: gamerTag,
+      profilePicture: profilePicture,
+    };
+
+    let dateAchieved = new Date();
+    dateAchieved = dateAchieved.toISOString().split("T")[0];
+    const result = await fetch("/api/yahtzee-count-global-scores", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, user, score, dateAchieved }),
+    });
+    if (!result.ok) {
+      return false;
+    }
+    return true;
+  }
 }
 
 // STORY 5 - This is moved out of yahtzee-score-chart and NEEDS to be replaced with the proper build.

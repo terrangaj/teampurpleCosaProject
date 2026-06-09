@@ -110,7 +110,8 @@ describe("yahtzee count page test", () => {
   it("Game completes when all categories are filled, score is submitted", () => {
     const INPUT_VAL = 10;
     const EXPECTED_ROUNDS = "Round 13/13 - Game Complete!";
-    const EXPECTED_SCORE = "Current Total: 130";
+    const EXPECTED_SCORE =
+      "Current Total: 130  Score cannot be submitted in cheat mode";
 
     for (let i = 0; i < 13; i += 1) {
       cy.get("input").type(`${INPUT_VAL}`);
