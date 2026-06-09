@@ -12,7 +12,7 @@ title: User changes profile picture
    actor u as User
    participant app as App<br><view>
    participant pp as ProfilePage<br><view>
-   participant us as ProfileEditService <br><<service>>
+   participant us as UserService <br><<service>>
    participant db as DbForApi<br><<database>
 
    u->>app: navigates to a page
@@ -20,11 +20,11 @@ title: User changes profile picture
    app->>pp: navigate to
    activate pp
    
-   pp->>us: choose new profile picture
+   pp->>us: editAvatar(oldGamertag,avatar) choose new profile picture
    activate us
    
 
-    us->> db: modifyProfilePicture(oldGamertag:String,avatar:String)
+    us->> db: modifyAvatar(oldGamertag,avatar)
     alt Profile picture could not update
         db-->>pes: boolean is false
     else

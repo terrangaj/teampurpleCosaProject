@@ -6,6 +6,7 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 
+
 sequenceDiagram
 title: User changes profile gamertag
 
@@ -38,9 +39,9 @@ title: User changes profile gamertag
     
     us ->> db: modifyGamertag(oldGamertag,newGamertag)
     alt gamertag could not update
-        db-->>pes: boolean is false
+        db-->>us: boolean is false
     else
-        db-->>pes: boolean is true
+        db-->>us: boolean is true
     end
 
     us-->>pp: boolean
@@ -49,5 +50,9 @@ title: User changes profile gamertag
     pp-->>app: comfirmation message
     deactivate pp
     app-->>U: displays message 
+
+```
+
+
 
 ```
