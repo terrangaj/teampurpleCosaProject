@@ -14,21 +14,19 @@ describe("Footer component tests", () => {
      cy.get("#message").should("have.text","Visit Saskatchewan Polytechnic’s website!");
      cy.get("a").should("have.attr","href","https://saskpolytech.ca/");
      cy.get("#arrowLeft").should("have.attr","src","/images/Arrow left-circle.png");
-
      cy.get("#arrowRight").should("have.attr","src","/images/Arrow right-circle.png");
   });
 
   it("Changes message on button press", () => {
     cy.mount(renderFooter, { params: { messages: testMessages } });
     cy.get("#message").then(($msg) => {
-      const originalMessage = $msg.Text();
+      const originalMessage = $msg.text();
       cy.get("#arrowRight").click();
       cy.get("#message").should(($newMsg) => {
         expect($newMsg.text()).not.to.equal(originalMessage);
       });
     });
-
   });
 
-
+  
 });
