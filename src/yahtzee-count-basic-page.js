@@ -12,6 +12,10 @@ import renderDiceRoller from "./components/dice-roller.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import { getGlobalThree } from "./lib/scores-service.js";
 import renderHelpButton from "./components/help-button.js";
+//import renderFactDisplay from "./components/"
+//import updateFact from "./components/"
+//import renderSkillTestingQuestion() from "./components/"
+//import showSkillTestingQuestion() from "./components/"
 
 
 /**
