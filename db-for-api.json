@@ -108,8 +108,8 @@
       "id": "123",
       "email": "testaccount@test.ca",
       "password": "Testing1234",
-      "gamerTag": "DoeJohn",
-      "profilePicture": "deer",
+      "gamerTag": "JohnDoe",
+      "profilePicture": "bison",
       "isAdmin": 1
     },
     {
@@ -119,14 +119,6 @@
       "profilePicture": "monkey",
       "isAdmin": 0,
       "id": "9-3-oLCfiZM"
-    },
-    {
-      "email": "newaccount2@test.ca",
-      "password": "Testing4321",
-      "gamerTag": "New Account",
-      "profilePicture": "bison",
-      "isAdmin": 0,
-      "id": "OEBgLFuivUk"
     }
   ],
   "messages": [
