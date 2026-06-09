@@ -11,7 +11,7 @@ export default async function renderBigPigPage(
 ) {
   // set the content of the element
   element.innerHTML = `
-    <div class="d-flex justify-content-center">
+    <div class="d-flex ">
         <h1 id="h1" class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
     </div>
    
@@ -192,7 +192,7 @@ fewest banks possible! <br><br> `};
     heldScore = 0;
     totalTurns = 0;
     totalHolds = 0;
-
+    turnsSinceLastHold = 0;
     updateLeaderboard();
     updateScreen();
 

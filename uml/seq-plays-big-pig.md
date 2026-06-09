@@ -45,14 +45,26 @@ title: User Plays Pig
     deactivate d
 
     p->>p: scoreCheck()
-    alt Rolled a 1
+    alt first die Rolled a 1
+        alt second die rolled not 1
         p->>p: currScore = 0
         p->>p: totalTurns = 0
         p->>p: btn.disabled = true
-    else Rolled Not 1
+        else second die rolled 1 
+        p->>p:currScore += 25
+        p->>p:totalTurns++
+        p->>p:btn.disabled = false
+        end
+    else first die Rolled Not 1
+        alt second die rolled 1
+        p->>p: currScore = 0
+        p->>p: totalTurns = 0
+        p->>p: btn.disabled = true
+        else
         p->>p:currScore += currentRoll
         p->>p:totalTurns++
         p->>p:btn.disabled = false
+        end
     end
 
     u->>p: Clicks hold button
