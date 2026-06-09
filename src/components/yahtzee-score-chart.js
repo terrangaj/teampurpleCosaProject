@@ -8,14 +8,14 @@ Purpose:     Displays and allows the user to score a Yahtzee roll.
 
 /** Array of strings for all categories to score in a Yahtzee game*/
 const CATEGORIES = [
-  "Aces",
+  "Ones",
   "Twos",
   "Threes",
   "Fours",
   "Fives",
   "Sixes",
   "Chance",
-  "3-of-a-Kind",
+  "Three-of-a-Kind",
   "Four-of-a-Kind",
   "Full House",
   "Small Straight",
@@ -42,6 +42,9 @@ export default function renderYahtzeeScoreChart(
   element = document.createElement("div"),
   params = {
     score: 0,
+    basicMode: false,
+    rolls: 0,
+    diceArray: [1, 5, 1, 6, 1],
     addScore: function () {
       this.score += 1;
       return 1;
@@ -49,6 +52,20 @@ export default function renderYahtzeeScoreChart(
     submitScore: function () {
       return "Score submitted!";
     },
+    finishGame: async function() {
+    let confirmationMessage = params.submitScore();
+    //let submissionResult = await sharedParams.submitScore(sharedParams.score);
+
+    // if(submissionResult){
+    //   confirmationMessage = "Score Submitted";
+    // } else {
+    //   confirmationMessage = "You must be logged in to submit a score to the leaderboard";
+    // }
+    element.children.namedItem("roundCount").innerText =
+      `Round 13/13 - Game Complete!`;
+    element.children.namedItem("totalScore").innerHTML +=
+      "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
+    }
   },
 ) {
   // Set up the target container to have the designated styling and HTML
@@ -66,6 +83,7 @@ export default function renderYahtzeeScoreChart(
     // Create the category element
     let newCategory = createCategory(category);
 
+    newCategory.classList.add("text-dark");
     // Add the click listener that contains the logic for adding score.
     newCategory.addEventListener("click", function () {
       // First, make sure the element isn't score already.
@@ -73,6 +91,13 @@ export default function renderYahtzeeScoreChart(
       let x = newCategory.innerText.indexOf(":") + 1;
       if (newCategory.innerText.substring(x).trim().length > 0) {
         return;
+      }
+
+      // If basic Yahtzee is being played verify the score is valid for the category
+      if (params.basicMode) {
+        if (!verifyScore(this, params.diceArray)){
+          return;
+        }
       }
 
       // Get the score from the addScore function.
@@ -88,17 +113,15 @@ export default function renderYahtzeeScoreChart(
 
         // Update the category's score and update the total score.
         this.innerText += " " + pointsScored;
+        this.classList.add("text-primary");
+        this.classList.add("fw-bold");
+        this.classList.remove("text-dark");
         updateScore(params.score, element);
 
         // Once the game is over, run the function that determines how the score
         // should be processed.
         if (gameOver()) {
-          let scoreObject = buildScoreObject(params.score);
-          let confirmationMessage = params.submitScore(scoreObject);
-          element.children.namedItem("roundCount").innerText =
-            `Round ${categoriesFilled}/13 - Game Complete!`;
-          element.children.namedItem("totalScore").innerHTML +=
-            "<br/>" + confirmationMessage;
+          params.finishGame();
         }
       }
     });
@@ -146,25 +169,103 @@ function createCategory(category) {
   return newCategory;
 }
 
-/**
- * This function will build a base score object containing the statId, user information,
- * the game, the score achieved, and the date the score was achieved on
- * @param {*} score The final score to use for the object
- * @returns An object containing the information listed.
- */
-function buildScoreObject(score) {
-  //let userInfo = localStorage.getItem("currentUser").json();
-  let userId = 1;
-  let gamerTag = "John Doe";
-  let avatar = "img_path";
+function verifyScore(e, diceArray) {
+  let categoryClicked = e.innerText.split(":")[0];
+  let numbersRolled = [0, 0, 0, 0, 0, 0];
+  for (let roll of diceArray){
+    switch(roll){
+      case 1:
+        numbersRolled[0] += 1;
+        break;
+      case 2:
+        numbersRolled[1] += 1;
+        break;
+      case 3:
+        numbersRolled[2] += 1;
+        break;
+      case 4:
+        numbersRolled[3] += 1;
+        break;
+      case 5:
+        numbersRolled[4] += 1;
+        break;
+      case 6:
+        numbersRolled[5] += 1;
+        break;
+    }
+  }
 
-  let newEntry = {
-    statid: 0,
-    user: { id: userId, gamerTag: gamerTag, avatar: avatar },
-    game: "Game",
-    score: score,
-    dateAchieved: new Date(),
-  };
-
-  return newEntry;
+  switch(categoryClicked){
+    case "Ones":
+      if(numbersRolled[0] >= 3){
+        return true;
+      }
+      break;
+    case "Twos":
+      if(numbersRolled[1] >= 3){
+        return true;
+      }
+      break;
+    case "Threes":
+      if(numbersRolled[2] >= 3){
+        return true;
+      }
+      break;
+    case "Fours":
+      if(numbersRolled[3] >= 3){
+        return true;
+      }
+      break;
+    case "Fives":
+      if(numbersRolled[4] >= 3){
+        return true;
+      }
+      break;
+    case "Sixes":
+      if(numbersRolled[5] >= 3){
+        return true;
+      }
+      break;
+    case "Chance":
+      return true;
+      break;
+    case "Three-of-a-Kind":
+      if(numbersRolled.filter((val) => val >= 3).length >= 1){
+        return true;
+      }
+      break;
+    case "Four-of-a-Kind":
+      if(numbersRolled.filter((val) => val >= 4).length >= 1){
+        return true;
+      }
+      break;
+    case "Full House":
+      if(numbersRolled.includes(3) && numbersRolled.includes(2)){
+        return true;
+      }
+      break;
+    case "Small Straight":
+      if(numbersRolled[2] >= 1 && numbersRolled[3] >= 1){
+        if(numbersRolled[0] >= 1 && numbersRolled[1] >= 1 
+          || numbersRolled[1] >= 1 && numbersRolled[4] >= 1 
+          || numbersRolled[4] >= 1 && numbersRolled[5] >= 1){
+          return true;
+        }
+      }
+      break;
+    case "Large Straight":
+      if(numbersRolled.filter((val) => val === 1).length === 5){
+        return true;
+      }
+      break;
+    case "Yahtzee":
+      if(numbersRolled.filter((val) => val >= 5).length >= 1){
+        return true;
+      }
+      break;
+    default:
+      return false; 
+  }
+  return false;
 }
+

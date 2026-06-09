@@ -23,19 +23,18 @@ export default function renderYahtzeeCountPage(
 ) {
   // set the content of the element
   element.innerHTML = `
-    <div>
+    <div class="text-center">
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />
         ${params.title}</h1>
-        <input id="scoreInput" type="text" placeholder="Enter Score Here"/>
-        <div id="scoreChart" class="">
-        
-        </div>
     </div>
+    <input id="scoreInput" type="text" placeholder="Enter Score Here"/>
+    <div id="scoreChart" class=""> </div>
     `;
 
   // pass by reference object to send as params agruement to multiple components
   const sharedParams = {
     score: 0,
+    basicMode: false,
     addScore: function () {
       const PATTERN = /^\d+$/;
       let input = document.getElementById("scoreInput").value.trim();
@@ -52,6 +51,16 @@ export default function renderYahtzeeCountPage(
     },
     submitScore: function (scoreObject) {
       return uploadYahtzeeCountScore(scoreObject);
+    },
+    finishGame: function () {
+
+      let confirmationMessage = " Score cannot be submitted in cheat mode";
+      
+      document.getElementById("roundCount").innerText =
+        `Round 13/13 - Game Complete!`;
+      document.getElementById("totalScore").innerHTML +=
+        "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
+      
     },
   };
 

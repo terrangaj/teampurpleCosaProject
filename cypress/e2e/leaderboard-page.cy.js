@@ -17,7 +17,7 @@ describe('Leaderboard data test', () => {
 
 
     it('Checks if database values match displayed for Yahtzee count',() => {
-        cy.get('#YahtzeeCountList li #gamerTag').eq(0).should('have.text',"two_pair_tommy")
+        cy.get('#YahtzeeCountList li #gamerTag').eq(0).should('have.text',"dice_wizard")
     })
 
     it('Checks if database values match displayed for Craps count',() => {

@@ -21,12 +21,18 @@ describe("craps page tests", () => {
     const expectedLength = 2; //accounts for the 2 extra objects held alongside the buttons
     cy.get("#diceGame").children("div").should("have.length", expectedLength);
   });
- 
+
+  it("Leaderboard area appears", () => {
+    cy.get("#leaderboardArea").should("be.visible");
+    cy.get("#diceGame").children("div").should("have.length", expectedLength);
+  });
+
   it("Leaderboard area appears", () => {
     cy.get("#leaderboardArea").should("be.visible");
   });
 
   it("Roll button can be clicked to roll dice", () => {
+    const expectedInnerText = `Roll`;
     const expectedInnerText = `Roll`;
 
     for (let i = 0; i < 3; i++) {
@@ -58,9 +64,9 @@ describe("craps page tests", () => {
     cy.get("#exampleModal").should("not.be.visible");
     cy.get("#btnTable").click();
     cy.get("#exampleModal").should("be.visible");
-    setTimeout(()=>{
-    cy.get("#btnClose").click();
-    cy.get("#exampleModal").should("not.be.visible");
+    setTimeout(() => {
+      cy.get("#btnClose").click();
+      cy.get("#exampleModal").should("not.be.visible");
     }, 2000);
   });
 
@@ -75,5 +81,4 @@ describe("craps page tests", () => {
     cy.get("#closeHelp").click();
     cy.get("#offcanvasRight").should("not.be.visible");
   });
-
 });

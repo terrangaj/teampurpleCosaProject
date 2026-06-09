@@ -34,51 +34,15 @@
 }
 */
 
-:root {
-  --bs-primary: #6f42c1;
-  --bs-primary-rgb: 111, 66, 193;
-  --bs-link-color: #6f42c1;
-  --bs-link-color-rgb: 111, 66, 193;
-  --bs-link-hover-color: #59359a;
-}
-
-.btn-primary {
-  --bs-btn-bg: #6f42c1;
-  --bs-btn-border-color: #6f42c1;
-  --bs-btn-hover-bg: #59359a;
-  --bs-btn-hover-border-color: #533299;
-  --bs-btn-active-bg: #59359a;
-  --bs-btn-active-border-color: #4e2f90;
-}
-
-.btn-outline-primary {
-  --bs-btn-color: #6f42c1;
-  --bs-btn-border-color: #6f42c1;
-  --bs-btn-hover-bg: #6f42c1;
-  --bs-btn-hover-border-color: #6f42c1;
-  --bs-btn-active-bg: #6f42c1;
-  --bs-btn-active-border-color: #6f42c1;
-  --bs-btn-active-color: #fff;
-}
-
-.text-primary {
-  color: #6f42c1 !important;
-}
-
-.border-primary {
-  border-color: #6f42c1 !important;
-}
-
 .profile-picture {
-    width: 100px;
-    height: 100px;
+  width: 100px;
+  height: 100px;
 }
 
-.locked img{
-  opacity:.3;
+.locked img {
+  opacity: 0.3;
 }
 
 .helpIcon {
-  max-width: 40px;
+  width: 40px;
 }
-

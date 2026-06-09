@@ -1,6 +1,6 @@
 "use strict";
 
-import createDiceRender from "./components/dice-roller.js";
+import renderDiceRoller from "./components/dice-roller.js";
 import renderHelpButton from "./components/help-button.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
 import {getGlobalThree} from "./lib/scores-service.js";
@@ -174,7 +174,7 @@ export default async function renderCrapsPage(
   document.getElementById("prevRolls")
   .insertAdjacentHTML("beforeend", `<p id="pointValue" class="fw-bold fs-5 border-top border-2 border-secondary mt-2 pt-2">Point Value: 0</p>`)
 
-  createDiceRender(document.getElementById("diceGame"), sharedParams);
+  renderDiceRoller(document.getElementById("diceGame"), sharedParams);
 
   document.getElementById("diceGame").insertAdjacentHTML("beforeend", ` 
       <div id="fact">A fact will be displayed here</div>`);
