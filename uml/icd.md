@@ -137,5 +137,11 @@ NavBar <-- ProfilePage: layout
 PersonalLeaderboard <-- ProfilePage: layout
 ProfilePage --> UserService: fetches data
 UserService --> User: uses
+YahtzeeCountPage --> FactService: fetches data
+CrapsPage --> FactService: fetches data
+YahtzeeCountPage --> SkillTestingQuestion: uses
+YahtzeeCountPage --> FactDisplay: uses
+CrapsPage --> SkillTestingQuestion: uses
+CrapsPage --> FactDisplay: uses
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```

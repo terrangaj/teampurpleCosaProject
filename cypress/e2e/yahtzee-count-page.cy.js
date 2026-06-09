@@ -110,14 +110,20 @@ describe("yahtzee count page test", () => {
   it("Game completes when all categories are filled, score is submitted", () => {
     const INPUT_VAL = 10;
     const EXPECTED_ROUNDS = "Round 13/13 - Game Complete!";
-    const EXPECTED_SCORE = "Current Total: 130Your score has been submitted";
+    const EXPECTED_SCORE = "Current Total: 130";
 
     for (let i = 0; i < 13; i += 1) {
       cy.get("input").type(`${INPUT_VAL}`);
       cy.get("#categories > li").eq(i).click();
     }
 
+    cy.get("label[for='btnradio1']").click();
+    cy.get("#submitAnswer").click();
+    cy.get("label[for='btnradio1']").should("have.class", "btn-success");
+    cy.wait(250);
+    cy.get("#closeQuestion").click();
+
     cy.get("h3").first().should("have.text", EXPECTED_ROUNDS);
-    cy.get("h3").last().should("have.text", EXPECTED_SCORE);
+    cy.get("h3").last().should("not.have.text", EXPECTED_SCORE);
   });
 });

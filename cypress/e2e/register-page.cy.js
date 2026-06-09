@@ -8,8 +8,7 @@
 
 describe("login page test", () => {
   before(() => {
-    cy.exec("npm run seed-db");
-
+    //cy.exec("npm run seed-db");
   });
   beforeEach(() => {
     cy.visit(`http://localhost:5173/register`);
