@@ -1,6 +1,6 @@
 "use strict";
 
-import createDiceRender from "./components/dice-roller.js";
+import renderDiceRoller from "./components/dice-roller.js";
 
 export default async function renderCrapsPage(
   element = document.createElement("div") /*default - new div element*/,
@@ -8,7 +8,7 @@ export default async function renderCrapsPage(
 ) {
   // set the content of the element
   element.innerHTML = `
-    <div>
+    <div class="text-center">
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}</h1>
         <div></div>
     </div>
@@ -89,7 +89,7 @@ export default async function renderCrapsPage(
   document
     .getElementById("diceGame")
     .insertAdjacentHTML("afterbegin", `<p id=score>Score: 0</p>`);
-  createDiceRender(document.getElementById("diceGame"), sharedParams);
+  renderDiceRoller(document.getElementById("diceGame"), sharedParams);
 
   let count = 0;
   const imgElement2 = document.getElementById("dice2");

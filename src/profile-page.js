@@ -31,7 +31,7 @@ export default async function renderProfilePage(
 
 
   element.innerHTML = `
-    <div>
+    <div class="text-center">
         <h1><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech Logo" />
         ${params.title}</h1>
     </div>
@@ -146,11 +146,11 @@ export default async function renderProfilePage(
         <div class="row">
             <div class="col">
                 <h4 class="text-center">Yahtzee Count</h4>
-                <ol id= "YahtzeeCountList" class = "list-group list-group-numbered"></ol>
+                <ol id= "YahtzeeCountList" class="list-group list-group-numbered border border-3 border-secondary rounded"></ol>
             </div>
             <div class="col">
                 <h4 class="text-center">Craps</h4>
-                <ol id = "CrapsList" class = "list-group list-group-numbered"></ol>
+                <ol id = "CrapsList" class="list-group list-group-numbered border border-3 border-secondary rounded"></ol>
             </div>
         </div>
     </div>

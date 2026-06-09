@@ -35,7 +35,7 @@ export default function renderNavBar(
                     <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">Games</a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="/craps">Craps Game</a></li>
-                        <li><a class="dropdown-item" href="/yahtzeecountcheat">Yahtzee Count</a></li>
+                        <li><a class="dropdown-item" href="/yahtzeecount">Yahtzee Count</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">

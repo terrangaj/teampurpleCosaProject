@@ -1,7 +1,8 @@
 //import Navigo from 'navigo';  //Documentation: https://github.com/krasimir/navigo/blob/master/DOCUMENTATION.md
 import renderHomePage from "./home-page.js";
 import renderProductPage from "./examples/product-page.js";
-import renderYahtzeeCountPage from './yahtzee-count-page.js';
+import renderYahtzeeCountPage from './yahtzee-count-cheat-page.js';
+import renderYahtzeeCountBasicPage from './yahtzee-count-basic-page.js';
 import renderContactPage from "./examples/counter-page.js";
 import renderMemoryPage from "./examples/memory-page.js";
 import renderNavBar from "./components/navbar.js";
@@ -10,6 +11,7 @@ import renderLeaderboardPage from './leaderboard-page.js';
 import renderProfilePage from './profile-page.js';
 import renderLoginPage from './login-page.js';
 import renderRegisterPage from './register-page.js';
+import renderYahtzeePage from './yahtzee-page.js';
 import { getFooterMessages } from "./lib/messages-service.js";
 import renderFooter from './components/footer.js'
 
@@ -65,6 +67,8 @@ router
   .on('/login', (url) => renderLoginPage(appElement, {title: 'Login'}))
   .on('/register', (url) => renderRegisterPage(appElement, {title: 'Register'}))
   .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))
+  .on('/yahtzeecountbasic', (url) => renderYahtzeeCountBasicPage(appElement,{title:'Yahtzee Count'}))
+  .on('/yahtzeecount', (url) => renderYahtzeePage(appElement,{title:'Yahtzee Count'}))
   .on(() => renderHomePage(appElement, { title: "Dice Games" }))
   .resolve(); // execute the JS module to render the page
 })();/**END OF SELF CALLING FUNCTION */

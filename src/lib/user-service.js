@@ -91,9 +91,10 @@ export async function getPersonal(game) {
 
     //The if statement will be used to determin how a game is sorted by score with ascending or decending
     //TODO add more games to the statement to determine the sort order
-    //TODO: add username to parameter, can specify the top 3, use and modify getGlobalLeaderboard
-    if (game === "yahtzee-count-global-scores" || game === "craps-global-scores") {
+    if (game === "craps-global-scores") {
         gameScores = await getGlobal( game, {sortOrder: '-score'});
+    } else if (game === "yahtzee-count-global-scores") {
+        gameScores = await getGlobal( game, {sortOrder: 'score'});
     }
 
     let personalGame = [];
@@ -105,7 +106,7 @@ export async function getPersonal(game) {
 
     return personalGame;
 }
- 
+
 
 
 
