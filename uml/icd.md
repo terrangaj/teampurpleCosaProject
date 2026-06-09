@@ -6,7 +6,6 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 classDiagram
-Simplified Sequence Diagram : Shopper views a list of products
 
     class CrapsPage{
         +renderCrapsPage(element: HTMLElement, params: Object) HTMLElement
@@ -129,6 +128,7 @@ NavBar <-- ProfilePage: layout
 PersonalLeaderboard <-- ProfilePage: layout
 ProfilePage --> UserService: fetches data
 UserService --> User: uses
-PigPage --> ScoresService
+PigPage --> ScoresService : uses
+BigPigPage --> ScoresService : uses
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```

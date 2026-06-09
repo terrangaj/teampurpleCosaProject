@@ -145,10 +145,6 @@ fewest banks possible! <br><br> `};
       </div>`,
   );
 
-  document.getElementById("diceGame").classList.add("text-center");
-  document.getElementById("buttons").classList.add("ms-2");
-  document.getElementById("buttons").classList.add("mt-5");
-
   function scoreCheck() {
     const firstRoll = sharedParams.diceArray[0];
     const secondRoll = sharedParams.diceArray[1];
