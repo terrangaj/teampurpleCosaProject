@@ -51,6 +51,7 @@
       "dateAchieved": "2026-04-30"
     }
   ],
+
   "pig-global-scores": [
     {
       "id": "l1jr0p8sasU",
@@ -95,6 +96,7 @@
       "dateAchieved": "2026-06-10"
     }
   ],
+
   "yahtzee-count-global-scores": [
     {
       "id": "1",
@@ -147,6 +149,7 @@
       "dateAchieved": "2026-04-30"
     }
   ],
+
   "users": [
     {
       "id": "123",
@@ -163,14 +166,6 @@
       "profilePicture": "monkey",
       "isAdmin": 0,
       "id": "9-3-oLCfiZM"
-    },
-    {
-      "email": "newaccount2@test.ca",
-      "password": "Testing4321",
-      "gamerTag": "New Account",
-      "profilePicture": "elephant",
-      "isAdmin": 0,
-      "id": "L76hbuuWIB0"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

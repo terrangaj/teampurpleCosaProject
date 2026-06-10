@@ -35,7 +35,9 @@ describe("contact page test", () => {
       );
     cy.get("@h4s").eq(1).should("have.text", testUser.email);
     cy.get("@h4s").eq(2).should("have.text", "Yahtzee Count");
-    cy.get("@h4s").last().should("have.text", "Craps");
+    cy.get("@h4s").eq(3).should("have.text", "Craps");
+    cy.get("@h4s").eq(4).should("have.text", "One Pig");
+    cy.get("@h4s").last().should("have.text", "One Big Pig");
   });
 
   //Makes sure theres profile image
