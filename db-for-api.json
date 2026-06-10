@@ -119,6 +119,14 @@
       "profilePicture": "monkey",
       "isAdmin": 0,
       "id": "9-3-oLCfiZM"
+    },
+    {
+      "email": "newaccount2@test.ca",
+      "password": "Testing4321",
+      "gamerTag": "New Account",
+      "profilePicture": "elephant",
+      "isAdmin": 0,
+      "id": "Su_0YPmqWQE"
     }
   ],
   "messages": [
