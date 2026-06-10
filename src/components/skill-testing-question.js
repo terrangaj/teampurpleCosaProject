@@ -6,6 +6,11 @@ Date:        2026-06-01
 Purpose:     Displays a random question from the provided facts JSON file and forces the user to answer a question before score submission
 */
 
+/**
+ * This function will append the skill testing question modal to the given element on the webpage.
+ * @param {*} element
+ * @returns
+ */
 export function renderSkillTestingQuestion(
   element = document.createElement("div") /*default - new div element*/,
 ) {
@@ -55,6 +60,16 @@ export function renderSkillTestingQuestion(
   return element;
 }
 
+/**
+ * This function will take in a modal element, correct and incorrect functions, and an input question.
+ * This will take show the skill testing question, populate it with the information from the input question,
+ * then call correctResult or incorrectResult based on if the user got the question correct or incorrect.
+ * @param {*} element
+ * @param {*} correctResult
+ * @param {*} incorrectResult
+ * @param {*} inputQuestion
+ * @returns
+ */
 export function showSkillTestingQuestion(
   element,
   correctResult = () => {
@@ -99,6 +114,7 @@ export function showSkillTestingQuestion(
     correct = validateAnswer(correctAnswer);
   });
 
+  // Call the function depending on the answer
   document.getElementById("closeQuestion").addEventListener("click", () => {
     if (correct) {
       correctResult();
@@ -114,7 +130,8 @@ export function showSkillTestingQuestion(
 }
 
 /**
- * Checks select answer FILL IN LATER
+ * Checks the select answer to the actual answer in the input question. Returns true
+ * or false depending on the answer.
  * @returns
  */
 function validateAnswer(correctAnswer) {
@@ -149,5 +166,6 @@ function validateAnswer(correctAnswer) {
     document.getElementById("submitAnswer").setAttribute("hidden", true);
     document.getElementById("closeQuestion").removeAttribute("hidden");
   }
+
   return returnCorrect;
 }

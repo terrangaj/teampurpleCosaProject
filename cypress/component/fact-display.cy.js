@@ -5,14 +5,11 @@
     Date:        2026-06-05
     Purpose:     Test the fact display component
 */
-import renderFactDisplay from "../../src/components/fact-display";
+import { renderFactDisplay } from "../../src/components/fact-display";
 
-
-describe("Defualt Fact display compenent tests", () =>{
-    it("renders the default fact", () =>{
-        cy.mount(renderFactDisplay);
-        cy.get("p").should("have.text", "The number 3 in French is 'trois'");
-        })
-    })
-
-
+describe("Defualt Fact display compenent tests", () => {
+  it("renders the default fact", () => {
+    cy.mount(renderFactDisplay);
+    cy.get("p").should("have.text", "The number 3 in French is 'trois'");
+  });
+});

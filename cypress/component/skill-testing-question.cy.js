@@ -5,9 +5,11 @@
     Date:        2026-06-05
     Purpose:     Test the skill testing question component
 */
-import renderSkillTestingQuestion, {
+import {
+  renderSkillTestingQuestion,
   showSkillTestingQuestion,
 } from "../../src/components/skill-testing-question";
+
 describe("skill testing question component tests", () => {
   it("By default is hidden", () => {
     cy.mount(renderSkillTestingQuestion);

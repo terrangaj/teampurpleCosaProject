@@ -28,6 +28,11 @@ export async function getFacts() {
   return dataFromAPI.data || dataFromAPI;
 }
 
+/**
+ * This function will fetch an object containing a question which correlates to a related fact id.
+ * @param {*} id
+ * @returns
+ */
 export async function getQuestion(id) {
   const result = await fetch(`api/questions?factId=${id}`);
 
@@ -39,10 +44,18 @@ export async function getQuestion(id) {
   return dataFromApi;
 }
 
+/**
+ * This function will accept an array containing fact objects, choose a random fact, and
+ * then query for the correlated question.
+ * @param {*} facts
+ * @returns
+ */
 export async function getRandomQuestion(facts) {
+  // Get the random fact
   let randQuestion = Math.floor(Math.random() * facts.length);
   const fId = facts[randQuestion].id;
 
+  // Get the correlated question
   const result = await getQuestion(fId);
 
   return result;

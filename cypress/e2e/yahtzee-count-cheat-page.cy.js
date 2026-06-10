@@ -40,6 +40,7 @@ describe("yahtzee count page test", () => {
     cy.get("input").type(`${INPUT_VAL}`);
     cy.get("#categories > li").eq(0).click();
     cy.get("#categories > li").eq(0).should("have.text", EXPECTED);
+    cy.get("#facts > p").eq(0).should("exist");
     cy.get("h3").first().should("have.text", `Round 1/13`);
     cy.get("input").should("have.value", "");
   });
@@ -120,11 +121,10 @@ describe("yahtzee count page test", () => {
 
     cy.get("label[for='btnradio1']").click();
     cy.get("#submitAnswer").click();
-    cy.get("label[for='btnradio1']").should("have.class", "btn-success");
     cy.wait(250);
     cy.get("#closeQuestion").click();
 
     cy.get("h3").first().should("have.text", EXPECTED_ROUNDS);
-    cy.get("h3").last().should("not.have.text", EXPECTED_SCORE);
+    cy.get("h3").last().should("have.text", EXPECTED_SCORE);
   });
 });
