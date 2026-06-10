@@ -36,6 +36,15 @@ classDiagram
         +getUser(): JSON data
         +getGlobal(game, params): JSON data
         +getPersonal(game): Array[]
+        +modifyGamertag(oldGamertag:string,newGamertag:string):boolean
+        +modifyAvatar(gamertag:string, avatar:string):boolean
+        +validateGamertag(newGamertag:string):boolean
+    }
+
+    class UserList {
+        +registerUser(User[]:user)
+        +checkUser(email:string, password:string)
+        
     }
 
     class User {
@@ -126,6 +135,35 @@ classDiagram
         +modalEnd()
     }
     
+    class Footer{
+        <<component>>
+        +messageInterval: int
+        +renderFooter(element:HTMLElement,params:Object):HTMLElement
+        +getMessage()
+        +showMessage()
+        +nextMessage(direction:int)
+        +assignEvent()
+        +pauseInterval()
+    }
+
+    class MessagesService{
+        <<service>>
+        +getFooterMessages():messages[]
+    }
+
+    class profileEdit{
+        <<component>>
+        +changeProfilePicture(gamertag:String,imagePath:String)
+        +changeGamertag(oldGamertag:String,newGamertag:String)
+        +validateGamerTag(newGamertag:String): boolean
+    }
+
+    class ProfileEditService{
+        <<service>>
+        +modifyProfilePicture(gamertag:String,imagePath:String): boolean
+        +modifyGamertag(oldGamertag:String,newGamertag:String): boolean
+    }
+
 %% Relationships
 LeaderboardPage --> LeaderboardList : implements 
 LeaderboardPage --> ScoresService: uses
@@ -139,5 +177,9 @@ ProfilePage --> UserService: fetches data
 UserService --> User: uses
 PigPage --> ScoresService : uses
 BigPigPage --> ScoresService : uses
+Footer-->MessageService: calls
+ProfilePage-->UserService: Calls
+
+
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```

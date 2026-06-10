@@ -156,7 +156,7 @@
       "email": "testaccount@test.ca",
       "password": "Testing1234",
       "gamerTag": "JohnDoe",
-      "profilePicture": "deer",
+      "profilePicture": "bison",
       "isAdmin": 1
     },
     {
@@ -166,6 +166,57 @@
       "profilePicture": "monkey",
       "isAdmin": 0,
       "id": "9-3-oLCfiZM"
+    }
+  ],
+
+  "messages": [
+    {
+      "category": "Saskatchewan Polytechnic",
+      "message": "Visit Saskatchewan Polytechnic’s website!",
+      "link": "https://saskpolytech.ca/",
+      "id": "pj1DDt6mGuw"
+    },
+    {
+      "category": "Saskatchewan Polytechnic",
+      "message": "Find out about the Saskatchewan Polytechnic Students’ Association (SPSA)",
+      "link": "https://spsa.ca/",
+      "id": "2tZjvScz9Nc"
+    },
+    {
+      "category": "Saskatchewan Polytechnic",
+      "message": "SaskPolytech participates in the Skills Canada competitions – visit their website!",
+      "link": "https://www.skillscompetencescanada.com/en/competitions/",
+      "id": "voZRH72F1t8"
+    },
+    {
+      "category": "Saskatchewan Polytechnic",
+      "message": "SaskPolytech offers Prior Learning Assessment and Recognition (PLAR) credit",
+      "link": "https://saskpolytech.ca/admissions/get-credit/plar.aspx",
+      "id": "Q8sn0-1jsvI"
+    },
+    {
+      "category": "CST",
+      "message": "See the details of the Computer Systems Technology (CST) program",
+      "link": "https://saskpolytech.ca/programs-and-courses/programs/Computer-Systems-Technology.aspx",
+      "id": "6F0RX9GuGQc"
+    },
+    {
+      "category": "CST",
+      "message": "The CST program is accredited by the Canadian Information Processing Society (CIPS) - visit their website!",
+      "link": "https://cips.ca/",
+      "id": "cJHDcl8huXQ"
+    },
+    {
+      "category": "CST",
+      "message": "The CST program is offered at the SaskPolytech Saskatoon campus – check it out!",
+      "link": "https://saskpolytech.ca/about/campuses/saskatoon-campus.aspx",
+      "id": "C0znENojsH4"
+    },
+    {
+      "category": "CST",
+      "message": "The CST program is offered at the SaskPolytech Regina campus – check it out!",
+      "link": "https://saskpolytech.ca/about/campuses/regina-campus.aspx",
+      "id": "C-xpqhM5O0A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

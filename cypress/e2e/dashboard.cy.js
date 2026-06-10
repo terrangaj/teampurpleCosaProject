@@ -4,6 +4,18 @@ describe('Dashboard data test', () => {
         cy.visit(`http://localhost:5173/`)
     })
 
+    const expectedInnerText = "Visit Saskatchewan Polytechnic’s website!"
+
+    it('displays the footer underneath', () => {
+        cy.get('footer').should('exist')
+        //Initial message is rendered
+        cy.get('#message').should('have.text', expectedInnerText)
+
+        //Arrows are rendered
+        cy.get('#arrowLeft').should('exist')
+        cy.get('#arrowRight').should('exist')
+    })
+
     it('Displays both craps and yahtzee count',() =>{
         cy.get('#games div').should('have.length',3)
     })
