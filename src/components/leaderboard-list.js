@@ -18,7 +18,7 @@ export default function renderLeaderboardList(
   //reduce loops through each item in the products array and outputs an HTML string for each then joins them all in several list items
 
   if (params.scores.length === 0) {
-    element.innerHTML = `<li class=" d-flex  align-items-center"><span><Strong>No Scores Found</Strong></span></li>`;
+    element.innerHTML = `<li class=" d-flex align-items-center"><span><Strong>No Scores Found</Strong></span></li>`;
   } else {
     element.innerHTML = params.scores.reduce(
       (str, p, i) => `

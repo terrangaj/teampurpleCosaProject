@@ -1,17 +1,14 @@
 "use strict";
-
+ 
 import renderDiceRoller from "./components/dice-roller.js";
 import renderHelpButton from "./components/help-button.js";
 import renderLeaderboardList from "./components/leaderboard-list.js";
-import { getGlobalThree } from "./lib/scores-service.js";
-import { uploadCrapsScore } from "./lib/scores-service.js";
-import { renderFactDisplay, updateFact } from "./components/fact-display.js";
-import {
-  renderSkillTestingQuestion,
-  showSkillTestingQuestion,
-} from "./components/skill-testing-question.js";
-import { getFacts, getRandomQuestion } from "./lib/fact-service.js";
-
+import {getGlobalThree} from "./lib/scores-service.js";
+import {uploadCrapsScore} from "./lib/scores-service.js";
+import {renderFactDisplay, updateFact } from "./components/fact-display.js";
+import { getFacts } from "./lib/fact-service.js";
+ 
+ 
 export default async function renderCrapsPage(
   element = document.createElement("div") /*default - new div element*/,
   params = { title: "Craps", pageNum: 6 } /*default*/,
@@ -22,7 +19,7 @@ export default async function renderCrapsPage(
         <h1 id="h1"><img src="/sp.jpg" class="logo vanilla" alt="Saskpolytech logo" />${params.title}
         </h1>
     </div>
-
+ 
     <div class="position-relative invisible z-100" id="imgDiv">
       <img src="/images/craps-table.png" class="position-absolute z-100"  id="imgTable"/>
     </div>
@@ -53,8 +50,8 @@ export default async function renderCrapsPage(
       <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="winner"></button>
       <button type="button" data-bs-toggle="modal" data-bs-target="#modalLose" id="loser"></button>
     </div>
-
-
+ 
+ 
     <div class="modal fade " id="modalWin" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -71,7 +68,7 @@ export default async function renderCrapsPage(
       </div>
     </div>
   </div>
-  <div id="skilltestingquestion"></div>
+   
  
       <div class="modal fade " id="modalLose" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -89,33 +86,32 @@ export default async function renderCrapsPage(
       </div>
     </div>
   `;
-
+ 
   let score = 0;
   let gameActive = true;
   let winStreak = 0;
   let allTimeStreak = 0;
-
+ 
   const currentUser = JSON.parse(localStorage.getItem("currentUser"));
   if (currentUser) {
-    const result = await fetch(
-      `/api/craps-global-scores?user.id=${currentUser.id}&_sort=-score&_per_page=1`,
-    );
+    const result = await fetch(`/api/craps-global-scores?user.id=${currentUser.id}&_sort=-score&_per_page=1`);
     if (result.ok) {
       const data = await result.json();
       const scores = data.data || data;
       if (scores.length > 0) allTimeStreak = scores[0].score;
     }
   }
-
+ 
+ 
   document
     .getElementById("stats")
     .insertAdjacentHTML(
       "beforeend",
       `<p id="allTime" class="fw-bold">Personal Best: ${allTimeStreak}</p>`,
     );
-
-  const helpParams = {
-    helpHTML: `1. Craps is played in rounds. </br>
+ 
+    const helpParams = {
+      helpHTML: `1. Craps is played in rounds. </br>
                 </br>
                 2. Each round is separated into two phases. </br>
                 </br>
@@ -125,18 +121,20 @@ export default async function renderCrapsPage(
                 </br>
                 5. The second phase will now start. During this phase the shooter will keep rolling their dice until they roll the same number as the point value then you win the round. (ex: If you rolled a 5 in the first phase your points is 5. if you roll another 5 in the second phase you win). </br>
                 </br>
-                6. If the shooter rolls a 7 during the second phase they will lose the round and will not be able to re roll for that round. </br>`,
-  };
-
-  renderHelpButton(document.getElementById("h1"), helpParams);
-
+                6. If the shooter rolls a 7 during the second phase they will lose the round and will not be able to re roll for that round. </br>` };
+ 
+ 
+    renderHelpButton(document.getElementById("h1"), helpParams);
+   
+ 
   const sharedParams = {
     diceArray: [1, 2],
-    rolls: 0,
-    lockable: false,
+    rolls:0,
+    lockable:false,
     doneRoll: function () {
       scoreCheck();
-      updateFact(factDisplay);
+      updateFact(factsDisplay);
+ 
       if (sharedParams.diceArray[0] !== 0) {
         if (document.getElementById("prevRolls").childElementCount === 8) {
           const parentDiv = document.getElementById("prevRolls");
@@ -166,24 +164,23 @@ export default async function renderCrapsPage(
       count++;
     },
   };
-
-  document
-    .getElementById("prevRolls")
-    .insertAdjacentHTML(
-      "beforeend",
-      `<p id="pointValue" class="fw-bold fs-5 border-top border-2 border-secondary mt-2 pt-2">Point Value: 0</p>`,
-    );
-
+ 
+ 
+ 
+ 
+  document.getElementById("prevRolls")
+  .insertAdjacentHTML("beforeend", `<p id="pointValue" class="fw-bold fs-5 border-top border-2 border-secondary mt-2 pt-2">Point Value: 0</p>`)
+ 
   renderDiceRoller(document.getElementById("diceGame"), sharedParams);
-
-  document.getElementById("diceGame").insertAdjacentHTML(
-    "beforeend",
-    ` 
-      <div id="fact">A fact will be displayed here</div>`,
-  );
+ 
+  document.getElementById("diceGame").insertAdjacentHTML("beforeend", `
+      <div id="fact">A fact will be displayed here</div>`);
+ 
+    let facts = await getFacts();
+    let factsDisplay = renderFactDisplay(document.getElementById("fact"), facts);
 
   let count = 1;
-
+ 
   element.insertAdjacentHTML(
     "beforeend",
     `
@@ -204,24 +201,19 @@ export default async function renderCrapsPage(
         </div>
       </div>`,
   );
-
+ 
   document.getElementById("diceGame").classList.add("text-center");
   document.getElementById("buttons").classList.add("ms-2");
   document.getElementById("buttons").classList.add("mt-2");
-
+ 
   document.getElementById("imgDiv").onclick = () => {
     document.getElementById("imgDiv").classList.add("invisible");
   };
-
-  let facts = await getFacts();
-  let factDisplay = renderFactDisplay(document.getElementById("fact"), facts);
-  let stq = renderSkillTestingQuestion(
-    document.getElementById("skilltestingquestion"),
-  );
+ 
   const streak = document.getElementById("streak");
-
+ 
   let firstRoll;
-  async function scoreCheck() {
+  function scoreCheck() {
     if (count === 1) {
       gameActive = true;
       firstRoll = sharedParams.diceArray[0] + sharedParams.diceArray[1];
@@ -234,13 +226,12 @@ export default async function renderCrapsPage(
         modalWin();
       } else if (firstRoll === 2 || firstRoll === 3 || firstRoll === 12) {
         gameActive = false;
-        let randomQuestion = await getRandomQuestion(facts);
-        showSkillTestingQuestion(
-          stq,
-          correctAnswer,
-          incorrectAnswer,
-          randomQuestion,
-        );
+        uploadCrapsScore(winStreak);
+        winStreak = 0;
+        evaluateStreak();
+        streak.innerHTML = `Current Win Streak: ${winStreak}`;
+        modalLose();
+       
       } else {
         document.getElementById("pointValue").innerHTML =
           `<p id="pointValue">Point Value: ${score}</p>`;
@@ -254,83 +245,59 @@ export default async function renderCrapsPage(
         modalWin();
       } else if (sharedParams.diceArray[0] + sharedParams.diceArray[1] === 7) {
         gameActive = false;
-        let randomQuestion = await getRandomQuestion(facts);
-        showSkillTestingQuestion(
-          stq,
-          correctAnswer,
-          incorrectAnswer,
-          randomQuestion,
-        );
-
-        //modalLose();
+        uploadCrapsScore(winStreak);
+        winStreak = 0;
+        evaluateStreak();
+        streak.innerHTML = `Current Win Streak: ${winStreak}`;
+        modalLose();
+       
       }
     }
   }
-
+ 
   function resetGame() {
     gameActive = true;
     score = 0;
     firstRoll = null;
     count = 1;
-
+ 
     document.getElementById("pointValue").innerHTML = `Point Value: ${score}`;
     document.getElementById("prevRolls").innerHTML = `<h2>Rolls:</h2>
     <p id="pointValue">Point Value: ${score}</p>`;
     document.getElementById("btnRoll").disabled = false;
   }
-
+ 
   document.getElementById("resetWin").addEventListener("click", resetGame);
   document.getElementById("resetWin2").addEventListener("click", resetGame);
   document.getElementById("resetLose").addEventListener("click", resetGame);
   document.getElementById("resetLose2").addEventListener("click", resetGame);
-
+ 
   function evaluateStreak() {
     if (winStreak >= allTimeStreak) {
       allTimeStreak = winStreak;
-
+ 
       document.getElementById("allTime").innerHTML =
         `Personal Best: ${allTimeStreak}`;
     }
   }
-
+ 
   function modalWin() {
     document.getElementById("winner").click();
   }
-
+ 
   function modalLose() {
     document.getElementById("loser").click();
+   
   }
-
-  /**
-   * Correct answer function for the skilltestingquestion
-   */
-  async function correctAnswer() {
-    uploadCrapsScore(winStreak);
-    winStreak = 0;
-    evaluateStreak();
-    streak.innerHTML = `Current Win Streak: ${winStreak}`;
-    modalLose();
-  }
-
-  /**
-   * Incorrect answer function for the skill testing question function
-   */
-  function incorrectAnswer() {
-    winStreak = 0;
-    evaluateStreak();
-    streak.innerHTML = `Current Win Streak: ${winStreak}`;
-    modalLose();
-  }
-
+ 
   // render the leaderboard in
   const crapsScores = await getGlobalThree("craps-global-scores", {
     sortOrder: "-score",
-    paging: { page: params.pageNum, limit: 3 },
+    paging: {page: params.pageNum, limit: 3},
   });
-  renderLeaderboardList(document.querySelector("#leaderboardArea"), {
-    scores: crapsScores,
-  });
-
+  renderLeaderboardList(document.querySelector("#leaderboardArea"), {scores: crapsScores });
+ 
   //return the element in case it is needed for further logic
   return element;
 }
+ 

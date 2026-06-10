@@ -79,10 +79,12 @@ export default function renderDiceRoller(
     setTimeout(() => {
       clearInterval(interval);
       rollDie();
-    }, 500);
+      document.getElementById("btnRoll").disabled = false;
+    }, 500)
   }
 
-  function shuffleDice() {
+  function shuffleDice(){
+    document.getElementById("btnRoll").disabled = true;
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
 

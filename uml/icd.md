@@ -76,10 +76,6 @@ classDiagram
         +renderLeaderboardList(element:HTMLElement,params:params[]):HTMLElement
     }
 
-    class ScoresService{
-        +getGlobalThree(game:String,params:params[]):score[]
-    }
-
     class YahtzeeCountPage {
         +renderYahtzeeCountPage(element:HTMLElement, title:String):HTMLElement
     }
@@ -94,7 +90,7 @@ classDiagram
         -buildScoreObject(score: int): Object
     }
 
-    class ScoreService {
+    class ScoresService {
         +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
         +uploadCrapsScore(crapsScoreObject: Object) : String
     }
@@ -114,6 +110,31 @@ classDiagram
         +renderPersonalLbList(element, params):HTMLElement
     }
 
+
+    class PigPage {
+        <<view>>
+        +renderPigPage(element:HTMLElement, params:Object) HTMLElement
+        +updateLeaderboard()
+        +updateScreen()
+        +bankScore()
+        +gameEnd()
+        +scoreCheck()
+        +resetGame()
+        +modalEnd()
+    }
+
+    class BigPigPage {
+        <<view>>
+        +renderBigPigPage(element:HTMLElement, params:Object) HTMLElement
+        +updateLeaderboard()
+        +updateScreen()
+        +bankScore()
+        +gameEnd()
+        +scoreCheck()
+        +resetGame()
+        +modalEnd()
+    }
+    
     class Footer{
         <<component>>
         +messageInterval: int
@@ -165,16 +186,18 @@ classDiagram
     }
 
 %% Relationships
-Leaderboard-page --> leaderboard-list : implements
-Leaderboard-page --> scores-service: uses
+LeaderboardPage --> LeaderboardList : implements 
+LeaderboardPage --> ScoresService: uses
 LoginPage --> UserService : uses
 RegisterPage --> UserService : uses
 YahtzeeCountPage --> YahtzeeScoreChart : uses
-YahtzeeCountPage --> ScoreService : uses
+YahtzeeCountPage --> ScoresService : uses
 NavBar <-- ProfilePage: layout
 PersonalLeaderboard <-- ProfilePage: layout
 ProfilePage --> UserService: fetches data
 UserService --> User: uses
+PigPage --> ScoresService : uses
+BigPigPage --> ScoresService : uses
 Footer-->MessageService: calls
 ProfilePage-->UserService: Calls
 YahtzeeCountPage --> FactService: fetches data

@@ -51,6 +51,52 @@
       "dateAchieved": "2026-04-30"
     }
   ],
+
+  "pig-global-scores": [
+    {
+      "id": "l1jr0p8sasU",
+      "user": {
+        "gamerTag": "New Account",
+        "profilePicture": "elephant",
+        "id": "L76hbuuWIB0"
+      },
+      "score": 2.63,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "A8mmTmbYbcQ",
+      "user": {
+        "gamerTag": "New Account",
+        "profilePicture": "elephant",
+        "id": "L76hbuuWIB0"
+      },
+      "score": 1.33,
+      "dateAchieved": "2026-06-10"
+    }
+  ],
+  "big-pig-global-scores": [
+    {
+      "id": "KGEGFTrNNUM",
+      "user": {
+        "id": "L76hbuuWIB0",
+        "gamerTag": "New Account",
+        "profilePicture": "elephant"
+      },
+      "score": 1.12,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "zrw7TvINwuk",
+      "user": {
+        "id": "L76hbuuWIB0",
+        "gamerTag": "New Account",
+        "profilePicture": "elephant"
+      },
+      "score": 1.12,
+      "dateAchieved": "2026-06-10"
+    }
+  ],
+
   "yahtzee-count-global-scores": [
     {
       "id": "1",
@@ -103,6 +149,7 @@
       "dateAchieved": "2026-04-30"
     }
   ],
+
   "users": [
     {
       "id": "123",

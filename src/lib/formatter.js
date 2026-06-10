@@ -6,9 +6,6 @@
  Purpose:     Date and Time format utilities
               exports Canadian formats for date and currency
 */
-export const formatCurrency = (new Intl.NumberFormat("en-CA",
-    {style: "currency", currency: "CAD"})).format;
-
 export const formatDate = (new Intl.DateTimeFormat("en-CA")).format;
 
 export const formatDateTime = (new Intl.DateTimeFormat("en-CA",
@@ -16,3 +13,11 @@ export const formatDateTime = (new Intl.DateTimeFormat("en-CA",
 
 export const formatTime = (new Intl.DateTimeFormat("en-CA",
     {timeStyle: "short"})).format;
+
+    /**
+     * 
+     * @param {Number} num 
+     */
+    export function formatFloat(num){
+        num.toFixed(2);
+    };

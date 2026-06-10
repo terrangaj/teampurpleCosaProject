@@ -111,7 +111,7 @@ describe("contact page test", () => {
     //change username to an invalid one
     cy.get("#gamerTag").type("JohnDoe");
     cy.get("#editGamertag").click();
-    cy.get("#validateMsg").should("have.text", "Please use a unique username");
+    cy.get("#validateMsg").should("have.text", "Please use a unique gamertag");
     cy.get("#closeGamertagModal").click();
 
     //change username to a valid (unique) one
@@ -131,7 +131,7 @@ describe("contact page test", () => {
   //Checks admin, email, craps and yahtzee titless
   it("displays admin , email and scores", () => {
     const testUser = JSON.parse(localStorage.getItem("currentUser"));
-    cy.get("h4").as("h4s").should("have.length", 4);
+    cy.get("h4").as("h4s").should("have.length", 6);
     cy.get("@h4s")
       .first()
       .should(
@@ -140,7 +140,9 @@ describe("contact page test", () => {
       );
     cy.get("@h4s").eq(1).should("have.text", testUser.email);
     cy.get("@h4s").eq(2).should("have.text", "Yahtzee Count");
-    cy.get("@h4s").last().should("have.text", "Craps");
+    cy.get("@h4s").eq(3).should("have.text", "Craps");
+    cy.get("@h4s").eq(4).should("have.text", "One Pig");
+    cy.get("@h4s").last().should("have.text", "One Big Pig");
   });
 
   //Makes sure theres profile image

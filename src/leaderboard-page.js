@@ -23,16 +23,25 @@ export default async function renderLeaderboardPage(
             <div class="col">
                 <h1 class="text-center">Yahtzee Count Scores</h1>
                 <ol id= "YahtzeeCountList" class = "list-group list-group-numbered">
-                
-
                 </ol>
             </div>
             <div class="col">
                 <h1 class="text-center">Craps Win Streaks</h1>
                 <ol id = "CrapsList" class = "list-group list-group-numbered">
-                
                 </ol>
             </div>
+        <div class="row">
+            <div class="col">
+                <h1 class="text-center">Pig Scores</h1>
+                <ol id = "PigList" class = "list-group list-group-numbered">
+                </ol>
+            </div>
+            <div class="col">
+                <h1 class="text-center">Big Pig Scores</h1>
+                <ol id = "BigPigList" class = "list-group list-group-numbered">
+                </ol>
+            </div>
+        </div>
         </div>
     </div>
     `;
@@ -46,6 +55,14 @@ export default async function renderLeaderboardPage(
     sortOrder: "-score",
     paging: { page: params.pageNum, limit: 3 },
   });
+  const pigScores = await getGlobalThree("pig-global-scores", {
+    sortOrder: "-score",
+    paging: { page: params.pageNum, limit: 3 },
+  });
+  const bigPigScores= await getGlobalThree("big-pig-global-scores", {
+    sortOrder: "-score",
+    paging: { page: params.pageNum, limit: 3 },
+  });
 
   console.log(yahtzeeScores);
   console.log(crapsScores);
@@ -56,6 +73,13 @@ export default async function renderLeaderboardPage(
   renderLeaderboardList(document.querySelector("#CrapsList"), {
     scores: crapsScores,
   });
+  renderLeaderboardList(document.querySelector("#PigList"), {
+    scores: pigScores,
+  });
+  renderLeaderboardList(document.querySelector("#BigPigList"), {
+    scores: bigPigScores,
+  });
+
 
   //return the element in case it is needed for further logic
   return element;

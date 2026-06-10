@@ -12,6 +12,10 @@ import renderProfilePage from './profile-page.js';
 import renderLoginPage from './login-page.js';
 import renderRegisterPage from './register-page.js';
 import renderYahtzeePage from './yahtzee-page.js';
+import renderBigPigPage from './big-pig-page.js';
+import renderPigPage from './pig-page.js';
+import renderPigSelectPage from "./pig-select-page.js";
+
 import { getFooterMessages } from "./lib/messages-service.js";
 import renderFooter from './components/footer.js'
 
@@ -81,6 +85,9 @@ router
   .on("/yahtzeecount", (url) =>
     renderYahtzeePage(appElement, { title: "Yahtzee Count" }),
   )
+  .on('/onepig', (url) => renderPigPage(appElement, {title: 'One Pig'}))
+  .on('/onebigpig', (url) => renderBigPigPage(appElement,{title:'One Big Pig'}))
+  .on('/pigselect', (url) => renderPigSelectPage(appElement,{title:'Pig Select'}))
   .on(() => renderHomePage(appElement, { title: "Dice Games" }))
   .resolve(); // execute the JS module to render the page
 })();/**END OF SELF CALLING FUNCTION */

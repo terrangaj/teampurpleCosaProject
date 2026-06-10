@@ -17,7 +17,7 @@ describe('Dashboard data test', () => {
     })
 
     it('Displays both craps and yahtzee count',() =>{
-        cy.get('#games div').should('have.length',2)
+        cy.get('#games div').should('have.length',3)
     })
 
 

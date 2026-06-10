@@ -8,7 +8,7 @@
               translates/adapts the params into a URL query string to the api server
 */
 
-import {formatDate} from "./formatter.js"
+import {formatDate, formatFloat} from "./formatter.js";
 
 /**
  * getProducts function makes GET HTTPRequest to /products route on the api
@@ -86,6 +86,78 @@ export async function uploadCrapsScore(score) {
   }
 }
 
+
+/**
+ * This function will receive a score object and make the necessary changes to
+ * make it specific to a Yahtzee Count score. This then uploads the score
+ * to the database.
+ * @param {*} scoreObject
+ * @returns
+ */
+export async function uploadPigScore(score) {
+  const User = JSON.parse(localStorage.getItem("currentUser"));
+  if (User === null) {
+    return false;
+  } else {
+    const id = User.id;
+    const gamerTag = User.gamerTag;
+    const profilePicture = User.profilePicture;
+    const user = {
+      gamerTag: gamerTag,
+      profilePicture: profilePicture,
+      id: id,
+    };
+    let dateAchieved = formatDate();
+    const result = await fetch("/api/pig-global-scores", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, user, score, dateAchieved }),
+    });
+    if (!result.ok) {
+      return false;
+    }
+    return true;
+  }
+}
+
+
+/**
+ * This function will receive a score object and make the necessary changes to
+ * make it specific to a Yahtzee Count score. This then uploads the score
+ * to the database.
+ * @param {*} scoreObject
+ * @returns
+ */
+export async function uploadBigPigScore(score) {
+  const User = JSON.parse(localStorage.getItem("currentUser"));
+  if (User === null) {
+    return false;
+  } else {
+    const id = User.id;
+    const gamerTag = User.gamerTag;
+    const profilePicture = User.profilePicture;
+    const user = {
+      id: id,
+      gamerTag: gamerTag,
+      profilePicture: profilePicture,
+    };
+
+    let dateAchieved = formatDate();
+    const result = await fetch("/api/big-pig-global-scores", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, user, score, dateAchieved }),
+    });
+    if (!result.ok) {
+      return false;
+    }
+    return true;
+  }
+}
 
 /**
  * This function will receive a score object and make the necessary changes to

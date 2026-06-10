@@ -7,7 +7,21 @@
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 erDiagram
     CrapsGlobalScores {
-      int statId PK
+      int id PK
+      string userId FK
+      int score
+      date dateAchieved
+    }
+
+    PigGlobalScores {
+      int id PK
+      string userId FK
+      int score
+      date dateAchieved
+    }
+
+    BigPigGlobalScores {
+      int id PK
       string userId FK
       int score
       date dateAchieved
@@ -18,22 +32,6 @@ erDiagram
       string userId FK
       int score
       date dateAchieved
-    }
-
-    Rounds {
-        int id PK
-        int roundNumber
-        int point
-        string outcome
-    }
-
-    Rolls {
-        int id PK
-        int roundID FK
-        int rollNumber
-        int die1
-        int die2
-        int total
     }
 
     User {
@@ -76,4 +74,6 @@ erDiagram
     User ||--o{ YahtzeeCountGlobalScores: "has"
     Questions ||--|| Facts: "Has"
     Questions ||--|{ Answers: "Has"
+    User ||--o{ PigGlobalScores: "has"
+    User ||--o{ BigPigGlobalScores: "has"
 ```
