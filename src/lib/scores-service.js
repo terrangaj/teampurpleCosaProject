@@ -47,6 +47,44 @@ export async function getGlobalThree(game, params={}){
  * @param {*} scoreObject
  * @returns
  */
+export async function uploadCrapsScore(score) {
+  const User = JSON.parse(localStorage.getItem("currentUser"));
+  if (User === null) {
+    return false;
+  } else {
+    const id = User.id;
+    const gamerTag = User.gamerTag;
+    const profilePicture = User.profilePicture;
+    const user = {
+      id: id,
+      gamerTag: gamerTag,
+      profilePicture: profilePicture,
+    };
+
+    let dateAchieved = new Date();
+    dateAchieved = formatDate();
+    const result = await fetch("/api/craps-global-scores", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, user, score, dateAchieved }),
+    });
+    if (!result.ok) {
+      return false;
+    }
+    return true;
+  }
+}
+
+
+/**
+ * This function will receive a score object and make the necessary changes to
+ * make it specific to a Yahtzee Count score. This then uploads the score
+ * to the database.
+ * @param {*} scoreObject
+ * @returns
+ */
 export async function uploadPigScore(score) {
   const User = JSON.parse(localStorage.getItem("currentUser"));
   if (User === null) {
