@@ -44,6 +44,12 @@ erDiagram
         string email
         string password
     }
+    Messages {
+        string category
+        string message
+        string link
+        string id
+    }
 
     Questions {
       string id PK

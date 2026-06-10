@@ -36,11 +36,15 @@ classDiagram
         +getUser(): JSON data
         +getGlobal(game, params): JSON data
         +getPersonal(game): Array[]
+        +modifyGamertag(oldGamertag:string,newGamertag:string):boolean
+        +modifyAvatar(gamertag:string, avatar:string):boolean
+        +validateGamertag(newGamertag:string):boolean
     }
 
     class UserList {
         +registerUser(User[]:user)
         +checkUser(email:string, password:string)
+        
     }
 
     class User {
@@ -110,6 +114,35 @@ classDiagram
         +renderPersonalLbList(element, params):HTMLElement
     }
 
+    class Footer{
+        <<component>>
+        +messageInterval: int
+        +renderFooter(element:HTMLElement,params:Object):HTMLElement
+        +getMessage()
+        +showMessage()
+        +nextMessage(direction:int)
+        +assignEvent()
+        +pauseInterval()
+    }
+
+    class MessagesService{
+        <<service>>
+        +getFooterMessages():messages[]
+    }
+
+    class profileEdit{
+        <<component>>
+        +changeProfilePicture(gamertag:String,imagePath:String)
+        +changeGamertag(oldGamertag:String,newGamertag:String)
+        +validateGamerTag(newGamertag:String): boolean
+    }
+
+    class ProfileEditService{
+        <<service>>
+        +modifyProfilePicture(gamertag:String,imagePath:String): boolean
+        +modifyGamertag(oldGamertag:String,newGamertag:String): boolean
+    }
+
     class SkillTestingQuestion {
         <<component>>
         +renderSkillTestingQuestion(element:HTMLElement):HTMLElement
@@ -142,6 +175,8 @@ NavBar <-- ProfilePage: layout
 PersonalLeaderboard <-- ProfilePage: layout
 ProfilePage --> UserService: fetches data
 UserService --> User: uses
+Footer-->MessageService: calls
+ProfilePage-->UserService: Calls
 YahtzeeCountPage --> FactService: fetches data
 CrapsPage --> FactService: fetches data
 YahtzeeCountPage --> SkillTestingQuestion: uses

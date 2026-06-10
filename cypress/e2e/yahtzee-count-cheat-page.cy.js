@@ -33,6 +33,18 @@ describe("yahtzee count page test", () => {
     cy.visit(`http://localhost:5173/yahtzeecountcheat`);
   });
 
+  const expectedInnerText = "Visit Saskatchewan Polytechnic’s website!"
+    
+    it('displays the footer underneath', () => {
+        cy.get('footer').should('exist')
+        //Initial message is rendered
+        cy.get('#message').should('have.text', expectedInnerText)
+
+        //Arrows are rendered
+        cy.get('#arrowLeft').should('exist')
+        cy.get('#arrowRight').should('exist')
+    })
+
   it("User types in a number and clicks on a category", () => {
     const INPUT_VAL = 10;
     const EXPECTED = CATEGORIES[0] + ": " + INPUT_VAL;
