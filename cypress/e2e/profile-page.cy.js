@@ -26,7 +26,7 @@ describe("contact page test", () => {
   //Checks admin, email, craps and yahtzee titless
   it("displays admin , email and scores", () => {
     const testUser = JSON.parse(localStorage.getItem("currentUser"));
-    cy.get("h4").as("h4s").should("have.length", 4);
+    cy.get("h4").as("h4s").should("have.length", 6);
     cy.get("@h4s")
       .first()
       .should(
