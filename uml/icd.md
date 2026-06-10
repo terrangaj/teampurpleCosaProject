@@ -9,11 +9,15 @@ classDiagram
 
     class CrapsPage{
         +renderCrapsPage(element: HTMLElement, params: Object) HTMLElement
+        +renderLeaderboardList(element:HTMLElement,params:params[]):HTMLElement
+        +getGlobalThree(element: database, params:params[sortOrder, paging])
+        +uploadCrapsScore(winStreak)
         +scoreCheck()
         +resetGame()
         +evaluateStreak()
         +modalWin()
         +modalLose()
+        +renderLeaderboardList(element: HTMLElement, params: Object) HTMLElement
     }
 
     class NavBar {
@@ -21,7 +25,7 @@ classDiagram
     }
 
     class DiceRoller{
-        +createDiceRender(element: HTMLElement, params: Object, diceArray: int[]) HTMLElement
+        +renderDiceRoller(element: HTMLElement, params: Object, diceArray: int[], score: int, lockable: bool, doneRoll()) HTMLElement
     }
 
     class UserService {
@@ -88,6 +92,7 @@ classDiagram
 
     class ScoreService {
         +uploadYahtzeeCountScore(yahtzeeCountScoreObject: Object) : String
+        +uploadCrapsScore(crapsScoreObject: Object) : String
     }
 
     class ProfilePage {

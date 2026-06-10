@@ -3,7 +3,7 @@
 /**
  * This method will render the dice for the amount specified. Adds a button that will roll the dice.
  * @param {*} element
- * @param {*} params pass in "numdice: #" where # is the amount of dice you would like. 
+ * @param {*} params pass in "numdice: #" where # is the amount of dice you would like.
  * Create an empty array when calling this method. Add an event listener to one of the dice and add the array change inside.
  * ex. const imgElement2 = document.getElementById("2");
       imgElement2.addEventListener("load", () => {
@@ -16,8 +16,8 @@ export default function renderDiceRoller(
   element = document.createElement("div"),
   params = {
     diceArray: [0, 0],
-    rolls:0,
-    lockable:false,
+    rolls: 0,
+    lockable: false,
     doneRoll: function () {
       return;
     },
@@ -44,19 +44,14 @@ export default function renderDiceRoller(
 
   element.innerHTML += diceHTML;
 
-
-
   if (params.lockable) {
-      element.querySelectorAll(".dice").forEach((dice) => {
-          dice.addEventListener("click", ({ target: dice }) =>{
-            if (params.rolls > 0){
-              dice.classList.toggle("locked");
-            }
-            
-          });
-        });
-      
-    
+    element.querySelectorAll(".dice").forEach((dice) => {
+      dice.addEventListener("click", ({ target: dice }) => {
+        if (params.rolls > 0) {
+          dice.classList.toggle("locked");
+        }
+      });
+    });
   }
 
   const btn = element.querySelector(".rollButton");
@@ -66,7 +61,7 @@ export default function renderDiceRoller(
     params.rolls++;
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
-    if (unlockedArr.length == 0){
+    if (unlockedArr.length == 0) {
       return;
     }
     for (let i = 0; i < unlockedArr.length; i++) {
@@ -79,26 +74,23 @@ export default function renderDiceRoller(
     params.doneRoll();
   }
 
-  function diceAnimate(){
-    
+  function diceAnimate() {
     let interval = setInterval(shuffleDice, 100);
-    setTimeout(()=>{
+    setTimeout(() => {
       clearInterval(interval);
       rollDie();
-    }, 500)
+    }, 500);
   }
-  
 
-  function shuffleDice(){
+  function shuffleDice() {
     let unlocked = element.querySelectorAll(".dice:not(.locked)");
     let unlockedArr = Array.from(unlocked);
 
-    for (let i = 0; i<unlockedArr.length; i++){
+    for (let i = 0; i < unlockedArr.length; i++) {
       let currentDie = unlockedArr[i];
-      let currentRoll = Math.floor(Math.random()*6)+1;
+      let currentRoll = Math.floor(Math.random() * 6) + 1;
       currentDie.querySelector("img").src = `/images/dice${currentRoll}.png`;
     }
   }
   return element;
 }
-

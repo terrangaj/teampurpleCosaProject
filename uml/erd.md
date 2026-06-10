@@ -20,7 +20,6 @@ erDiagram
       date dateAchieved
     }
 
-
     Rounds {
         int id PK
         int roundNumber
@@ -36,8 +35,6 @@ erDiagram
         int die2
         int total
     }
-
-
 
     User {
         string id PK
