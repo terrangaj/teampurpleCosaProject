@@ -45,7 +45,9 @@ export default function renderRegisterPage(
     <div class=container mt-4" style="max-width:540px">
         <div>
             <h1 class=mt-3><img src="/sp.jpg" class="img-thumbnail" alt="Saskpolytech Logo" />
-            ${params.title}</h1>
+            ${params.title}
+            <img src="/images/q-icon.svg" class="rounded helpIcon" alt="help" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+            </h1>
         </div>
         <form id="register" novalidate>
 

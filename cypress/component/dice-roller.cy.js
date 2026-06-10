@@ -5,15 +5,15 @@
     Date:        2026-05-01
     Purpose:     Test Counter Component
 */
-import renderDiceRoller from "../../src/components/dice-roller.js";
+import createDiceRender from "../../src/components/dice-roller.js";
 describe("counter component tests", () => {
   it("renders different amounts of dice", () => {
-    cy.mount(renderDiceRoller, { params: { diceArray: [1, 2] } });
+    cy.mount(createDiceRender, { params: { diceArray: [1, 2] } });
     cy.get("img", { timeout: 6000 }).should(($items) => {
       expect($items).to.have.length(2);
     });
 
-    cy.mount(renderDiceRoller, {
+    cy.mount(createDiceRender, {
       params: { diceArray: [1, 2, 3, 4, 5, 6, 7, 8] },
     });
     cy.get("img", { timeout: 6000 }).should(($items) => {
@@ -22,7 +22,7 @@ describe("counter component tests", () => {
   });
 
   it("lets dice lock after 1st roll", () => {
-    cy.mount(renderDiceRoller, {
+    cy.mount(createDiceRender, {
       params: {
         diceArray: [0, 0],
         rolls: 0,
@@ -42,7 +42,7 @@ describe("counter component tests", () => {
   });
 
   it("will not let locked dice be rolled", () => {
-    cy.mount(renderDiceRoller, {
+    cy.mount(createDiceRender, {
       params: {
         diceArray: [0, 0],
         rolls: 0,
