@@ -49,86 +49,6 @@
       },
       "score": 0,
       "dateAchieved": "2026-04-30"
-    },
-    {
-      "id": "NvvbDx_7ElM",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 1,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "3zJGC7x7VRA",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 0,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "9YiFUYUD7OI",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 1,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "BNZRVklPaTU",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 1,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "1XHLiMNopU4",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 0,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "lLwS2tm0yEc",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 1,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "AU_4OJjCAW0",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 0,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "-Lmebi6vy5o",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 0,
-      "dateAchieved": "2026-06-10"
     }
   ],
   "yahtzee-count-global-scores": [
@@ -199,14 +119,6 @@
       "profilePicture": "monkey",
       "isAdmin": 0,
       "id": "9-3-oLCfiZM"
-    },
-    {
-      "email": "newaccount2@test.ca",
-      "password": "Testing4321",
-      "gamerTag": "New Account",
-      "profilePicture": "elephant",
-      "isAdmin": 0,
-      "id": "Oy3WBdkcuLI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
