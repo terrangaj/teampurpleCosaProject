@@ -51,7 +51,7 @@ export default function renderFooter(
     <div class="py-5 bg-white extra-space"></div>
     <div class="fixed-bottom">
       <div class="container-fluid py-5 bg-primary bg-footer text-center">
-          <div class="pt-2 pb-2 px-4 bg-white rounded-3 text-center">
+          <div class="pt-2 pb-2 px-4 bg-white rounded-3 text-center container-sm">
             <img id="arrowLeft" class="pe-3" src="/images/Arrow left-circle.png" />
               <a id="text" class="text-primary
               link-offset-2 link-offset-3-hover link-underline link-underline-opacity-0 link-underline-opacity-100-hover" 

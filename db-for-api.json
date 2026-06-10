@@ -49,6 +49,16 @@
       },
       "score": 0,
       "dateAchieved": "2026-04-30"
+    },
+    {
+      "id": "xxrVVZnZGqE",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-10"
     }
   ],
   "yahtzee-count-global-scores": [
