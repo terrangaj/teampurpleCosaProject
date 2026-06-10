@@ -19,6 +19,7 @@ import {
 } from "./components/skill-testing-question.js";
 import { getFacts, getRandomQuestion } from "./lib/fact-service.js";
 
+let score;
 /**
  * YahtzeeCountBasicPage Component - Acts like a "Page" and can be used in the router in main.js
  * Render function to inject content into an HTML element
@@ -72,7 +73,7 @@ export default async function renderYahtzeeCountBasicPage(
   // pass by reference object to send as params agruement to multiple components
   const sharedParams = {
     score: 0,
-    basicMode: true,
+    basicMode: false,
     rolls: 0,
     numdice: 5,
     diceArray: [0, 0, 0, 0, 0],
@@ -101,6 +102,7 @@ export default async function renderYahtzeeCountBasicPage(
       if (PATTERN.test(input)) {
         input = parseInt(input);
         this.score += input;
+        score = this.score;
         document.getElementById("scoreInput").value = "";
         return input;
       }
@@ -175,9 +177,12 @@ export default async function renderYahtzeeCountBasicPage(
   return element;
 }
 
+/**
+ * Correct answer function for the skilltestingquestion
+ */
 async function correctAnswer() {
-  let submissionResult = await sharedParams.submitScore(sharedParams.score);
-
+  let submissionResult = await uploadYahtzeeCountScore(score);
+  let confirmationMessage;
   if (submissionResult) {
     confirmationMessage = "Score Submitted";
   } else {
@@ -188,10 +193,17 @@ async function correctAnswer() {
   endMessage(confirmationMessage);
 }
 
+/**
+ * Incorrect answer function for the skill testing question function
+ */
 function incorrectAnswer() {
-  confirmationMessage = "Incorrect Answer - Your score was not submitted";
+  let confirmationMessage = "Incorrect Answer - Your score was not submitted";
+  endMessage(confirmationMessage)
 }
-
+/**
+ * Builds the end message for the end of the game
+ * @param {*} confirmationMessage message to pass to the score chart submission
+ */
 function endMessage(confirmationMessage) {
   document.getElementById("roundCount").innerText =
     `Round 13/13 - Game Complete!`;
