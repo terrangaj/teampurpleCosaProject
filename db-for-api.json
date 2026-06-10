@@ -49,6 +49,26 @@
       },
       "score": 0,
       "dateAchieved": "2026-04-30"
+    },
+    {
+      "id": "_xxOl4A9Pkg",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 1,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "Ws5bF97CNyY",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "deer"
+      },
+      "score": 2,
+      "dateAchieved": "2026-06-10"
     }
   ],
   "yahtzee-count-global-scores": [
@@ -119,6 +139,14 @@
       "profilePicture": "monkey",
       "isAdmin": 0,
       "id": "9-3-oLCfiZM"
+    },
+    {
+      "email": "newaccount2@test.ca",
+      "password": "Testing4321",
+      "gamerTag": "New Account",
+      "profilePicture": "elephant",
+      "isAdmin": 0,
+      "id": "V10b5z7D3kY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
