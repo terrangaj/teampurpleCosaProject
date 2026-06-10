@@ -17,7 +17,7 @@ export default async function renderPigPage(
 ) {
   // set the content of the element
   element.innerHTML = `
-    <div class="d-flex text-center">
+    <div class="d-flex justify-content-center">
         <h1 id="h1" class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
     </div>
    
