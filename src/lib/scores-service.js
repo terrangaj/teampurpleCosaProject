@@ -94,46 +94,6 @@ export async function uploadCrapsScore(score) {
  * @param {*} scoreObject
  * @returns
  */
-export async function uploadCrapsScore(score) {
-  const User = JSON.parse(localStorage.getItem("currentUser"));
-  if (User === null) {
-    return false;
-  } else {
-    const id = User.id;
-    const gamerTag = User.gamerTag;
-    const profilePicture = User.profilePicture;
-    const user = {
-      id: id,
-      gamerTag: gamerTag,
-      profilePicture: profilePicture,
-    };
-
-    let dateAchieved = new Date();
-    dateAchieved = formatDate();
-    const result = await fetch("/api/craps-global-scores", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ id, user, score, dateAchieved }),
-    });
-    if (!result.ok) {
-      return false;
-    }
-    return true;
-  }
-}
-
-
-
-// STORY 5 - We messed with this and it NEEDS to be replaced with a proper submit function
-/**
- * This function will receive a score object and make the necessary changes to
- * make it specific to a Yahtzee Count score. This then uploads the score
- * to the database.
- * @param {*} scoreObject
- * @returns
- */
 export async function uploadYahtzeeCountScore(score) {
   const User = JSON.parse(localStorage.getItem("currentUser"));
 
@@ -165,26 +125,3 @@ export async function uploadYahtzeeCountScore(score) {
   }
 }
 
-// STORY 5 - This is moved out of yahtzee-score-chart and NEEDS to be replaced with the proper build.
-/**
- * This function will build a base score object containing the statId, user information,
- * the game, the score achieved, and the date the score was achieved on
- * @param {*} score The final score to use for the object
- * @returns An object containing the information listed.
- */
-function buildYahtzeeCountScoreObject(score) {
-  //let userInfo = localStorage.getItem("currentUser").json();
-  let userId = 1;
-  let gamerTag = "John Doe";
-  let avatar = "img_path";
-
-  let newEntry = {
-    statid: 0,
-    user: { id: userId, gamerTag: gamerTag, avatar: avatar },
-    game: "Yahtzee Count",
-    score: score,
-    dateAchieved: new Date(),
-  };
-
-  return newEntry;
-}

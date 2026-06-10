@@ -31,7 +31,8 @@ export function updateFact(element) {
   let rand = Math.floor(Math.random() * savedFacts.length);
   let fact = savedFacts[rand].fact;
 
-  element.innerHTML = `
+  element.innerHTML = 
+  `
   <p><em>${fact}</em></p>
   `;
   return element;

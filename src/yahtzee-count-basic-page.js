@@ -73,7 +73,7 @@ export default async function renderYahtzeeCountBasicPage(
   // pass by reference object to send as params agruement to multiple components
   const sharedParams = {
     score: 0,
-    basicMode: false,
+    basicMode: true,
     rolls: 0,
     numdice: 5,
     diceArray: [0, 0, 0, 0, 0],
