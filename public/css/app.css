@@ -34,18 +34,17 @@
 }
 */
 
-
 .profile-picture {
-    width: 100px;
-    height: 100px;
+  width: 100px;
+  height: 100px;
 }
 
 .locked img {
-  opacity: .3;
+  opacity: 0.3;
 }
 
 .helpIcon {
-    width: 40px;
+  width: 40px;
 }
 
 /* ADDED TO CSS */

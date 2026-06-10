@@ -8,9 +8,9 @@
 
 describe("login page test", () => {
   before(() => {
-    cy.exec('npm run seed-db',{failOnNonZeroExit: false})
-    .its('stdout')
-    .should('contain', '1 file(s) copied.')
+    cy.exec("npm run seed-db", { failOnNonZeroExit: false })
+      .its("stdout")
+      .should("contain", "1 file(s) copied.");
   });
 
   beforeEach(() => {

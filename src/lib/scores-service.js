@@ -9,6 +9,7 @@
               translates/adapts the params into a URL query string to the api server
 */
 
+import {formatDate} from "./formatter.js"
 
 /**
  * getProducts function makes GET HTTPRequest to /products route on the api
@@ -38,6 +39,44 @@ export async function getGlobalThree(game, params={}){
     // when using pagingQuery the products are in the "data" attribute, otherwise dataFromAPI is the product array
     return dataFromAPI.data || dataFromAPI
 }
+
+/**
+ * This function will receive a score object and make the necessary changes to
+ * make it specific to a Yahtzee Count score. This then uploads the score
+ * to the database.
+ * @param {*} scoreObject
+ * @returns
+ */
+export async function uploadCrapsScore(score) {
+  const User = JSON.parse(localStorage.getItem("currentUser"));
+  if (User === null) {
+    return false;
+  } else {
+    const id = User.id;
+    const gamerTag = User.gamerTag;
+    const profilePicture = User.profilePicture;
+    const user = {
+      id: id,
+      gamerTag: gamerTag,
+      profilePicture: profilePicture,
+    };
+
+    let dateAchieved = new Date();
+    dateAchieved = formatDate();
+    const result = await fetch("/api/craps-global-scores", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id, user, score, dateAchieved }),
+    });
+    if (!result.ok) {
+      return false;
+    }
+    return true;
+  }
+}
+
 
 /**
  * This function will receive a score object and make the necessary changes to
