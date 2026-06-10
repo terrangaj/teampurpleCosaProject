@@ -111,7 +111,7 @@ describe("contact page test", () => {
     //change username to an invalid one
     cy.get("#gamerTag").type("JohnDoe");
     cy.get("#editGamertag").click();
-    cy.get("#validateMsg").should("have.text", "Please use a unique username");
+    cy.get("#validateMsg").should("have.text", "Please use a unique gamertag");
     cy.get("#closeGamertagModal").click();
 
     //change username to a valid (unique) one

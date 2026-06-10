@@ -49,19 +49,8 @@
       },
       "score": 0,
       "dateAchieved": "2026-04-30"
-    },
-    {
-      "id": "xxrVVZnZGqE",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "bison"
-      },
-      "score": 0,
-      "dateAchieved": "2026-06-10"
     }
   ],
-
   "pig-global-scores": [
     {
       "id": "l1jr0p8sasU",
@@ -106,7 +95,6 @@
       "dateAchieved": "2026-06-10"
     }
   ],
-
   "yahtzee-count-global-scores": [
     {
       "id": "1",
@@ -159,7 +147,6 @@
       "dateAchieved": "2026-04-30"
     }
   ],
-
   "users": [
     {
       "id": "123",
@@ -183,7 +170,7 @@
       "gamerTag": "New Account",
       "profilePicture": "elephant",
       "isAdmin": 0,
-      "id": "Su_0YPmqWQE"
+      "id": "D0zN5JeXblE"
     }
   ],
   "messages": [
