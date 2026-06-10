@@ -1,4 +1,4 @@
-# Story 4 Sequence Diagram: User changes profile gamertag
+# Story 4 Sequence Diagram: User changes profile picture
 
 ```mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
@@ -6,9 +6,8 @@
 }}%%
 %%----------------------- MERMAID MARKUP BELOW --------------------%%
 
-
 sequenceDiagram
-title: User changes profile gamertag
+title: User changes profile picture
 
    actor u as User
    participant app as App<br><view>
@@ -21,24 +20,12 @@ title: User changes profile gamertag
    app->>pp: navigate to
    activate pp
    
+   pp->>us: editAvatar(oldGamertag,avatar) choose new profile picture
+   activate usnpm
    
-   
-   
-   pp->>us: validateGamertag(newTag)
-   activate us
-   loop until valid
-        alt Gamertag does not meet guidelines
-                us-->>pp: Gamertag is not valid
 
-        else
-                us-->>pp: Gamertag is valid
-        end
-    end
-
-    pp->>us:editGamertag()
-    
-    us ->> db: modifyGamertag(oldGamertag,newGamertag)
-    alt gamertag could not update
+    us->> db: modifyAvatar(oldGamertag,avatar)
+    alt Profile picture could not update
         db-->>us: boolean is false
     else
         db-->>us: boolean is true
@@ -49,10 +36,6 @@ title: User changes profile gamertag
 
     pp-->>app: comfirmation message
     deactivate pp
-    app-->>U: displays message 
-
-```
-
-
+    app-->>u: displays message 
 
 ```

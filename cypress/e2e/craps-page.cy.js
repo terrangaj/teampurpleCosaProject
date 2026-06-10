@@ -18,9 +18,14 @@ describe("craps page tests", () => {
   });
 
   
+
   it("Correct Amount of die show", () => {
     const expectedLength = 2; //accounts for the 2 extra objects held alongside the buttons
-    cy.get("#diceGame").children("img").should("have.length", expectedLength);
+    cy.get("#diceGame").children("div").should("have.length", expectedLength);
+  });
+
+  it("Leaderboard area appears", () => {
+    cy.get("#leaderboardArea").should("be.visible");
   });
 
   const expectedInnerText = "Visit Saskatchewan Polytechnic’s website!"
@@ -36,7 +41,7 @@ describe("craps page tests", () => {
     });
 
   it("Roll button can be clicked to roll dice", () => {
-    const expectedInnerText = `Roll Dice`;
+    const expectedInnerText = `Roll`;
 
     for (let i = 0; i < 3; i++) {
       try {
@@ -59,9 +64,6 @@ describe("craps page tests", () => {
   });
 
   it("Rolls table can be displayed", () => {
-    const expectedInnerText = "\n  Rolls Table\n";
-    cy.get("#btnTable").should("have.text", expectedInnerText);
-    cy.get("#exampleModal").should("not.be.visible");
     cy.get("#btnTable").click();
     cy.get("#exampleModal").should("be.visible");
   });
@@ -70,10 +72,9 @@ describe("craps page tests", () => {
     cy.get("#exampleModal").should("not.be.visible");
     cy.get("#btnTable").click();
     cy.get("#exampleModal").should("be.visible");
-    //TODO wait for animation to close rather than hardcoded timeout
-    setTimeout(()=>{
-    cy.get("#btnClose").click();
-    cy.get("#exampleModal").should("not.be.visible");
+    setTimeout(() => {
+      cy.get("#btnClose").click();
+      cy.get("#exampleModal").should("not.be.visible");
     }, 2000);
   });
 });

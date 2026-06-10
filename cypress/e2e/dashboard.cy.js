@@ -38,7 +38,7 @@ describe('Dashboard data test', () => {
         })
     
         it('Takes user to Yahtzee page',() => {
-            cy.url().should('eq','http://localhost:5173/yahtzeecountcheat')
+            cy.url().should('eq','http://localhost:5173/yahtzeecount')
         })
     
     })

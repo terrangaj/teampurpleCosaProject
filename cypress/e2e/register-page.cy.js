@@ -7,10 +7,12 @@
 */
 
 describe("login page test", () => {
-  // before(() => {
-  //   cy.exec("npm run seed-db");
+  before(() => {
+    cy.exec("npm run seed-db", { failOnNonZeroExit: false })
+      .its("stdout")
+      .should("contain", "1 file(s) copied.");
+  });
 
-  // });
   beforeEach(() => {
     cy.visit(`http://localhost:5173/register`);
   });
