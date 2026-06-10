@@ -37,6 +37,10 @@ export async function getUser() {
 
 
 
+
+
+
+
 /**
  * This function clears the local storage and sends them to the 
  * home page
@@ -118,6 +122,14 @@ export async function login(email, password){
     return await result.json();
 }
 
+
+export async function getLocalUser(email)
+{
+    const result = await fetch(`/api/users?email:eq=${encodeURIComponent(email)}`);
+    if (!result.ok) { return [] }
+    return await result.json();
+}
+
 /**
  * Registers the user by checking if the email already exists, and if it doesnt, post the user
  * passed to it from register-page to the api.
@@ -148,3 +160,111 @@ export async function register(email, password, gamerTag, profilePicture)
         { return null }
     return await result.json();
 }
+
+
+/**
+ * This method will take in two strings. an oldgamertag and the new gamertag that you want to
+ * update to. It will send a fetch and then modify the api user gamertag with the new one with a PUT
+ * @param {string} oldGamertag 
+ * @param {string} newGamertag 
+ * @returns 
+ */
+export async function modifyGamertag(oldGamertag, newGamertag)
+{
+    console.log(oldGamertag);
+    console.log(newGamertag);
+   const result =  await fetch(`api/users?gamerTag:contains=${oldGamertag}`); 
+   const users = await result.json();
+   if(users.length === 0)
+   {
+        return false;
+   }
+
+   const user = users[0];
+   user.gamerTag = newGamertag;
+
+   const updateResult =  await fetch(`api/users/${user.id}`,
+   {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
+    });
+
+    return updateResult.ok;
+}
+
+/**
+ * This method will take in the oldgamertag and the new avatar to update the user api to.
+ * It will preform a fetch and a modify with PUT
+ * @param {String} gamertag 
+ * @param {String} avatar 
+ * @returns 
+ */
+export async function modifyAvatar(gamertag, avatar)
+{
+    console.log(gamertag);
+    console.log(avatar);
+   const result =  await fetch(`api/users?gamerTag:contains=${gamertag}`); 
+   const users = await result.json();
+   if(users.length === 0)
+   {
+        return false;
+   }
+
+   const user = users[0];
+   user.profilePicture = avatar;
+
+   const updateResult =  await fetch(`api/users/${user.id}`,
+   {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
+    });
+
+    return updateResult.ok;
+}
+
+
+export async function validateGamertag(newGamertag)
+{
+    const result = await fetch(`/api/users`);
+    const users = await result.json();
+
+    return users.some(users => users.gamerTag.toLowerCase() == newGamertag.toLowerCase());
+
+}
+
+
+
+
+let bannedWords = [];
+
+export async function loadBannedWords()
+{
+    const response = await fetch("./BannedWords.txt");
+    const text = await response.text();
+
+    bannedWords = text.split("\n").map(word => word.trim()).filter(word => word.length > 0);
+}
+
+
+export async function containsBannedWord(gamerTag)
+{
+    gamerTag = gamerTag.toLowerCase();
+
+    for (const word of bannedWords)
+    {
+        
+        if(gamerTag.includes(word.toLowerCase()))
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+
