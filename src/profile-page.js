@@ -208,7 +208,7 @@ export default async function renderProfilePage(
 
             if(validateBoolean)
             {
-                validateMsg.innerText = "Please use a unique username";
+                validateMsg.innerText = "Please use a unique gamertag";
             }
             
             return;
