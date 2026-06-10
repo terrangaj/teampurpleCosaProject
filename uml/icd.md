@@ -1,4 +1,4 @@
-# Simplified Sequence Diagram : Shopper views a list of products
+# UML Class Diagram for Release 2
 
 ```mermaid
 %%{init:{"securityLevel":"loose","layout":"elk","elk":{"nodePlacementStrategy":"NETWORK_SIMPLEX"},"theme":"base",
@@ -69,7 +69,7 @@ classDiagram
 
     class LeaderboardPage{
         +renderLeaderboard(element:HTMLElement,params:params[]):HTMLElement
-        
+
     }
 
     class LeaderboardList{
@@ -143,8 +143,29 @@ classDiagram
         +modifyGamertag(oldGamertag:String,newGamertag:String): boolean
     }
 
+    class SkillTestingQuestion {
+        <<component>>
+        +renderSkillTestingQuestion(element:HTMLElement):HTMLElement
+        +showSkillTestingQuestion(element:HTMLElement, correctAnswer:function, incorrectAnswer:function, inputQuestion:Object):String
+        -validateAnswer(correctAnswer:int):boolean
+
+    }
+
+    class FactDisplay{
+        <<component>>
+        +renderFact(element:HTMLElement, inputFacts:Object):HTMLElement
+        +updateFact(element:HTMLElement):HTMLElement
+    }
+
+    class FactService{
+        <<service>>
+        +getFacts():Object
+        +getQuestion(id:int):Object
+        +getRandomQuestion(facts:Object):Object
+    }
+
 %% Relationships
-Leaderboard-page --> leaderboard-list : implements 
+Leaderboard-page --> leaderboard-list : implements
 Leaderboard-page --> scores-service: uses
 LoginPage --> UserService : uses
 RegisterPage --> UserService : uses
@@ -156,7 +177,11 @@ ProfilePage --> UserService: fetches data
 UserService --> User: uses
 Footer-->MessageService: calls
 ProfilePage-->UserService: Calls
-
-
+YahtzeeCountPage --> FactService: fetches data
+CrapsPage --> FactService: fetches data
+YahtzeeCountPage --> SkillTestingQuestion: uses
+YahtzeeCountPage --> FactDisplay: uses
+CrapsPage --> SkillTestingQuestion: uses
+CrapsPage --> FactDisplay: uses
 %%----------------------- MERMAID MARKUP ABOVE --------------------%%
 ```

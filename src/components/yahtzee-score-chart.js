@@ -52,20 +52,20 @@ export default function renderYahtzeeScoreChart(
     submitScore: function () {
       return "Score submitted!";
     },
-    finishGame: async function() {
-    let confirmationMessage = params.submitScore();
-    //let submissionResult = await sharedParams.submitScore(sharedParams.score);
+    finishGame: async function () {
+      let confirmationMessage = params.submitScore();
+      //let submissionResult = await sharedParams.submitScore(sharedParams.score);
 
-    // if(submissionResult){
-    //   confirmationMessage = "Score Submitted";
-    // } else {
-    //   confirmationMessage = "You must be logged in to submit a score to the leaderboard";
-    // }
-    element.children.namedItem("roundCount").innerText =
-      `Round 13/13 - Game Complete!`;
-    element.children.namedItem("totalScore").innerHTML +=
-      "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
-    }
+      // if(submissionResult){
+      //   confirmationMessage = "Score Submitted";
+      // } else {
+      //   confirmationMessage = "You must be logged in to submit a score to the leaderboard";
+      // }
+      element.children.namedItem("roundCount").innerText =
+        `Round 13/13 - Game Complete!`;
+      element.children.namedItem("totalScore").innerHTML +=
+        "<br/> <span class='fs-5'>" + confirmationMessage + "</span>";
+    },
   },
 ) {
   // Set up the target container to have the designated styling and HTML
@@ -95,7 +95,7 @@ export default function renderYahtzeeScoreChart(
 
       // If basic Yahtzee is being played verify the score is valid for the category
       if (params.basicMode) {
-        if (!verifyScore(this, params.diceArray)){
+        if (!verifyScore(this, params.diceArray)) {
           return;
         }
       }
@@ -172,8 +172,8 @@ function createCategory(category) {
 function verifyScore(e, diceArray) {
   let categoryClicked = e.innerText.split(":")[0];
   let numbersRolled = [0, 0, 0, 0, 0, 0];
-  for (let roll of diceArray){
-    switch(roll){
+  for (let roll of diceArray) {
+    switch (roll) {
       case 1:
         numbersRolled[0] += 1;
         break;
@@ -195,34 +195,34 @@ function verifyScore(e, diceArray) {
     }
   }
 
-  switch(categoryClicked){
+  switch (categoryClicked) {
     case "Ones":
-      if(numbersRolled[0] >= 3){
+      if (numbersRolled[0] >= 3) {
         return true;
       }
       break;
     case "Twos":
-      if(numbersRolled[1] >= 3){
+      if (numbersRolled[1] >= 3) {
         return true;
       }
       break;
     case "Threes":
-      if(numbersRolled[2] >= 3){
+      if (numbersRolled[2] >= 3) {
         return true;
       }
       break;
     case "Fours":
-      if(numbersRolled[3] >= 3){
+      if (numbersRolled[3] >= 3) {
         return true;
       }
       break;
     case "Fives":
-      if(numbersRolled[4] >= 3){
+      if (numbersRolled[4] >= 3) {
         return true;
       }
       break;
     case "Sixes":
-      if(numbersRolled[5] >= 3){
+      if (numbersRolled[5] >= 3) {
         return true;
       }
       break;
@@ -230,42 +230,43 @@ function verifyScore(e, diceArray) {
       return true;
       break;
     case "Three-of-a-Kind":
-      if(numbersRolled.filter((val) => val >= 3).length >= 1){
+      if (numbersRolled.filter((val) => val >= 3).length >= 1) {
         return true;
       }
       break;
     case "Four-of-a-Kind":
-      if(numbersRolled.filter((val) => val >= 4).length >= 1){
+      if (numbersRolled.filter((val) => val >= 4).length >= 1) {
         return true;
       }
       break;
     case "Full House":
-      if(numbersRolled.includes(3) && numbersRolled.includes(2)){
+      if (numbersRolled.includes(3) && numbersRolled.includes(2)) {
         return true;
       }
       break;
     case "Small Straight":
-      if(numbersRolled[2] >= 1 && numbersRolled[3] >= 1){
-        if(numbersRolled[0] >= 1 && numbersRolled[1] >= 1 
-          || numbersRolled[1] >= 1 && numbersRolled[4] >= 1 
-          || numbersRolled[4] >= 1 && numbersRolled[5] >= 1){
+      if (numbersRolled[2] >= 1 && numbersRolled[3] >= 1) {
+        if (
+          (numbersRolled[0] >= 1 && numbersRolled[1] >= 1) ||
+          (numbersRolled[1] >= 1 && numbersRolled[4] >= 1) ||
+          (numbersRolled[4] >= 1 && numbersRolled[5] >= 1)
+        ) {
           return true;
         }
       }
       break;
     case "Large Straight":
-      if(numbersRolled.filter((val) => val === 1).length === 5){
+      if (numbersRolled.filter((val) => val === 1).length === 5) {
         return true;
       }
       break;
     case "Yahtzee":
-      if(numbersRolled.filter((val) => val >= 5).length >= 1){
+      if (numbersRolled.filter((val) => val >= 5).length >= 1) {
         return true;
       }
       break;
     default:
-      return false; 
+      return false;
   }
   return false;
 }
-

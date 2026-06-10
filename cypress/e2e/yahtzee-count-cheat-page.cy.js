@@ -14,7 +14,7 @@ const CATEGORIES = [
   "Fives",
   "Sixes",
   "Chance",
-  "3-of-a-Kind",
+  "Three-of-a-Kind",
   "Four-of-a-Kind",
   "Full House",
   "Small Straight",
@@ -52,6 +52,7 @@ describe("yahtzee count page test", () => {
     cy.get("input").type(`${INPUT_VAL}`);
     cy.get("#categories > li").eq(0).click();
     cy.get("#categories > li").eq(0).should("have.text", EXPECTED);
+    cy.get("#facts > p").eq(0).should("exist");
     cy.get("h3").first().should("have.text", `Round 1/13`);
     cy.get("input").should("have.value", "");
   });
@@ -122,12 +123,18 @@ describe("yahtzee count page test", () => {
   it("Game completes when all categories are filled, score is submitted", () => {
     const INPUT_VAL = 10;
     const EXPECTED_ROUNDS = "Round 13/13 - Game Complete!";
-    const EXPECTED_SCORE = "Current Total: 130  Score cannot be submitted in cheat mode";
+    const EXPECTED_SCORE =
+      "Current Total: 130  Score cannot be submitted in cheat mode";
 
     for (let i = 0; i < 13; i += 1) {
       cy.get("input").type(`${INPUT_VAL}`);
       cy.get("#categories > li").eq(i).click();
     }
+
+    cy.get("label[for='btnradio1']").click();
+    cy.get("#submitAnswer").click();
+    cy.wait(250);
+    cy.get("#closeQuestion").click();
 
     cy.get("h3").first().should("have.text", EXPECTED_ROUNDS);
     cy.get("h3").last().should("have.text", EXPECTED_SCORE);

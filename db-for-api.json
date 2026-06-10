@@ -51,7 +51,77 @@
       "dateAchieved": "2026-04-30"
     },
     {
-      "id": "xxrVVZnZGqE",
+      "id": "2n4lL4KstC4",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "JAcgYYSR1Eg",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "rDEN_KYHKA0",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "KweSBSDp57c",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "ve8sGf-Y3Bw",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "oUNGUBEtnCA",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 0,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "D7eIvsdPHv4",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 2,
+      "dateAchieved": "2026-06-10"
+    },
+    {
+      "id": "EchJ0HByWng",
       "user": {
         "id": "123",
         "gamerTag": "JohnDoe",
@@ -111,6 +181,16 @@
       },
       "score": 940,
       "dateAchieved": "2026-04-30"
+    },
+    {
+      "id": "1NZ3to0CgY0",
+      "user": {
+        "id": "123",
+        "gamerTag": "JohnDoe",
+        "profilePicture": "bison"
+      },
+      "score": 13,
+      "dateAchieved": "2026-06-10"
     }
   ],
   "users": [
@@ -136,57 +216,583 @@
       "gamerTag": "New Account",
       "profilePicture": "elephant",
       "isAdmin": 0,
-      "id": "Su_0YPmqWQE"
+      "id": "27UWd6oAt44"
     }
   ],
-  "messages": [
+  "questions": [
     {
-      "category": "Saskatchewan Polytechnic",
-      "message": "Visit Saskatchewan Polytechnic’s website!",
-      "link": "https://saskpolytech.ca/",
-      "id": "pj1DDt6mGuw"
+      "question": "What is the number 1 in French?",
+      "answers": [
+        "un",
+        "deux",
+        "trois",
+        "quatre"
+      ],
+      "correctAnswer": 0,
+      "id": "135502ec",
+      "factId": "f1"
     },
     {
-      "category": "Saskatchewan Polytechnic",
-      "message": "Find out about the Saskatchewan Polytechnic Students’ Association (SPSA)",
-      "link": "https://spsa.ca/",
-      "id": "2tZjvScz9Nc"
+      "question": "What does 'un' mean in French?",
+      "answers": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ],
+      "correctAnswer": 0,
+      "id": "eeb4be28",
+      "factId": "f1"
     },
     {
-      "category": "Saskatchewan Polytechnic",
-      "message": "SaskPolytech participates in the Skills Canada competitions – visit their website!",
-      "link": "https://www.skillscompetencescanada.com/en/competitions/",
-      "id": "voZRH72F1t8"
+      "question": "What is the number 2 in French?",
+      "answers": [
+        "un",
+        "deux",
+        "trois",
+        "quatre"
+      ],
+      "correctAnswer": 1,
+      "id": "7c632475",
+      "factId": "f2"
     },
     {
-      "category": "Saskatchewan Polytechnic",
-      "message": "SaskPolytech offers Prior Learning Assessment and Recognition (PLAR) credit",
-      "link": "https://saskpolytech.ca/admissions/get-credit/plar.aspx",
-      "id": "Q8sn0-1jsvI"
+      "question": "What does 'deux' mean in French?",
+      "answers": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ],
+      "correctAnswer": 1,
+      "id": "6ef7da60",
+      "factId": "f2"
     },
     {
-      "category": "CST",
-      "message": "See the details of the Computer Systems Technology (CST) program",
-      "link": "https://saskpolytech.ca/programs-and-courses/programs/Computer-Systems-Technology.aspx",
-      "id": "6F0RX9GuGQc"
+      "question": "What is the number 3 in French?",
+      "answers": [
+        "un",
+        "deux",
+        "trois",
+        "quatre"
+      ],
+      "correctAnswer": 2,
+      "id": "09ffedc6",
+      "factId": "f3"
     },
     {
-      "category": "CST",
-      "message": "The CST program is accredited by the Canadian Information Processing Society (CIPS) - visit their website!",
-      "link": "https://cips.ca/",
-      "id": "cJHDcl8huXQ"
+      "question": "What does 'trois' mean in French?",
+      "answers": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ],
+      "correctAnswer": 2,
+      "id": "9bf40360",
+      "factId": "f3"
     },
     {
-      "category": "CST",
-      "message": "The CST program is offered at the SaskPolytech Saskatoon campus – check it out!",
-      "link": "https://saskpolytech.ca/about/campuses/saskatoon-campus.aspx",
-      "id": "C0znENojsH4"
+      "question": "What is the number 4 in French?",
+      "answers": [
+        "un",
+        "deux",
+        "trois",
+        "quatre"
+      ],
+      "correctAnswer": 3,
+      "id": "6f68779a",
+      "factId": "f4"
     },
     {
-      "category": "CST",
-      "message": "The CST program is offered at the SaskPolytech Regina campus – check it out!",
-      "link": "https://saskpolytech.ca/about/campuses/regina-campus.aspx",
-      "id": "C-xpqhM5O0A"
+      "question": "What does 'quatre' mean in French?",
+      "answers": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ],
+      "correctAnswer": 3,
+      "id": "baa013c1",
+      "factId": "f4"
+    },
+    {
+      "question": "What is the number 5 in French?",
+      "answers": [
+        "cinq",
+        "six",
+        "huit",
+        "neuf"
+      ],
+      "correctAnswer": 0,
+      "id": "94c0760f",
+      "factId": "f5"
+    },
+    {
+      "question": "What does 'cinq' mean in French?",
+      "answers": [
+        "five",
+        "six",
+        "seven",
+        "eight"
+      ],
+      "correctAnswer": 0,
+      "id": "416c59e3",
+      "factId": "f5"
+    },
+    {
+      "question": "What is the number 6 in French?",
+      "answers": [
+        "cinq",
+        "six",
+        "huit",
+        "neuf"
+      ],
+      "correctAnswer": 1,
+      "id": "a4487748",
+      "factId": "f6"
+    },
+    {
+      "question": "What does 'six' mean in French?",
+      "answers": [
+        "five",
+        "six",
+        "seven",
+        "eight"
+      ],
+      "correctAnswer": 1,
+      "id": "66dc6ae3",
+      "factId": "f6"
+    },
+    {
+      "question": "What is the number 7 in French?",
+      "answers": [
+        "cinq",
+        "six",
+        "sept",
+        "neuf"
+      ],
+      "correctAnswer": 2,
+      "id": "d7cf6cf4",
+      "factId": "f7"
+    },
+    {
+      "question": "What does 'sept' mean in French?",
+      "answers": [
+        "five",
+        "six",
+        "seven",
+        "eight"
+      ],
+      "correctAnswer": 2,
+      "id": "e3e5087c",
+      "factId": "f7"
+    },
+    {
+      "question": "What is the number 8 in French?",
+      "answers": [
+        "cinq",
+        "six",
+        "huit",
+        "neuf"
+      ],
+      "correctAnswer": 2,
+      "id": "1cf90658",
+      "factId": "f8"
+    },
+    {
+      "question": "What does 'huit' mean in French?",
+      "answers": [
+        "five",
+        "six",
+        "seven",
+        "eight"
+      ],
+      "correctAnswer": 3,
+      "id": "a72249a8",
+      "factId": "f8"
+    },
+    {
+      "question": "What is the number 9 in French?",
+      "answers": [
+        "cinq",
+        "six",
+        "huit",
+        "neuf"
+      ],
+      "correctAnswer": 3,
+      "id": "075137ba",
+      "factId": "f9"
+    },
+    {
+      "question": "What does 'neuf' mean in French?",
+      "answers": [
+        "five",
+        "six",
+        "seven",
+        "nine"
+      ],
+      "correctAnswer": 3,
+      "id": "a5e8dfc6",
+      "factId": "f9"
+    },
+    {
+      "question": "What is the number 10 in French?",
+      "answers": [
+        "dix",
+        "onze",
+        "douze",
+        "treize",
+        "quatorze"
+      ],
+      "correctAnswer": 0,
+      "id": "454b470e",
+      "factId": "f10"
+    },
+    {
+      "question": "What does 'dix' mean in French?",
+      "answers": [
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen"
+      ],
+      "correctAnswer": 0,
+      "id": "1280f13c",
+      "factId": "f10"
+    },
+    {
+      "question": "What is the number 11 in French?",
+      "answers": [
+        "dix",
+        "onze",
+        "douze",
+        "treize",
+        "quatorze"
+      ],
+      "correctAnswer": 1,
+      "id": "7fd380d4",
+      "factId": "f11"
+    },
+    {
+      "question": "What does 'onze' mean in French?",
+      "answers": [
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen"
+      ],
+      "correctAnswer": 1,
+      "id": "b3e9174a",
+      "factId": "f11"
+    },
+    {
+      "question": "What is the number 12 in French?",
+      "answers": [
+        "dix",
+        "onze",
+        "douze",
+        "treize",
+        "quatorze"
+      ],
+      "correctAnswer": 2,
+      "id": "47753acb",
+      "factId": "f12"
+    },
+    {
+      "question": "What does 'douze' mean in French?",
+      "answers": [
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen"
+      ],
+      "correctAnswer": 2,
+      "id": "7b0ddfe7",
+      "factId": "f12"
+    },
+    {
+      "question": "What is the number 13 in French?",
+      "answers": [
+        "dix",
+        "onze",
+        "douze",
+        "treize",
+        "quatorze"
+      ],
+      "correctAnswer": 3,
+      "id": "380b4587",
+      "factId": "f13"
+    },
+    {
+      "question": "What does 'treize' mean in French?",
+      "answers": [
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen"
+      ],
+      "correctAnswer": 3,
+      "id": "7bae7a21",
+      "factId": "f13"
+    },
+    {
+      "question": "What is the number 14 in French?",
+      "answers": [
+        "dix",
+        "onze",
+        "douze",
+        "treize",
+        "quatorze"
+      ],
+      "correctAnswer": 4,
+      "id": "742862b1",
+      "factId": "f14"
+    },
+    {
+      "question": "What does 'quatorze' mean in French?",
+      "answers": [
+        "ten",
+        "eleven",
+        "twelve",
+        "thirteen",
+        "fourteen"
+      ],
+      "correctAnswer": 4,
+      "id": "2398232a",
+      "factId": "f14"
+    },
+    {
+      "question": "What is the number 15 in French?",
+      "answers": [
+        "quinze",
+        "seize",
+        "dix-sept",
+        "dix-huit",
+        "dix-neuf"
+      ],
+      "correctAnswer": 0,
+      "id": "b51e8c02",
+      "factId": "f15"
+    },
+    {
+      "question": "What does 'quinze' mean in French?",
+      "answers": [
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen"
+      ],
+      "correctAnswer": 0,
+      "id": "4c38e352",
+      "factId": "f15"
+    },
+    {
+      "question": "What is the number 16 in French?",
+      "answers": [
+        "quinze",
+        "seize",
+        "dix-sept",
+        "dix-huit",
+        "dix-neuf"
+      ],
+      "correctAnswer": 1,
+      "id": "b6380fa6",
+      "factId": "f16"
+    },
+    {
+      "question": "What does 'seize' mean in French?",
+      "answers": [
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen"
+      ],
+      "correctAnswer": 1,
+      "id": "ddc7ef4d",
+      "factId": "f16"
+    },
+    {
+      "question": "What is the number 17 in French?",
+      "answers": [
+        "quinze",
+        "seize",
+        "dix-sept",
+        "dix-huit",
+        "dix-neuf"
+      ],
+      "correctAnswer": 2,
+      "id": "30b9653c",
+      "factId": "f17"
+    },
+    {
+      "question": "What does 'dix-sept' mean in French?",
+      "answers": [
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen"
+      ],
+      "correctAnswer": 2,
+      "id": "01dddd1c",
+      "factId": "f17"
+    },
+    {
+      "question": "What is the number 18 in French?",
+      "answers": [
+        "quinze",
+        "seize",
+        "dix-sept",
+        "dix-huit",
+        "dix-neuf"
+      ],
+      "correctAnswer": 3,
+      "id": "951093d8",
+      "factId": "f18"
+    },
+    {
+      "question": "What does 'dix-huit' mean in French?",
+      "answers": [
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen"
+      ],
+      "correctAnswer": 3,
+      "id": "0e03f717",
+      "factId": "f18"
+    },
+    {
+      "question": "What is the number 19 in French?",
+      "answers": [
+        "quinze",
+        "seize",
+        "dix-sept",
+        "dix-huit",
+        "dix-neuf"
+      ],
+      "correctAnswer": 4,
+      "id": "e4e59673",
+      "factId": "f19"
+    },
+    {
+      "question": "What does 'dix-neuf' mean in French?",
+      "answers": [
+        "fifteen",
+        "sixteen",
+        "seventeen",
+        "eighteen",
+        "nineteen"
+      ],
+      "correctAnswer": 4,
+      "id": "176cac56",
+      "factId": "f19"
+    },
+    {
+      "question": "What is the number 20 in French?",
+      "answers": [
+        "zwanzig",
+        "vingt"
+      ],
+      "correctAnswer": 1,
+      "id": "52f8f6bc",
+      "factId": "f20"
+    },
+    {
+      "question": "True or false: 'vingt' means 20 in French.",
+      "answers": [
+        "true",
+        "false"
+      ],
+      "correctAnswer": 0,
+      "id": "1b523b90",
+      "factId": "f20"
+    }
+  ],
+  "facts": [
+    {
+      "id": "f1",
+      "fact": "The number 1 in French is 'un'"
+    },
+    {
+      "id": "f2",
+      "fact": "The number 2 in French is 'deux'"
+    },
+    {
+      "id": "f3",
+      "fact": "The number 3 in French is 'trois'"
+    },
+    {
+      "id": "f4",
+      "fact": "The number 4 in French is 'quatre'"
+    },
+    {
+      "id": "f5",
+      "fact": "The number 5 in French is 'cinq'"
+    },
+    {
+      "id": "f6",
+      "fact": "The number 6 in French is 'six'"
+    },
+    {
+      "id": "f7",
+      "fact": "The number 7 in French is 'sept'"
+    },
+    {
+      "id": "f8",
+      "fact": "The number 8 in French is 'huit'"
+    },
+    {
+      "id": "f9",
+      "fact": "The number 9 in French is 'neuf'"
+    },
+    {
+      "id": "f10",
+      "fact": "The number 10 in French is 'dix'"
+    },
+    {
+      "id": "f11",
+      "fact": "The number 11 in French is 'onze'"
+    },
+    {
+      "id": "f12",
+      "fact": "The number 12 in French is 'douze'"
+    },
+    {
+      "id": "f13",
+      "fact": "The number 13 in French is 'treize'"
+    },
+    {
+      "id": "f14",
+      "fact": "The number 14 in French is 'quatorze'"
+    },
+    {
+      "id": "f15",
+      "fact": "The number 15 in French is 'quinze'"
+    },
+    {
+      "id": "f16",
+      "fact": "The number 16 in French is 'seize'"
+    },
+    {
+      "id": "f17",
+      "fact": "The number 17 in French is 'dix-sept'"
+    },
+    {
+      "id": "f18",
+      "fact": "The number 18 in French is 'dix-huit'"
+    },
+    {
+      "id": "f19",
+      "fact": "The number 19 in French is 'dix-neuf'"
+    },
+    {
+      "id": "f20",
+      "fact": "The number 20 in French is 'vingt'"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

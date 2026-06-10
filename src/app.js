@@ -1,8 +1,8 @@
 //import Navigo from 'navigo';  //Documentation: https://github.com/krasimir/navigo/blob/master/DOCUMENTATION.md
 import renderHomePage from "./home-page.js";
 import renderProductPage from "./examples/product-page.js";
-import renderYahtzeeCountPage from './yahtzee-count-cheat-page.js';
-import renderYahtzeeCountBasicPage from './yahtzee-count-basic-page.js';
+import renderYahtzeeCountPage from "./yahtzee-count-cheat-page.js";
+import renderYahtzeeCountBasicPage from "./yahtzee-count-basic-page.js";
 import renderContactPage from "./examples/counter-page.js";
 import renderMemoryPage from "./examples/memory-page.js";
 import renderNavBar from "./components/navbar.js";
@@ -62,13 +62,25 @@ router
     renderMemoryPage(appElement, { title: "Memory Game" }),
   )
   .on("/craps", (url) => renderCrapsPage(appElement, { title: "Craps" }))
-  .on('/leaderboard', (url) => renderLeaderboardPage(appElement, {title:'Global Leaderboard'}))
-  .on('/profile', (url) => renderProfilePage(appElement, {title: 'User Profile'}))
-  .on('/login', (url) => renderLoginPage(appElement, {title: 'Login'}))
-  .on('/register', (url) => renderRegisterPage(appElement, {title: 'Register'}))
-  .on('/yahtzeecountcheat', (url) => renderYahtzeeCountPage(appElement,{title:'Yahtzee Count Cheat'}))
-  .on('/yahtzeecountbasic', (url) => renderYahtzeeCountBasicPage(appElement,{title:'Yahtzee Count'}))
-  .on('/yahtzeecount', (url) => renderYahtzeePage(appElement,{title:'Yahtzee Count'}))
+  .on("/leaderboard", (url) =>
+    renderLeaderboardPage(appElement, { title: "Global Leaderboard" }),
+  )
+  .on("/profile", (url) =>
+    renderProfilePage(appElement, { title: "User Profile" }),
+  )
+  .on("/login", (url) => renderLoginPage(appElement, { title: "Login" }))
+  .on("/register", (url) =>
+    renderRegisterPage(appElement, { title: "Register" }),
+  )
+  .on("/yahtzeecountcheat", (url) =>
+    renderYahtzeeCountPage(appElement, { title: "Yahtzee Count Cheat" }),
+  )
+  .on("/yahtzeecountbasic", (url) =>
+    renderYahtzeeCountBasicPage(appElement, { title: "Yahtzee Count" }),
+  )
+  .on("/yahtzeecount", (url) =>
+    renderYahtzeePage(appElement, { title: "Yahtzee Count" }),
+  )
   .on(() => renderHomePage(appElement, { title: "Dice Games" }))
   .resolve(); // execute the JS module to render the page
 })();/**END OF SELF CALLING FUNCTION */
