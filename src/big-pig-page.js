@@ -5,6 +5,14 @@ import renderLeaderboardList from "./components/leaderboard-list.js";
 import { uploadBigPigScore, getGlobalThree } from "./lib/scores-service.js";
 import renderHelpButton from "./components/help-button.js";
 
+import { renderFactDisplay, updateFact } from "./components/fact-display.js";
+import {
+  renderSkillTestingQuestion,
+  showSkillTestingQuestion,
+} from "./components/skill-testing-question.js";
+import { getFacts, getRandomQuestion } from "./lib/fact-service.js";
+
+
 export default async function renderBigPigPage(
   element = document.createElement("div") /*default - new div element*/,
   params = { title: "Big Pig", pageNum: 7 } /*default*/,
@@ -14,6 +22,7 @@ export default async function renderBigPigPage(
     <div class="d-flex ">
         <h1 id="h1" class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
     </div>
+    <div id="skilltestingquestion"></div> 
    
     <div class="position-relative d-flex justify-content-between mt-5" id="game">
           <div id="leaderBoard" class="border border-3 border-secondary rounded" ></div>
@@ -41,7 +50,8 @@ export default async function renderBigPigPage(
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-                <h1>WINNER!</h1>
+                <h1>WINNER!<br>Your score has been submitted</h1>
+
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">play again</button>
@@ -61,6 +71,12 @@ export default async function renderBigPigPage(
       scores: bigPigScores,
     });
   }
+
+  document.getElementById("diceRoll").insertAdjacentHTML(
+    "beforeend",
+    ` 
+      <div id="fact">A fact will be displayed here</div>`,
+  );
 
   updateLeaderboard();
 
@@ -89,6 +105,7 @@ fewest banks possible! <br><br> `};
     lockable: false,
     doneRoll: function () {
       scoreCheck();
+      updateFact(factDisplay);
     },
   };
 
@@ -97,6 +114,11 @@ fewest banks possible! <br><br> `};
   const btn = document.getElementById("btnBank");
   btn.addEventListener("click", bankScore);
   btn.disabled = true;
+  let facts = await getFacts();
+  let factDisplay = renderFactDisplay(document.getElementById("fact"), facts);
+  let stq = renderSkillTestingQuestion(
+    document.getElementById("skilltestingquestion"),
+  );
 
   function updateScreen(){
     document.getElementById("currScore").innerHTML = currScore;
@@ -119,8 +141,22 @@ fewest banks possible! <br><br> `};
     }
   }
 
-  function gameEnd() {
+  async function gameEnd() {
+  let randomQuestion = await getRandomQuestion(facts);
+          showSkillTestingQuestion(
+            stq,
+            correctAnswer,
+            incorrectAnswer,
+            randomQuestion,
+          );
+  }
+
+  function correctAnswer(){
     modalEnd();
+  }
+
+  function incorrectAnswer(){
+    resetGame();
   }
 
   let count = 0;

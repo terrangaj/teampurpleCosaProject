@@ -5,8 +5,8 @@
  * @param {*} params - optional values, objects or functions needed to render on the page
  */
 export default function renderHomePage(
-  element = document.createElement('div'), /*default - new div element*/
-  params = { title: 'Home' } /*default - object with title property*/
+  element = document.createElement("div") /*default - new div element*/,
+  params = { title: "Home" } /*default - object with title property*/,
 ) {
   //set the content for the home page
   element.innerHTML = `
@@ -30,7 +30,7 @@ export default function renderHomePage(
             </div>
         </div>
     </div>
-    `;
+    `; 
   //return the element in case it is needed for further logic
   return element;
-};
+}

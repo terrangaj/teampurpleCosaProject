@@ -48,10 +48,32 @@ erDiagram
         string link
         string id
     }
-    
+
+    Questions {
+      string id PK
+      string question
+      int correctAnswer
+      string factId FK
+    }
+    Facts {
+      string id PK
+      string fact
+    }
+    Answers {
+      string id PK
+      string questionID FK
+      string answer
+      int index
+    }
+
+
+
+
     %% Relationships
     User ||--o{ CrapsGlobalScores: "has"
     User ||--o{ YahtzeeCountGlobalScores: "has"
+    Questions ||--|| Facts: "Has"
+    Questions ||--|{ Answers: "Has"
     User ||--o{ PigGlobalScores: "has"
     User ||--o{ BigPigGlobalScores: "has"
 ```
