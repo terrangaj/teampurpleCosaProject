@@ -51,6 +51,7 @@
       "dateAchieved": "2026-04-30"
     }
   ],
+
   "pig-global-scores": [
     {
       "id": "l1jr0p8sasU",
@@ -93,48 +94,9 @@
       },
       "score": 1.12,
       "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "0PPO33A81rw",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 2,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "mBD7zIPo53c",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 2.25,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "PdbKkyhmeT8",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 2.25,
-      "dateAchieved": "2026-06-10"
-    },
-    {
-      "id": "vYGuZ0Z1QFY",
-      "user": {
-        "id": "123",
-        "gamerTag": "JohnDoe",
-        "profilePicture": "deer"
-      },
-      "score": 1.83,
-      "dateAchieved": "2026-06-10"
     }
   ],
+
   "yahtzee-count-global-scores": [
     {
       "id": "1",
@@ -187,6 +149,7 @@
       "dateAchieved": "2026-04-30"
     }
   ],
+
   "users": [
     {
       "id": "123",
@@ -204,8 +167,7 @@
       "isAdmin": 0,
       "id": "9-3-oLCfiZM"
     }
-  ],
-  "questions": [
+  ],"questions": [
     {
       "question": "What is the number 1 in French?",
       "answers": [
@@ -781,6 +743,7 @@
       "fact": "The number 20 in French is 'vingt'"
     }
   ],
+
   "messages": [
     {
       "category": "Saskatchewan Polytechnic",

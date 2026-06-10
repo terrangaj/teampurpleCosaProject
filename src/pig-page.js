@@ -20,7 +20,6 @@ export default async function renderPigPage(
     <div class="d-flex ">
         <h1 id="h1" class="p-2"><img src="/sp.jpg" class="logo vanilla me-3" alt="Saskpolytech logo" />${params.title}</h1>
     </div>
-    <div id="skilltestingquestion"></div> 
    
     <div class="position-relative d-flex justify-content-between mt-5" id="game">
       <div id="leaderBoard" class="border border-3 border-secondary rounded" ></div>
@@ -36,47 +35,26 @@ export default async function renderPigPage(
         </div>
       </div>
     </div>
-   
-    <div class="d-none">
-      <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="win"></button>
+
+    <div class="invisible">
+      <button type="button" data-bs-toggle="modal" data-bs-target="#modalWin" id="winner"></button>
     </div>
 
-    <div class="d-none">
-      <button type="button" data-bs-toggle="modal" data-bs-target="#modalLose" id="lose"></button>
-    </div>
-
-    <div class="modal fade " id="modalWin" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal fade " id="modalWin" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="exampleModalLongTitle">You Win!</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-                <h1>WINNER!<br>Your score has been submitted</h1>
+                <h1>WINNER!</h1>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
         </div>
       </div>
     </div>
-
-    <div class="modal fade " id="modalLose" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLongTitle">You Win!</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-                <h1>Question answered wrong your score has not been submitted</h1>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="resetWin">Reset</button>
-        </div>
-      </div>
-    </div>
-</div>
+  </div>
   `;
   async function updateLeaderboard() {
     const pigScores = await getGlobalThree("pig-global-scores", {
@@ -131,7 +109,6 @@ export default async function renderPigPage(
     doneRoll: function () {
       scoreCheck();
       updateFact(factDisplay);
-      
     },
   };
 
@@ -139,9 +116,6 @@ export default async function renderPigPage(
   createDiceRender(document.getElementById("diceRoll"), sharedParams);
   let facts = await getFacts();
   let factDisplay = renderFactDisplay(document.getElementById("fact"), facts);
-  let stq = renderSkillTestingQuestion(
-    document.getElementById("skilltestingquestion"),
-  );
 
 
   const btn = document.getElementById("btnBank");
@@ -159,48 +133,9 @@ export default async function renderPigPage(
     updateScreen();
 
     if (heldScore >= 100) {
-      gameEnd();
+        modalWin();
     }
   }
-
-  async function gameEnd() {
-  let randomQuestion = await getRandomQuestion(facts);
-          showSkillTestingQuestion(
-            stq,
-            correctAnswer,
-            incorrectAnswer,
-            randomQuestion,
-          );
-  }
-
-  function correctAnswer(){
-    modalEnd();
-  }
-
-  function incorrectAnswer(){
-    modalLose();
-  }
-
-  element.insertAdjacentHTML(
-    "beforeend",
-    `
-      <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel">Craps Rolls Table</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-              <img src="/images/craps-table.png" class="img-fluid"  id="imgTable"/>
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnClose">Close</button>
-            </div>
-          </div>
-        </div>
-      </div>`,
-  );
 
   function scoreCheck() {
     const currentRoll = sharedParams.diceArray[0];
@@ -220,6 +155,11 @@ export default async function renderPigPage(
     updateScreen();
   }
 
+  function modalWin() {
+    document.getElementById("winner").click();
+  }
+
+  document.getElementById("resetWin").addEventListener("click", resetGame);
   function resetGame() {
     currScore = 0;
     heldScore = 0;
@@ -230,20 +170,6 @@ export default async function renderPigPage(
     updateScreen();
 
     btn.disabled = true;
-  }
-
-  document.getElementById("resetWin").addEventListener("click", resetGame);
-
-  function modalEnd() {
-    console.log(turnsSinceLastHold);
-    console.log(totalHolds);
-    uploadPigScore(Math.floor((turnsSinceLastHold / totalHolds) * 100) / 100);
-    resetGame();
-    document.getElementById("win").click();
-  }
-  function modalLose() {
-    resetGame();
-    document.getElementById("lose").click();
   }
   return element;
 }
